@@ -698,19 +698,20 @@
                 </div>
                 <div class="form-group">
                     <label for="materiaal">Metaal / Materiaal</label>
-                    <select id="materiaal">
-                        <option value="Onbekend">❓ Onbekend</option>
-                        <option value="Goud">🪙 Goud</option>
-                        <option value="Zilver">🥈 Zilver</option>
-                        <option value="Brons">🥉 Brons</option>
-                        <option value="Koper">🟠 Koper</option>
-                        <option value="Messing">🟡 Messing</option>
-                        <option value="Lood">🛡️ Lood</option>
-                        <option value="Tin">⚙️ Tin</option>
-                        <option value="IJzer">🖤 IJzer</option>
-                        <option value="Glas">🔮 Glas</option>
-                        <option value="Keramiek">🏺 Keramiek</option>
-                    </select>
+                    <input type="text" id="materiaal" list="materiaal-lijst" placeholder="Kies of typ zelf materiaal...">
+                    <datalist id="materiaal-lijst">
+                        <option value="Onbekend"></option>
+                        <option value="Goud"></option>
+                        <option value="Zilver"></option>
+                        <option value="Brons"></option>
+                        <option value="Koper"></option>
+                        <option value="Messing"></option>
+                        <option value="Lood"></option>
+                        <option value="Tin"></option>
+                        <option value="IJzer"></option>
+                        <option value="Glas"></option>
+                        <option value="Keramiek"></option>
+                    </datalist>
                 </div>
             </div>
             <div class="form-row">
@@ -1022,7 +1023,7 @@
             document.getElementById('form-titel').textContent = 'Nieuwe Vondst';
             document.getElementById('categorie').value = 'Munten';
             document.getElementById('inventarisnummer').value = '';
-            document.getElementById('materiaal').value = 'Onbekend';
+            document.getElementById('materiaal').value = '';
             document.getElementById('vondstType').value = 'Signaal (Metaaldetector)';
             document.getElementById('conserveringswijze').value = '';
             
@@ -1097,7 +1098,7 @@
             const data = {
                 categorie: document.getElementById('categorie').value,
                 inventarisnummer: document.getElementById('inventarisnummer').value,
-                materiaal: document.getElementById('materiaal').value,
+                materiaal: document.getElementById('materiaal').value.trim() || 'Onbekend',
                 vondstType: document.getElementById('vondstType').value,
                 conserveringswijze: document.getElementById('conserveringswijze').value,
                 vondstDatum: document.getElementById('vondstDatum').value,
