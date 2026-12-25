@@ -282,7 +282,6 @@
         .tab.active[data-cat="Varia"] { background-color: var(--col-varia); border-color: var(--col-varia); color: #000; font-weight: bold; }
         .tab.active[data-cat="Keramiek"] { background-color: var(--col-keramiek); border-color: var(--col-keramiek); color: #fff; font-weight: bold; }
         .tab.active[data-cat="Kaart"] { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #fff; font-weight: bold; }
-        /* Kaart stijling */
         #map-container {
             display: none;
             width: 100%;
@@ -874,7 +873,7 @@
     </div>
     <!-- Zoekbalk met Wisknop -->
     <div class="search-container" id="zoek-sectie">
-        <input type="text" id="zoek-input" class="search-input" placeholder="🔍 Zoek op titel, datering, materiaal, locatie of info...">
+        <input type="text" id="zoek-input" class="search-input" placeholder="🔍 Zoek op titel, datering, materiaal, staat, locatie, type of info...">
         <button type="button" class="clear-search-btn" onclick="wisZoekbalk()">❌ Wis</button>
     </div>
     <!-- Interactieve Kaart Container -->
@@ -1053,7 +1052,6 @@
             }
             document.getElementById('wrapper-preview4').classList.add('orig-staat-preview');
         }
-        // Hulpfunctie om graden-notatie (bijv. 51°00'36.0"N 2°41'45.6"E) om te zetten naar decimaal
         function parseCoords(inputStr) {
             if (!inputStr) return null;
             let str = inputStr.trim();
@@ -1308,21 +1306,34 @@
             let gefilterd = huidigeFilter === 'Alles' 
                 ? alleVondsten 
                 : alleVondsten.filter(v => v.categorie === huidigeFilter);
-            let bronLijst = (zoekTerm !== '' && huidigeFilter === 'Alles') ? alleVondsten : gefilterd;
-            if (zoekTerm !== '') {
+
+            const zoekWoorden = zoekTerm.split(/\s+/).filter(Boolean);
+            let bronLijst = (zoekWoorden.length > 0 && huidigeFilter === 'Alles') ? alleVondsten : gefilterd;
+
+            if (zoekWoorden.length > 0) {
                 bronLijst = bronLijst.filter(v => {
-                    return (
-                        (v.titel && v.titel.toLowerCase().includes(zoekTerm)) ||
-                        (v.datering && v.datering.toLowerCase().includes(zoekTerm)) ||
-                        (v.materiaal && v.materiaal.toLowerCase().includes(zoekTerm)) ||
-                        (v.inventarisnummer && v.inventarisnummer.toLowerCase().includes(zoekTerm)) ||
-                        (v.conserveringswijze && v.conserveringswijze.toLowerCase().includes(zoekTerm)) ||
-                        (v.locatieNaam && v.locatieNaam.toLowerCase().includes(zoekTerm)) ||
-                        (v.vondstDatum && v.vondstDatum.toLowerCase().includes(zoekTerm)) ||
-                        (v.info && v.info.toLowerCase().includes(zoekTerm)) ||
-                        (v.staat && v.staat.toLowerCase().includes(zoekTerm)) ||
-                        (v.categorie && v.categorie.toLowerCase().includes(zoekTerm))
-                    );
+                    const doorzoekbareTekst = [
+                        v.titel,
+                        v.categorie,
+                        v.inventarisnummer,
+                        v.materiaal,
+                        v.vondstType,
+                        v.conserveringswijze,
+                        v.vondstDatum,
+                        v.staat,
+                        v.diameter ? `${v.diameter} mm` : '',
+                        v.gewicht ? `${v.gewicht} g` : '',
+                        v.datering,
+                        v.locatieNaam,
+                        v.locatieGps,
+                        v.weblink,
+                        v.info
+                    ]
+                        .filter(Boolean)
+                        .join(' ')
+                        .toLowerCase();
+
+                    return zoekWoorden.every(woord => doorzoekbareTekst.includes(woord));
                 });
             }
             if (bronLijst.length === 0) {
@@ -1497,3 +1508,4 @@
     </script>
 </body>
 </html>
+```[cite: 1]
