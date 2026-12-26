@@ -955,10 +955,10 @@
                     <label for="inventarisnummer">🏷️ Inventarisnummer (optioneel)</label>
                     <div class="inv-helper-row">
                         <input type="text" id="inventaris-prefix" class="inv-prefix-input" value="M01-" title="Voorvoegsel (bijv. M01-, 2026-, LOS-)" placeholder="M01-">
-                        <input type="text" id="inventarisnummer" placeholder="Bijv. M01-01 of 2026-001" oninput="markeerHandmatigInventarisnummer()">
+                        <input type="text" id="inventarisnummer" placeholder="Bijv. 03 of M01-03" oninput="markeerHandmatigInventarisnummer()">
                         <button type="button" class="inv-suggest-btn" onclick="stelVolgendInventarisnummerVoor()">✨ Volgend nr.</button>
                     </div>
-                    <div class="inv-hint">Vrijblijvend: pas het voorvoegsel aan of typ zelf een nummer.</div>
+                    <div class="inv-hint">Vrijblijvend: tik enkel een nummer (bv. 03) en het voorvoegsel wordt automatisch mee opgeslagen.</div>
                 </div>
                 <div class="form-group">
                     <label for="materiaal">Metaal / Materiaal</label>
@@ -1527,7 +1527,15 @@
         }
         window.opslaanVondst = async function() {
             const bewerkId = document.getElementById('bewerk-id').value;
-            const invNr = document.getElementById('inventarisnummer').value.trim();
+            const prefix = (document.getElementById('inventaris-prefix')?.value || '').trim();
+            let invNr = document.getElementById('inventarisnummer').value.trim();
+
+            if (invNr && prefix && /^\d+$/.test(invNr)) {
+                const heeftPrefixAl = invNr.toLowerCase().startsWith(prefix.toLowerCase());
+                if (!heeftPrefixAl) {
+                    invNr = `${prefix}${invNr}`;
+                }
+            }
 
             if (invNr) {
                 const dubbel = alleVondsten.find(v =>
@@ -2342,8 +2350,12 @@
             document.getElementById('bewerk-id').value = v.id;
             document.getElementById('form-titel').textContent = 'Vondst Bewerken';
             document.getElementById('categorie').value = v.categorie || 'Munten';
-            document.getElementById('inventaris-prefix').value = CATEGORIE_PREFIX_STANDAARD[v.categorie] || 'M01-';
-            document.getElementById('inventarisnummer').value = v.inventarisnummer || '';
+            const bestaandNr = (v.inventarisnummer || '').trim();
+            const prefixMatch = bestaandNr.match(/^(.+?-)(\d+)$/);
+            document.getElementById('inventaris-prefix').value = prefixMatch
+                ? prefixMatch[1]
+                : (CATEGORIE_PREFIX_STANDAARD[v.categorie] || 'M01-');
+            document.getElementById('inventarisnummer').value = bestaandNr;
             inventarisHandmatigAangepast = true;
             document.getElementById('materiaal').value = v.materiaal || 'Onbekend';
             document.getElementById('vondstType').value = v.vondstType || 'Signaal (Metaaldetector)';
