@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Metaaldetectievondsten - Museum Editie</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
@@ -21,8 +21,6 @@
             --accent-gold: #f1c40f;
             --accent-blue: #3498db;
             --accent-red: #ff3838;
-            --btn-green: #2ecc71;
-            --btn-purple: #9b59b6;
             --col-munten: #ffd700;
             --col-gespen: #00b4d8;
             --col-knopen: #00f5d4;
@@ -55,16 +53,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
             text-align: center;
-        }
-        .detector-icon-svg {
-            width: 32px;
-            height: 32px;
-            fill: var(--accent-gold);
-            filter: drop-shadow(0 0 6px rgba(241, 196, 15, 0.5));
-            flex-shrink: 0;
-            display: block;
         }
         .main-app-title {
             font-family: 'Playfair Display', serif;
@@ -86,152 +76,63 @@
             font-weight: 600;
             border-radius: 6px;
             cursor: pointer;
-            width: auto;
-            margin: 0;
             white-space: nowrap;
-            transition: all 0.2s;
         }
         .btn-top-invoer:hover { background-color: rgba(241, 196, 15, 0.15); }
-        .stats-dashboard {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 25px;
-            padding: 5px;
-        }
+        .stats-dashboard { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
         .stat-item {
-            flex: 1;
-            min-width: 110px;
-            text-align: center;
-            padding: 12px 8px;
-            border-radius: 8px;
-            border: 1px solid #334155;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-            transition: transform 0.2s, border-color 0.2s;
-            cursor: pointer;
+            flex: 1; min-width: 110px; text-align: center; padding: 12px 8px;
+            border-radius: 8px; border: 1px solid #334155; background: var(--card-bg); cursor: pointer;
         }
-        .stat-item:hover { transform: translateY(-2px); }
-        .stat-item.total { border-color: rgba(241, 196, 15, 0.5); background: linear-gradient(135deg, #1a202c 0%, rgba(241, 196, 15, 0.2) 100%); }
-        .stat-item.munt { border-color: var(--col-munten); background: linear-gradient(135deg, #1a202c 0%, rgba(255, 215, 0, 0.18) 100%); }
-        .stat-item.gesp { border-color: var(--col-gespen); background: linear-gradient(135deg, #1a202c 0%, rgba(0, 180, 216, 0.18) 100%); }
-        .stat-item.knoop { border-color: var(--col-knopen); background: linear-gradient(135deg, #1a202c 0%, rgba(0, 245, 212, 0.18) 100%); }
-        .stat-item.mili { border-color: var(--col-militaria); background: linear-gradient(135deg, #1a202c 0%, rgba(255, 77, 77, 0.18) 100%); }
-        .stat-item.voorw { border-color: var(--col-voorwerpen); background: linear-gradient(135deg, #1a202c 0%, rgba(0, 230, 118, 0.18) 100%); }
-        .stat-item.lood { border-color: var(--col-loodjes); background: linear-gradient(135deg, #1a202c 0%, rgba(249, 115, 22, 0.18) 100%); }
-        .stat-item.hang { border-color: var(--col-hangertjes); background: linear-gradient(135deg, #1a202c 0%, rgba(236, 72, 153, 0.18) 100%); }
-        .stat-item.varia { border-color: var(--col-varia); background: linear-gradient(135deg, #1a202c 0%, rgba(139, 92, 246, 0.18) 100%); }
-        .stat-item.kera { border-color: var(--col-keramiek); background: linear-gradient(135deg, #1a202c 0%, rgba(217, 119, 6, 0.18) 100%); }
-        .stat-val { font-size: 22px; font-weight: bold; color: white; margin-bottom: 2px; }
+        .stat-item.total { border-color: rgba(241, 196, 15, 0.5); }
+        .stat-val { font-size: 22px; font-weight: bold; color: white; }
         .stat-item.total .stat-val { color: var(--accent-gold); }
-        .stat-lbl { font-size: 11px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; font-weight: bold; }
-        h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--accent-gold); margin-top: 5px; margin-bottom: 15px; }
+        .stat-lbl { font-size: 11px; color: #cbd5e1; text-transform: uppercase; font-weight: bold; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--accent-gold); margin: 5px 0 15px; }
         .app-page { display: none; }
         .app-page.active { display: block; }
         .form-container {
-            background-color: var(--card-bg);
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            border: 1px solid #334155;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            background-color: var(--card-bg); padding: 20px; border-radius: 12px;
+            margin-bottom: 25px; border: 1px solid #334155;
         }
         .form-row { display: flex; gap: 15px; flex-wrap: wrap; }
-        .form-row .form-group { flex: 1; min-width: 150px; }
-        .form-group { margin-bottom: 18px; }
+        .form-row .form-group { flex: 1; min-width: 160px; }
+        .form-group { margin-bottom: 16px; }
         label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #cbd5e1; }
         input, select, textarea {
-            width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #475569 !important;
-            background-color: #0d1117 !important;
-            color: #f1f5f9 !important;
-            box-sizing: border-box;
-            font-size: 16px;
-            font-family: inherit;
-            outline: none !important;
-            box-shadow: none !important;
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569;
+            background-color: #0d1117; color: #f1f5f9; box-sizing: border-box; font-size: 15px;
         }
-        input:focus, select:focus, textarea:focus { border-color: var(--accent-gold) !important; }
-        .inv-helper-row { display: flex; gap: 8px; align-items: center; }
-        .inv-prefix-input { width: 96px !important; flex: 0 0 96px; padding: 12px 10px !important; font-size: 14px !important; }
-        .inv-suggest-btn {
-            background-color: #0d1117;
-            color: var(--accent-gold);
-            border: 1px solid rgba(241, 196, 15, 0.55);
-            padding: 12px 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            transition: background-color 0.2s;
-        }
-        .inv-suggest-btn:hover { background-color: rgba(241, 196, 15, 0.15); }
-        .inv-hint { font-size: 11.5px; color: #94a3b8; margin-top: 5px; }
         textarea { height: 90px; resize: vertical; }
-        .search-container { display: flex; gap: 10px; margin-bottom: 20px; }
-        .search-input {
-            flex: 1;
-            padding: 12px 16px;
-            border-radius: 8px;
-            border: 1px solid #475569;
-            background-color: var(--card-bg);
-            color: #f1f5f9;
-            font-size: 15px;
-            box-sizing: border-box;
-            outline: none;
-            transition: border-color 0.2s;
+        .inv-helper-row { display: flex; gap: 8px; align-items: center; }
+        .inv-prefix-input { width: 96px !important; flex: 0 0 96px; padding: 12px 10px !important; }
+        .inv-suggest-btn {
+            background-color: #0d1117; color: var(--accent-gold);
+            border: 1px solid rgba(241, 196, 15, 0.55); padding: 12px; border-radius: 8px;
+            font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
         }
-        .search-input:focus { border-color: var(--accent-gold); }
-        .clear-search-btn {
-            background-color: rgba(255, 56, 56, 0.2);
-            color: #ff6b6b;
-            border: 1px solid var(--accent-red);
-            padding: 0 16px;
-            font-weight: bold;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background-color 0.2s;
-        }
-        .clear-search-btn:hover { background-color: rgba(255, 56, 56, 0.35); }
+        .inv-hint { font-size: 11.5px; color: #94a3b8; margin-top: 5px; }
         .quick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
         .tag-btn {
-            background-color: #1a202c;
-            color: #cbd5e1;
-            border: 1px solid #475569;
-            padding: 4px 10px;
-            font-size: 12px;
-            border-radius: 4px;
-            cursor: pointer;
+            background-color: #1a202c; color: #cbd5e1; border: 1px solid #475569;
+            padding: 4px 10px; font-size: 12px; border-radius: 4px; cursor: pointer;
         }
-        .tag-btn:hover { border-color: var(--accent-gold); color: white; }
-        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; padding-bottom: 5px; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
         .tab {
-            padding: 10px 18px;
-            background-color: var(--card-bg);
-            border-radius: 30px;
-            white-space: nowrap;
-            cursor: pointer;
-            border: 2px solid #475569;
-            font-size: 14px;
-            color: #cbd5e1;
-            font-weight: 600;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
-            transition: transform 0.2s, background-color 0.2s, border-color 0.2s, color 0.2s;
+            padding: 10px 16px; background-color: var(--card-bg); border-radius: 30px;
+            cursor: pointer; border: 2px solid #475569; font-size: 14px; color: #cbd5e1; font-weight: 600;
         }
-        .tab.active[data-cat="Alles"] { background-color: var(--accent-gold); border-color: var(--accent-gold); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Munten"] { background-color: var(--col-munten); border-color: var(--col-munten); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Gespen"] { background-color: var(--col-gespen); border-color: var(--col-gespen); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Knopen"] { background-color: var(--col-knopen); border-color: var(--col-knopen); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Militaria"] { background-color: var(--col-militaria); border-color: var(--col-militaria); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Gebruiksvoorwerpen"] { background-color: var(--col-voorwerpen); border-color: var(--col-voorwerpen); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Loodjes"] { background-color: var(--col-loodjes); border-color: var(--col-loodjes); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Hangertjes"] { background-color: var(--col-hangertjes); border-color: var(--col-hangertjes); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Varia"] { background-color: var(--col-varia); border-color: var(--col-varia); color: #000; font-weight: bold; }
-        .tab.active[data-cat="Keramiek"] { background-color: var(--col-keramiek); border-color: var(--col-keramiek); color: #fff; font-weight: bold; }
-        .tab.active[data-cat="Kaart"] { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #fff; font-weight: bold; }
+        .tab.active { background-color: var(--accent-gold); border-color: var(--accent-gold); color: #000; }
+        .tab.active[data-cat="Kaart"] { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+        .search-container { display: flex; gap: 10px; margin-bottom: 20px; }
+        .search-input {
+            flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid #475569;
+            background-color: var(--card-bg); color: #f1f5f9; font-size: 15px;
+        }
+        .clear-search-btn {
+            background-color: rgba(255, 56, 56, 0.2); color: #ff6b6b;
+            border: 1px solid var(--accent-red); padding: 0 16px; border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
         #map-section { display: none; margin-bottom: 20px; }
         #map-section.active { display: block; }
         .map-toolbar {
@@ -241,10 +142,8 @@
         }
         .map-btn {
             background-color: #0d1117; color: #f1f5f9; border: 1px solid #475569;
-            padding: 8px 12px; border-radius: 7px; font-size: 13px; font-weight: 600;
-            cursor: pointer; transition: all 0.2s;
+            padding: 8px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer;
         }
-        .map-btn:hover { border-color: var(--accent-gold); }
         .map-btn.active { background-color: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
         .map-btn.save { background-color: rgba(46, 204, 113, 0.2); color: #2ecc71; border-color: #2ecc71; }
         .map-btn.danger { background-color: rgba(255, 56, 56, 0.18); color: #ff6b6b; border-color: var(--accent-red); }
@@ -257,103 +156,70 @@
         .map-filter-panel.active, .veld-draw-panel.active { display: block; }
         .map-filter-grid, .veld-draw-grid { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
         .map-filter-grid > *, .veld-draw-grid > * { flex: 1; min-width: 150px; }
-        .map-filter-grid input, .map-filter-grid select { padding: 9px 10px; font-size: 14px; }
         .cat-dropdown { position: relative; }
         .cat-dropdown-btn {
-            width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid #475569;
-            background-color: #0d1117; color: #f1f5f9; font-size: 14px; font-family: inherit;
-            display: flex; align-items: center; justify-content: space-between; gap: 8px;
-            cursor: pointer; text-align: left; box-sizing: border-box;
+            width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #475569;
+            background-color: #0d1117; color: #f1f5f9; font-size: 14px;
+            display: flex; align-items: center; justify-content: space-between; cursor: pointer;
         }
         .cat-dropdown-menu {
             display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0;
             background-color: #0d1117; border: 1px solid var(--accent-gold); border-radius: 8px;
-            padding: 6px; z-index: 1200; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
-            max-height: 280px; overflow-y: auto;
+            padding: 6px; z-index: 1200; max-height: 260px; overflow-y: auto;
         }
         .cat-dropdown.open .cat-dropdown-menu { display: block; }
         .cat-dropdown-option {
-            width: 100%; background: transparent; border: none; border-radius: 6px;
-            color: #f1f5f9; font-size: 13.5px; font-family: inherit; padding: 7px 9px;
-            display: flex; align-items: center; gap: 9px; cursor: pointer; text-align: left;
+            width: 100%; background: transparent; border: none; color: #f1f5f9;
+            padding: 7px 9px; display: flex; align-items: center; gap: 9px; cursor: pointer; text-align: left;
         }
-        .cat-dropdown-option:hover, .cat-dropdown-option.active {
-            background-color: rgba(241, 196, 15, 0.16); color: var(--accent-gold); font-weight: 600;
-        }
-        .cat-dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #ffffff; flex-shrink: 0; }
+        .cat-dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; flex-shrink: 0; }
         .map-filter-footer, .veld-draw-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
         #map-container { width: 100%; height: 550px; border-radius: 12px; border: 2px solid #334155; }
-        .vondst-card {
-            background-color: var(--card-bg); border-radius: 12px; padding: 18px;
-            margin-bottom: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); border-left: 6px solid #475569;
-        }
-        .vondst-card.cat-Munten { border-left-color: var(--col-munten); }
-        .vondst-card.cat-Gespen { border-left-color: var(--col-gespen); }
-        .vondst-card.cat-Knopen { border-left-color: var(--col-knopen); }
-        .vondst-card.cat-Militaria { border-left-color: var(--col-militaria); }
-        .vondst-card.cat-Gebruiksvoorwerpen { border-left-color: var(--col-voorwerpen); }
-        .vondst-card.cat-Loodjes { border-left-color: var(--col-loodjes); }
-        .vondst-card.cat-Hangertjes { border-left-color: var(--col-hangertjes); }
-        .vondst-card.cat-Varia { border-left-color: var(--col-varia); }
-        .vondst-card.cat-Keramiek { border-left-color: var(--col-keramiek); }
-        .vondst-header {
-            display: flex; justify-content: space-between; align-items: center;
-            font-family: 'Playfair Display', serif; font-size: 20px; font-weight: bold;
-            background-color: rgba(13, 17, 23, 0.8); padding: 10px 14px; border-radius: 6px; margin-bottom: 14px;
-        }
-        .vondst-titel-text { color: var(--accent-gold) !important; }
-        .vondst-cat-badge { font-size: 13px; font-family: 'Segoe UI', sans-serif; text-transform: uppercase; font-weight: bold; }
-        .vondst-grid-meta {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            gap: 8px 15px; margin-bottom: 10px; padding: 12px 14px;
-            border-radius: 0 8px 8px 0; border-left: 5px solid #475569; background-color: rgba(255, 255, 255, 0.04);
-        }
-        .vondst-meta { font-size: 14px; color: #f1f5f9; }
-        .vondst-meta b { color: #94a3b8; }
-        .foto-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; }
-        .img-wrapper {
-            position: relative; width: 110px; height: 110px; border: 2px solid #475569 !important;
-            border-radius: 8px; overflow: hidden; cursor: pointer; background-color: #0d1117 !important;
+        #map-container.drawing { cursor: crosshair !important; border-color: var(--accent-gold); }
+        .marker-cluster-custom {
+            background: rgba(13, 17, 23, 0.92); border: 2.5px solid var(--accent-gold);
+            border-radius: 50%; color: var(--accent-gold); font-weight: 700;
             display: flex; align-items: center; justify-content: center;
         }
-        .img-wrapper.orig-staat-wrapper { border: 2px dashed var(--accent-gold) !important; }
+        .vondst-card {
+            background-color: var(--card-bg); border-radius: 12px; padding: 18px;
+            margin-bottom: 18px; border-left: 6px solid #475569;
+        }
+        .vondst-header { display: flex; justify-content: space-between; align-items: center; font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 12px; }
+        .vondst-titel-text { color: var(--accent-gold); }
+        .vondst-grid-meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px 15px; margin-bottom: 10px; }
+        .btn-toggle-info {
+            background-color: #0d1117; color: var(--accent-gold); border: 1px solid rgba(241, 196, 15, 0.4);
+            padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;
+        }
+        .info-content-box {
+            display: none; margin-top: 8px; padding: 12px; background-color: #0d1117;
+            border: 1px solid #334155; border-radius: 8px; font-size: 13.5px; color: #cbd5e1;
+        }
+        .foto-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .img-wrapper {
+            position: relative; width: 110px; height: 110px; border: 2px solid #475569;
+            border-radius: 8px; overflow: hidden; cursor: pointer; background-color: #0d1117;
+        }
+        .img-wrapper.orig-staat-wrapper { border-style: dashed; border-color: var(--accent-gold); }
         .card-img { width: 100%; height: 100%; object-fit: contain; }
-        .zoom-icon, .orig-label {
-            position: absolute; background-color: rgba(0,0,0,0.8); color: var(--accent-gold);
-            border-radius: 4px; padding: 2px 5px; font-size: 10px; font-weight: bold;
-        }
-        .zoom-icon { bottom: 4px; right: 4px; }
-        .orig-label { top: 4px; left: 4px; background-color: rgba(241, 196, 15, 0.9); color: #000; }
-        .preview-img-container { display: flex; flex-wrap: wrap; gap: 15px; margin: 12px 0 15px; }
+        .preview-img-container { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
         .preview-wrapper {
-            display: none; flex-direction: column; width: 22%; min-width: 120px; flex-grow: 1;
-            align-items: center; background-color: #0d1117; padding: 10px; border-radius: 8px; border: 1px solid #475569;
+            display: none; flex-direction: column; width: 160px; align-items: center;
+            background-color: #0d1117; padding: 8px; border-radius: 8px; border: 1px solid #475569;
         }
-        .preview-wrapper.orig-staat-preview { border: 1px dashed var(--accent-gold); }
-        .preview-img { max-width: 100%; max-height: 110px; border-radius: 6px; object-fit: contain; }
-        .foto-type-select { margin-top: 6px; font-size: 11px; padding: 4px; }
-        .btn-delete-photo {
-            background-color: rgba(255, 56, 56, 0.2); color: #ff6b6b; border: 1px solid var(--accent-red);
-            font-size: 11px; padding: 5px 8px; border-radius: 4px; cursor: pointer; margin-top: 6px; font-weight: bold; width: 100%;
-        }
-        .action-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; border-top: 1px solid #334155; padding-top: 12px; }
-        .btn-small { padding: 8px 14px; font-size: 13px; border-radius: 6px; font-weight: bold; cursor: pointer; background-color: #0d1117 !important; }
-        .btn-edit { color: #f39c12 !important; border: 1px solid rgba(243, 156, 18, 0.5) !important; }
-        .btn-delete { color: #ff6b6b !important; border: 1px solid rgba(255, 56, 56, 0.5) !important; }
+        .preview-img { max-width: 100%; max-height: 100px; object-fit: contain; }
+        .action-buttons { display: flex; gap: 8px; margin-top: 12px; border-top: 1px solid #334155; padding-top: 10px; }
+        .btn-small { padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; background: #0d1117; }
+        .btn-edit { color: #f39c12; border: 1px solid rgba(243, 156, 18, 0.5); }
+        .btn-delete { color: #ff6b6b; border: 1px solid rgba(255, 56, 56, 0.5); }
         .form-buttons-row { display: flex; gap: 10px; }
-        button.main-btn { flex: 2; padding: 14px; background-color: var(--accent-gold); color: #000; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
-        button.cancel-btn { flex: 1; padding: 14px; background-color: #0d1117; color: #cbd5e1; border: 1px solid #475569; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
-        button.gps-btn { background-color: #0d1117; color: var(--col-gespen); border: 1px solid rgba(0, 180, 216, 0.5); margin-top: 6px; padding: 10px; font-size: 14px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; }
-        #scroll-top-btn {
-            position: fixed; bottom: 25px; right: 25px; z-index: 999; background-color: var(--card-bg);
-            color: var(--accent-gold); border: 2px solid var(--accent-gold); width: 46px; height: 46px;
-            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;
-            cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
-        }
-        #scroll-top-btn.show { opacity: 1; visibility: visible; }
-        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; }
-        .lightbox-img { max-width: 90%; max-height: 80%; border-radius: 8px; border: 2px solid var(--accent-gold); }
-        .lightbox-close { position: absolute; top: 20px; right: 20px; background-color: #11151c; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        button.main-btn { flex: 2; padding: 14px; background-color: var(--accent-gold); color: #000; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        button.cancel-btn { flex: 1; padding: 14px; background-color: #0d1117; color: #cbd5e1; border: 1px solid #475569; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        button.gps-btn { background-color: #0d1117; color: var(--col-gespen); border: 1px solid rgba(0, 180, 216, 0.5); margin-top: 6px; padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; }
+        .lightbox-img { max-width: 90%; max-height: 85%; border: 2px solid var(--accent-gold); border-radius: 8px; }
+        .lightbox-close { position: absolute; top: 20px; right: 20px; background: #11151c; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -366,16 +232,16 @@
     </div>
 
     <div class="stats-dashboard" id="dashboard-balk">
-        <div class="stat-item total" onclick="filterCategorie('Alles')"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">📜 Totaal</div></div>
-        <div class="stat-item munt" onclick="filterCategorie('Munten')"><div class="stat-val" id="stat-munten">0</div><div class="stat-lbl">🪙 Munten</div></div>
-        <div class="stat-item gesp" onclick="filterCategorie('Gespen')"><div class="stat-val" id="stat-gespen">0</div><div class="stat-lbl">🔍 Gespen</div></div>
-        <div class="stat-item knoop" onclick="filterCategorie('Knopen')"><div class="stat-val" id="stat-knopen">0</div><div class="stat-lbl">🧷 Knopen</div></div>
-        <div class="stat-item mili" onclick="filterCategorie('Militaria')"><div class="stat-val" id="stat-militaria">0</div><div class="stat-lbl">🛡 Militaria</div></div>
-        <div class="stat-item voorw" onclick="filterCategorie('Gebruiksvoorwerpen')"><div class="stat-val" id="stat-voorwerpen">0</div><div class="stat-lbl">🗝️ Voorw.</div></div>
-        <div class="stat-item lood" onclick="filterCategorie('Loodjes')"><div class="stat-val" id="stat-loodjes">0</div><div class="stat-lbl">⚖️ Loodjes</div></div>
-        <div class="stat-item hang" onclick="filterCategorie('Hangertjes')"><div class="stat-val" id="stat-hangertjes">0</div><div class="stat-lbl">📿 Hangertjes</div></div>
-        <div class="stat-item varia" onclick="filterCategorie('Varia')"><div class="stat-val" id="stat-varia">0</div><div class="stat-lbl">📦 Varia</div></div>
-        <div class="stat-item kera" onclick="filterCategorie('Keramiek')"><div class="stat-val" id="stat-keramiek">0</div><div class="stat-lbl">🏺 Keramiek</div></div>
+        <div class="stat-item total" onclick="filterCategorie('Alles')"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">Totaal</div></div>
+        <div class="stat-item" onclick="filterCategorie('Munten')"><div class="stat-val" id="stat-munten">0</div><div class="stat-lbl">Munten</div></div>
+        <div class="stat-item" onclick="filterCategorie('Gespen')"><div class="stat-val" id="stat-gespen">0</div><div class="stat-lbl">Gespen</div></div>
+        <div class="stat-item" onclick="filterCategorie('Knopen')"><div class="stat-val" id="stat-knopen">0</div><div class="stat-lbl">Knopen</div></div>
+        <div class="stat-item" onclick="filterCategorie('Militaria')"><div class="stat-val" id="stat-militaria">0</div><div class="stat-lbl">Militaria</div></div>
+        <div class="stat-item" onclick="filterCategorie('Gebruiksvoorwerpen')"><div class="stat-val" id="stat-voorwerpen">0</div><div class="stat-lbl">Voorw.</div></div>
+        <div class="stat-item" onclick="filterCategorie('Loodjes')"><div class="stat-val" id="stat-loodjes">0</div><div class="stat-lbl">Loodjes</div></div>
+        <div class="stat-item" onclick="filterCategorie('Hangertjes')"><div class="stat-val" id="stat-hangertjes">0</div><div class="stat-lbl">Hangertjes</div></div>
+        <div class="stat-item" onclick="filterCategorie('Varia')"><div class="stat-val" id="stat-varia">0</div><div class="stat-lbl">Varia</div></div>
+        <div class="stat-item" onclick="filterCategorie('Keramiek')"><div class="stat-val" id="stat-keramiek">0</div><div class="stat-lbl">Keramiek</div></div>
     </div>
 
     <div id="page-invoer" class="app-page">
@@ -384,36 +250,35 @@
             <input type="hidden" id="bewerk-id" value="">
             <div class="form-row">
                 <div class="form-group">
-                    <label for="categorie">Categorie (Mapje)</label>
+                    <label for="categorie">Categorie</label>
                     <select id="categorie" onchange="onCategorieGewijzigd()">
-                        <option value="Munten">🪙 Munten</option>
-                        <option value="Gespen">🔍 Gespen</option>
-                        <option value="Knopen">🧷 Knopen</option>
-                        <option value="Militaria">🛡️ Militaria</option>
-                        <option value="Gebruiksvoorwerpen">🗝️ Gebruiksvoorwerpen</option>
-                        <option value="Loodjes">⚖️ Loodjes</option>
-                        <option value="Hangertjes">📿 Hangertjes</option>
-                        <option value="Varia">📦 Varia</option>
-                        <option value="Keramiek">🏺 Keramiek</option>
+                        <option value="Munten">Munten</option>
+                        <option value="Gespen">Gespen</option>
+                        <option value="Knopen">Knopen</option>
+                        <option value="Militaria">Militaria</option>
+                        <option value="Gebruiksvoorwerpen">Gebruiksvoorwerpen</option>
+                        <option value="Loodjes">Loodjes</option>
+                        <option value="Hangertjes">Hangertjes</option>
+                        <option value="Varia">Varia</option>
+                        <option value="Keramiek">Keramiek</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="inventarisnummer">🏷️ Inventarisnummer (optioneel)</label>
+                    <label for="inventarisnummer">Inventarisnummer (optioneel)</label>
                     <div class="inv-helper-row">
-                        <input type="text" id="inventaris-prefix" class="inv-prefix-input" value="M01-" title="Voorvoegsel (lokaal per categorie onthouden)" placeholder="M01-" oninput="onPrefixGewijzigd()">
-                        <input type="text" id="inventarisnummer" placeholder="Enkel nummer, bv. 04" oninput="markeerHandmatigInventarisnummer()">
+                        <input type="text" id="inventaris-prefix" class="inv-prefix-input" value="M01-" oninput="onPrefixGewijzigd()">
+                        <input type="text" id="inventarisnummer" placeholder="Enkel nr., bv. 04" oninput="markeerHandmatigInventarisnummer()">
                         <button type="button" class="inv-suggest-btn" onclick="stelVolgendInventarisnummerVoor()">✨ Volgend nr.</button>
                     </div>
-                    <div class="inv-hint">Links: voorvoegsel (lokaal per categorie onthouden). Rechts: enkel het nummer. Bij opslaan wordt dit samengevoegd.</div>
+                    <div class="inv-hint">Links: voorvoegsel (per categorie onthouden). Rechts: enkel nummer.</div>
                 </div>
                 <div class="form-group">
                     <label for="materiaal">Metaal / Materiaal</label>
-                    <input type="text" id="materiaal" list="materiaal-lijst" placeholder="Kies of typ zelf materiaal...">
+                    <input type="text" id="materiaal" list="materiaal-lijst" placeholder="Kies of typ zelf...">
                     <datalist id="materiaal-lijst">
-                        <option value="Onbekend"></option><option value="Goud"></option><option value="Zilver"></option>
-                        <option value="Brons"></option><option value="Koper"></option><option value="Messing"></option>
-                        <option value="Lood"></option><option value="Tin"></option><option value="IJzer"></option>
-                        <option value="Glas"></option><option value="Keramiek"></option>
+                        <option value="Onbekend"><option value="Goud"><option value="Zilver"><option value="Brons">
+                        <option value="Koper"><option value="Messing"><option value="Lood"><option value="Tin">
+                        <option value="IJzer"><option value="Glas"><option value="Keramiek">
                     </datalist>
                 </div>
             </div>
@@ -422,102 +287,98 @@
                 <div class="form-group">
                     <label for="vondstType">Type Vondst</label>
                     <select id="vondstType">
-                        <option value="Signaal (Metaaldetector)">🌟 Signaal (Metaaldetector)</option>
-                        <option value="Oogvondst (Zonder detector)">👀 Oogvondst (Zonder detector)</option>
+                        <option value="Signaal (Metaaldetector)">Signaal (Metaaldetector)</option>
+                        <option value="Oogvondst (Zonder detector)">Oogvondst (Zonder detector)</option>
                     </select>
                 </div>
-            </div>
-
-            <div class="form-group">
-                <label for="conserveringswijze">🛡️ Conserveringswijze / Behandeling</label>
-                <input type="text" id="conserveringswijze" placeholder="Typ je eigen behandeling...">
-                <div class="quick-tags">
-                    <button type="button" class="tag-btn" onclick="setConservering('Nog te behandelen')">⏳ Nog te behandelen</button>
-                    <button type="button" class="tag-btn" onclick="setConservering('Alleen afgespoeld met water')">💧 Afgespoeld met water</button>
-                    <button type="button" class="tag-btn" onclick="setConservering('Mechanisch gereinigd')">🪡 Mechanisch gereinigd</button>
-                    <button type="button" class="tag-btn" onclick="setConservering('Gedestilleerd water bad')">🧪 Gedestilleerd water</button>
-                    <button type="button" class="tag-btn" onclick="setConservering('Conserverende laklaag / Paraloid')">✨ Paraloid / Laklaag</button>
+                <div class="form-group"><label for="vondstDatum">Vondstdatum</label><input type="date" id="vondstDatum"></div>
+                <div class="form-group">
+                    <label for="staat">Staat</label>
+                    <select id="staat">
+                        <option value="Bodemvondst (Topeffect)">Bodemvondst (Topeffect)</option>
+                        <option value="Prachtig">Prachtig</option><option value="Mooi">Mooi</option>
+                        <option value="Matig">Matig</option><option value="Onleesbaar">Onleesbaar</option>
+                        <option value="Voorkant blank">Voorkant blank</option><option value="Achterkant blank">Achterkant blank</option>
+                        <option value="Fragment">Fragment</option>
+                    </select>
                 </div>
             </div>
 
             <div class="form-row">
-                <div class="form-group"><label for="vondstDatum">📅 Vondstdatum</label><input type="date" id="vondstDatum"></div>
-                <div class="form-group">
-                    <label for="staat">Staat van de vondst</label>
-                    <select id="staat">
-                        <option value="Bodemvondst (Topeffect)">Bodemvondst (Topeffect)</option>
-                        <option value="Prachtig">✨ Prachtig</option><option value="Mooi">👍 Mooi</option>
-                        <option value="Matig">📉 Matig</option><option value="Onleesbaar">❌ Onleesbaar / Afgesleten</option>
-                        <option value="Voorkant blank">🔲 Voorkant blank</option><option value="Achterkant blank">🔲 Achterkant blank</option>
-                        <option value="Fragment">🧩 Fragment / Stukje</option>
-                    </select>
-                </div>
                 <div class="form-group"><label for="diameter">Diameter (mm)</label><input type="number" id="diameter" step="0.1"></div>
-                <div class="form-group"><label for="gewicht">Gewicht (gram)</label><input type="number" id="gewicht" step="0.01"></div>
+                <div class="form-group"><label for="gewicht">Gewicht (g)</label><input type="number" id="gewicht" step="0.01"></div>
+                <div class="form-group"><label for="titel">Beschrijving / Naam</label><input type="text" id="titel"></div>
             </div>
 
-            <div class="form-group"><label for="titel">Beschrijving / Naam</label><input type="text" id="titel"></div>
             <div class="form-group">
-                <label for="datering">Vermoedelijke Periode</label>
+                <label for="datering">Periode</label>
                 <input type="text" id="datering">
                 <div class="quick-tags">
                     <button type="button" class="tag-btn" onclick="setDatering('Romeins')">Romeins</button>
                     <button type="button" class="tag-btn" onclick="setDatering('Middeleeuws')">Middeleeuws</button>
-                    <button type="button" class="tag-btn" onclick="setDatering('16e eeuw')">16e eeuw</button>
-                    <button type="button" class="tag-btn" onclick="setDatering('17e eeuw')">17e eeuw</button>
                     <button type="button" class="tag-btn" onclick="setDatering('18e eeuw')">18e eeuw</button>
-                    <button type="button" class="tag-btn" onclick="setDatering('19e eeuw')">19e eeuw</button>
                     <button type="button" class="tag-btn" onclick="setDatering('WO1')">WO1</button>
                     <button type="button" class="tag-btn" onclick="setDatering('WO2')">WO2</button>
                 </div>
             </div>
-            <div class="form-group"><label for="locatie-naam">📍 Stad / Dorp / Zoekveld</label><input type="text" id="locatie-naam"></div>
+
             <div class="form-group">
-                <label for="locatie-gps">🌍 Coördinaten of Google Maps Link</label>
+                <label for="conserveringswijze">Conservering</label>
+                <input type="text" id="conserveringswijze">
+                <div class="quick-tags">
+                    <button type="button" class="tag-btn" onclick="setConservering('Nog te behandelen')">Nog te behandelen</button>
+                    <button type="button" class="tag-btn" onclick="setConservering('Alleen afgespoeld met water')">Afgespoeld</button>
+                    <button type="button" class="tag-btn" onclick="setConservering('Paraloid / Laklaag')">Paraloid</button>
+                </div>
+            </div>
+
+            <div class="form-group"><label for="locatie-naam">Stad / Dorp / Zoekveld</label><input type="text" id="locatie-naam"></div>
+            <div class="form-group">
+                <label for="locatie-gps">Coördinaten of Google Maps Link</label>
                 <input type="text" id="locatie-gps">
                 <button type="button" class="gps-btn" onclick="haalGPS()">📍 Leg Huidige Exacte GPS Vast</button>
             </div>
-            <div class="form-group"><label for="weblink">🌐 Referentie Website / Link</label><input type="url" id="weblink"></div>
-            <div class="form-group"><label for="info">📜 Extra Informatie</label><textarea id="info"></textarea></div>
+            <div class="form-group"><label for="weblink">Referentie Link</label><input type="url" id="weblink"></div>
+            <div class="form-group"><label for="info">Extra Informatie</label><textarea id="info"></textarea></div>
 
             <div class="form-row">
-                <div class="form-group"><label for="foto1">📸 Foto 1</label><input type="file" id="foto1" accept="image/*" onchange="verwerkFoto(event, 1)"></div>
-                <div class="form-group"><label for="foto2">📸 Foto 2</label><input type="file" id="foto2" accept="image/*" onchange="verwerkFoto(event, 2)"></div>
-                <div class="form-group"><label for="foto3">📸 Foto 3</label><input type="file" id="foto3" accept="image/*" onchange="verwerkFoto(event, 3)"></div>
-                <div class="form-group"><label for="foto4">📸 Foto 4</label><input type="file" id="foto4" accept="image/*" onchange="verwerkFoto(event, 4)"></div>
+                <div class="form-group"><label for="foto1">Foto 1</label><input type="file" id="foto1" accept="image/*" onchange="verwerkFoto(event, 1)"></div>
+                <div class="form-group"><label for="foto2">Foto 2</label><input type="file" id="foto2" accept="image/*" onchange="verwerkFoto(event, 2)"></div>
+                <div class="form-group"><label for="foto3">Foto 3</label><input type="file" id="foto3" accept="image/*" onchange="verwerkFoto(event, 3)"></div>
+                <div class="form-group"><label for="foto4">Foto 4</label><input type="file" id="foto4" accept="image/*" onchange="verwerkFoto(event, 4)"></div>
             </div>
 
             <div class="preview-img-container">
-                <div id="wrapper-preview1" class="preview-wrapper"><span>Foto 1</span><img id="img-preview1" class="preview-img"><select id="type-foto1" class="foto-type-select" onchange="updateFotoType(1)"><option value="eigen">📸 Eigen Vondst</option><option value="referentie">💡 Originele Staat / Ref</option></select><button type="button" class="btn-delete-photo" onclick="wisSpecifiekeFoto(1)">🗑️ Wis</button></div>
-                <div id="wrapper-preview2" class="preview-wrapper"><span>Foto 2</span><img id="img-preview2" class="preview-img"><select id="type-foto2" class="foto-type-select" onchange="updateFotoType(2)"><option value="eigen">📸 Eigen Vondst</option><option value="referentie">💡 Originele Staat / Ref</option></select><button type="button" class="btn-delete-photo" onclick="wisSpecifiekeFoto(2)">🗑️ Wis</button></div>
-                <div id="wrapper-preview3" class="preview-wrapper"><span>Foto 3</span><img id="img-preview3" class="preview-img"><select id="type-foto3" class="foto-type-select" onchange="updateFotoType(3)"><option value="eigen">📸 Eigen Vondst</option><option value="referentie">💡 Originele Staat / Ref</option></select><button type="button" class="btn-delete-photo" onclick="wisSpecifiekeFoto(3)">🗑️ Wis</button></div>
-                <div id="wrapper-preview4" class="preview-wrapper orig-staat-preview"><span>Foto 4</span><img id="img-preview4" class="preview-img"><select id="type-foto4" class="foto-type-select" onchange="updateFotoType(4)"><option value="referentie" selected>💡 Originele Staat / Ref</option><option value="eigen">📸 Eigen Vondst</option></select><button type="button" class="btn-delete-photo" onclick="wisSpecifiekeFoto(4)">🗑️ Wis</button></div>
+                <div id="wrapper-preview1" class="preview-wrapper"><img id="img-preview1" class="preview-img"><select id="type-foto1" onchange="updateFotoType(1)"><option value="eigen">Eigen Vondst</option><option value="referentie">Referentie</option></select><button type="button" onclick="wisSpecifiekeFoto(1)">Wis</button></div>
+                <div id="wrapper-preview2" class="preview-wrapper"><img id="img-preview2" class="preview-img"><select id="type-foto2" onchange="updateFotoType(2)"><option value="eigen">Eigen Vondst</option><option value="referentie">Referentie</option></select><button type="button" onclick="wisSpecifiekeFoto(2)">Wis</button></div>
+                <div id="wrapper-preview3" class="preview-wrapper"><img id="img-preview3" class="preview-img"><select id="type-foto3" onchange="updateFotoType(3)"><option value="eigen">Eigen Vondst</option><option value="referentie">Referentie</option></select><button type="button" onclick="wisSpecifiekeFoto(3)">Wis</button></div>
+                <div id="wrapper-preview4" class="preview-wrapper"><img id="img-preview4" class="preview-img"><select id="type-foto4" onchange="updateFotoType(4)"><option value="referentie">Referentie</option><option value="eigen">Eigen Vondst</option></select><button type="button" onclick="wisSpecifiekeFoto(4)">Wis</button></div>
             </div>
 
             <div class="form-buttons-row">
                 <button type="button" class="main-btn" onclick="opslaanVondst()">Opslaan in Cloud</button>
-                <button type="button" class="cancel-btn" onclick="toggleInvoerFormulier()">❌ Annuleren</button>
+                <button type="button" class="cancel-btn" onclick="toggleInvoerFormulier()">Annuleren</button>
             </div>
         </div>
     </div>
 
     <div class="tabs" id="filter-tabs">
-        <div class="tab active" data-cat="Alles" onclick="filterCategorie('Alles', this)">📜 Alle Vondsten</div>
-        <div class="tab" data-cat="Munten" onclick="filterCategorie('Munten', this)">🪙 Munten</div>
-        <div class="tab" data-cat="Gespen" onclick="filterCategorie('Gespen', this)">🔍 Gespen</div>
-        <div class="tab" data-cat="Knopen" onclick="filterCategorie('Knopen', this)">🧷 Knopen</div>
-        <div class="tab" data-cat="Militaria" onclick="filterCategorie('Militaria', this)">🛡️ Militaria</div>
-        <div class="tab" data-cat="Gebruiksvoorwerpen" onclick="filterCategorie('Gebruiksvoorwerpen', this)">🗝️ Gebruiksvoorwerpen</div>
-        <div class="tab" data-cat="Loodjes" onclick="filterCategorie('Loodjes', this)">⚖️ Loodjes</div>
-        <div class="tab" data-cat="Hangertjes" onclick="filterCategorie('Hangertjes', this)">📿 Hangertjes</div>
-        <div class="tab" data-cat="Varia" onclick="filterCategorie('Varia', this)">📦 Varia</div>
-        <div class="tab" data-cat="Keramiek" onclick="filterCategorie('Keramiek', this)">🏺 Keramiek</div>
+        <div class="tab active" data-cat="Alles" onclick="filterCategorie('Alles', this)">Alle Vondsten</div>
+        <div class="tab" data-cat="Munten" onclick="filterCategorie('Munten', this)">Munten</div>
+        <div class="tab" data-cat="Gespen" onclick="filterCategorie('Gespen', this)">Gespen</div>
+        <div class="tab" data-cat="Knopen" onclick="filterCategorie('Knopen', this)">Knopen</div>
+        <div class="tab" data-cat="Militaria" onclick="filterCategorie('Militaria', this)">Militaria</div>
+        <div class="tab" data-cat="Gebruiksvoorwerpen" onclick="filterCategorie('Gebruiksvoorwerpen', this)">Voorwerpen</div>
+        <div class="tab" data-cat="Loodjes" onclick="filterCategorie('Loodjes', this)">Loodjes</div>
+        <div class="tab" data-cat="Hangertjes" onclick="filterCategorie('Hangertjes', this)">Hangertjes</div>
+        <div class="tab" data-cat="Varia" onclick="filterCategorie('Varia', this)">Varia</div>
+        <div class="tab" data-cat="Keramiek" onclick="filterCategorie('Keramiek', this)">Keramiek</div>
         <div class="tab" data-cat="Kaart" onclick="filterCategorie('Kaart', this)">🗺️ Kaart (Overzicht)</div>
     </div>
 
     <div class="search-container" id="zoek-sectie">
-        <input type="text" id="zoek-input" class="search-input" placeholder="🔍 Zoek op inventarisnr, titel, datering, materiaal, staat, locatie, type of info...">
-        <button type="button" class="clear-search-btn" onclick="wisZoekbalk()">❌ Wis</button>
+        <input type="text" id="zoek-input" class="search-input" placeholder="Zoek op nummer, titel, materiaal, plaats of info...">
+        <button type="button" class="clear-search-btn" onclick="wisZoekbalk()">Wis</button>
     </div>
 
     <div id="map-section">
@@ -525,13 +386,70 @@
             <button type="button" id="btn-gps-live" class="map-btn" onclick="toggleLiveGPS()">📍 Mijn locatie</button>
             <button type="button" id="btn-veld-tekenen" class="map-btn" onclick="toggleVeldTekenen()">✏️ Veld tekenen</button>
             <button type="button" id="btn-velden-zichtbaar" class="map-btn active" onclick="toggleVeldenZichtbaar()">🌾 Velden tonen</button>
-            <span id="map-status-text" class="map-status-text">Kaartoverzicht</span>
+            <button type="button" id="btn-markers-slepen" class="map-btn" onclick="toggleMarkersSlepen()">✋ Markers slepen</button>
+            <button type="button" id="btn-cluster-toggle" class="map-btn active" onclick="toggleClustering()">🫧 Groeperen</button>
+            <button type="button" id="btn-kaart-filters" class="map-btn" onclick="toggleKaartFilters()">🎛️ Filters</button>
+            <span id="map-status-text" class="map-status-text">Kaart klaar</span>
         </div>
+
+        <div id="map-filter-panel" class="map-filter-panel">
+            <div class="map-filter-grid">
+                <div id="kaart-filter-cat-dropdown" class="cat-dropdown">
+                    <input type="hidden" id="kaart-filter-cat" value="Alles">
+                    <button type="button" class="cat-dropdown-btn" onclick="toggleCatDropdown(event)">
+                        <span id="kaart-filter-cat-label" style="display:flex;align-items:center;gap:8px;"><span class="cat-dot" style="background:#f1c40f;"></span>Alle categorieën</span>
+                        <span>▾</span>
+                    </button>
+                    <div class="cat-dropdown-menu">
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Alles','Alle categorieën','#f1c40f')"><span class="cat-dot" style="background:#f1c40f;"></span>Alle categorieën</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Munten','Munten','#ffd700')"><span class="cat-dot" style="background:#ffd700;"></span>Munten</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Gespen','Gespen','#00b4d8')"><span class="cat-dot" style="background:#00b4d8;"></span>Gespen</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Knopen','Knopen','#00f5d4')"><span class="cat-dot" style="background:#00f5d4;"></span>Knopen</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Militaria','Militaria','#ff4d4d')"><span class="cat-dot" style="background:#ff4d4d;"></span>Militaria</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Gebruiksvoorwerpen','Gebruiksvoorwerpen','#00e676')"><span class="cat-dot" style="background:#00e676;"></span>Voorwerpen</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Loodjes','Loodjes','#f97316')"><span class="cat-dot" style="background:#f97316;"></span>Loodjes</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Hangertjes','Hangertjes','#ec4899')"><span class="cat-dot" style="background:#ec4899;"></span>Hangertjes</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Varia','Varia','#8b5cf6')"><span class="cat-dot" style="background:#8b5cf6;"></span>Varia</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Keramiek','Keramiek','#d97706')"><span class="cat-dot" style="background:#d97706;"></span>Keramiek</button>
+                    </div>
+                </div>
+                <select id="kaart-filter-materiaal" onchange="pasKaartFiltersToe()"><option value="Alles">Alle materialen</option></select>
+                <select id="kaart-filter-veldstatus" onchange="pasKaartFiltersToe()">
+                    <option value="Alles">Alle veldstatussen</option>
+                    <option value="nog_te_doen">Nog te doen</option>
+                    <option value="bezig">Bezig</option>
+                    <option value="afgezocht">Afgezocht</option>
+                </select>
+                <input type="text" id="kaart-filter-zoek" placeholder="Periode, plaats of woord..." oninput="pasKaartFiltersToe()">
+            </div>
+            <div class="map-filter-footer">
+                <button type="button" class="map-btn danger" onclick="resetKaartFilters()">↺ Reset</button>
+                <span id="kaart-filter-teller" class="map-status-text">0 vondsten</span>
+            </div>
+        </div>
+
+        <div id="veld-draw-panel" class="veld-draw-panel">
+            <div class="veld-draw-grid">
+                <input type="text" id="veld-naam" placeholder="Naam veld / perceel">
+                <select id="veld-status">
+                    <option value="nog_te_doen">🟢 Nog te doen</option>
+                    <option value="bezig">🟡 Bezig</option>
+                    <option value="afgezocht">🔴 Afgezocht</option>
+                </select>
+                <input type="text" id="veld-notitie" placeholder="Notitie">
+            </div>
+            <div class="veld-draw-actions">
+                <button type="button" class="map-btn" onclick="undoVeldPunt()">↩️ Laatste punt</button>
+                <button type="button" class="map-btn save" onclick="opslaanVeld()">💾 Veld opslaan</button>
+                <button type="button" class="map-btn danger" onclick="annuleerVeldTekenen()">✖ Annuleren</button>
+                <span id="veld-punten-teller" class="map-status-text">0 punten (min. 3)</span>
+            </div>
+        </div>
+
         <div id="map-container"></div>
     </div>
 
     <div id="vondsten-lijst"></div>
-    <button id="scroll-top-btn" onclick="scrollToTop()" title="Naar boven">▲</button>
     <div id="lightbox" class="lightbox" onclick="sluitLightbox()"><button class="lightbox-close">Sluiten</button><img id="lightbox-img" class="lightbox-img"></div>
 
     <script type="module">
@@ -549,179 +467,85 @@
 
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
-        let alleVondsten = [];
-        let huidigeFilter = 'Alles';
-        let inventarisHandmatigAangepast = false;
-        let fotoData = {
-            1: { url: '', isReferentie: false },
-            2: { url: '', isReferentie: false },
-            3: { url: '', isReferentie: false },
-            4: { url: '', isReferentie: true }
-        };
-        let map = null;
 
+        let alleVondsten = [], alleVelden = [], huidigeFilter = 'Alles', inventarisHandmatigAangepast = false;
+        let fotoData = { 1:{url:'',isReferentie:false}, 2:{url:'',isReferentie:false}, 3:{url:'',isReferentie:false}, 4:{url:'',isReferentie:true} };
+        let map = null, markersLayer = null, veldenLayer = null, draftLayer = null, liveGpsWatchId = null, liveGpsMarker = null, liveGpsCircle = null;
+        let isDrawingVeld = false, draftPoints = [], veldenZichtbaar = true, isDraggingMarkers = false, clusteringEnabled = true, kaartFiltersOpen = false;
+
+        const CAT_COLORS = {
+            Munten:'#ffd700', Gespen:'#00b4d8', Knopen:'#00f5d4', Militaria:'#ff4d4d',
+            Gebruiksvoorwerpen:'#00e676', Loodjes:'#f97316', Hangertjes:'#ec4899', Varia:'#8b5cf6', Keramiek:'#d97706'
+        };
+        const VELD_COLORS = { nog_te_doen:'#2ecc71', bezig:'#f1c40f', afgezocht:'#ff3838' };
         const PREFIX_STORAGE_KEY = 'metaaldetectie_categorie_prefixes_v1';
         const CATEGORIE_PREFIX_STANDAARD = {
-            'Munten': 'M01-',
-            'Gespen': 'G01-',
-            'Knopen': 'K01-',
-            'Militaria': 'MI01-',
-            'Gebruiksvoorwerpen': 'V01-',
-            'Loodjes': 'L01-',
-            'Hangertjes': 'H01-',
-            'Varia': 'VA01-',
-            'Keramiek': 'KE01-'
+            Munten:'M01-', Gespen:'G01-', Knopen:'K01-', Militaria:'MI01-', Gebruiksvoorwerpen:'V01-',
+            Loodjes:'L01-', Hangertjes:'H01-', Varia:'VA01-', Keramiek:'KE01-'
         };
 
-        function laadOpgeslagenPrefixes() {
-            try {
-                const raw = localStorage.getItem(PREFIX_STORAGE_KEY);
-                return raw ? JSON.parse(raw) : {};
-            } catch (e) {
-                return {};
-            }
-        }
-
-        function bewaarPrefixVoorCategorie(cat, prefix) {
-            if (!cat || !prefix) return;
-            try {
-                const mapObj = laadOpgeslagenPrefixes();
-                mapObj[cat] = prefix;
-                localStorage.setItem(PREFIX_STORAGE_KEY, JSON.stringify(mapObj));
-            } catch (e) {}
-        }
-
-        function getPrefixVoorCategorie(cat) {
-            const opgeslagen = laadOpgeslagenPrefixes();
-            if (opgeslagen && typeof opgeslagen[cat] === 'string' && opgeslagen[cat].trim()) {
-                return opgeslagen[cat].trim();
-            }
-            return CATEGORIE_PREFIX_STANDAARD[cat] || 'M01-';
-        }
+        const laadPrefixes = () => { try { return JSON.parse(localStorage.getItem(PREFIX_STORAGE_KEY) || '{}'); } catch { return {}; } };
+        const bewaarPrefix = (cat, p) => { try { const m = laadPrefixes(); m[cat] = p; localStorage.setItem(PREFIX_STORAGE_KEY, JSON.stringify(m)); } catch {} };
+        const getPrefix = (cat) => laadPrefixes()[cat]?.trim() || CATEGORIE_PREFIX_STANDAARD[cat] || 'M01-';
 
         function splitsVoorvoegselEnNummer(raw, fallbackPrefix = 'M01-') {
-            const schoon = (raw || '').trim();
-            if (!schoon) return { prefix: fallbackPrefix, nummer: '' };
-            const match = schoon.match(/^([A-Za-z0-9]+[-_]?)\s*(\d+)$/);
-            if (match) {
-                let p = match[1];
-                if (!/[-_]$/.test(p)) p += '-';
-                return { prefix: p, nummer: match[2] };
-            }
-            if (/^\d+$/.test(schoon)) {
-                return { prefix: fallbackPrefix, nummer: schoon };
-            }
-            return { prefix: fallbackPrefix, nummer: schoon };
+            const s = (raw || '').trim();
+            if (!s) return { prefix: fallbackPrefix, nummer: '' };
+            const m = s.match(/^([A-Za-z0-9]+[-_]?)\s*(\d+)$/);
+            if (m) return { prefix: /[-_]$/.test(m[1]) ? m[1] : m[1] + '-', nummer: m[2] };
+            return /^\d+$/.test(s) ? { prefix: fallbackPrefix, nummer: s } : { prefix: fallbackPrefix, nummer: s };
         }
 
-        window.markeerHandmatigInventarisnummer = function() {
-            inventarisHandmatigAangepast = true;
+        window.markeerHandmatigInventarisnummer = () => { inventarisHandmatigAangepast = true; };
+        window.onPrefixGewijzigd = () => {
+            const p = document.getElementById('inventaris-prefix').value.trim();
+            if (p) bewaarPrefix(document.getElementById('categorie').value, p);
         };
-
-        window.onPrefixGewijzigd = function() {
+        window.onCategorieGewijzigd = () => {
             const cat = document.getElementById('categorie').value;
-            const prefix = (document.getElementById('inventaris-prefix')?.value || '').trim();
-            if (prefix) {
-                bewaarPrefixVoorCategorie(cat, prefix);
-            }
+            document.getElementById('inventaris-prefix').value = getPrefix(cat);
+            if (!document.getElementById('bewerk-id').value && !inventarisHandmatigAangepast) stelVolgendInventarisnummerVoor(true);
         };
-
-        window.onCategorieGewijzigd = function() {
-            const bewerkId = document.getElementById('bewerk-id').value;
-            const cat = document.getElementById('categorie').value;
-            const prefixInput = document.getElementById('inventaris-prefix');
-            const invInput = document.getElementById('inventarisnummer');
-            if (prefixInput) {
-                prefixInput.value = getPrefixVoorCategorie(cat);
-            }
-            if (bewerkId) return;
-            if (!inventarisHandmatigAangepast && invInput) {
-                stelVolgendInventarisnummerVoor(true);
-            }
-        };
-
-        function berekenVolgendNummer(prefix, huidigeInvoer = '') {
-            const schoonPrefix = (prefix || '').trim();
-            if (!schoonPrefix) return { nummer: '', volledig: '' };
-            const genormaliseerdPrefix = schoonPrefix.replace(/[\s\-_]+$/g, '').toLowerCase();
-            const escaped = schoonPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const regex = new RegExp(`^${escaped}(\\d+)$`, 'i');
-            let hoogste = 0;
-            let breedte = 2;
-
-            function verwerkNummer(raw) {
-                const nr = (raw || '').trim();
-                if (!nr) return;
-                const match = nr.match(regex);
-                if (match) {
-                    const cijfers = match[1];
-                    const waarde = parseInt(cijfers, 10);
-                    if (!Number.isNaN(waarde) && waarde > hoogste) {
-                        hoogste = waarde;
-                        breedte = Math.max(2, cijfers.length);
-                    }
-                    return;
-                }
-                if (/^\d+$/.test(nr)) {
-                    const waarde = parseInt(nr, 10);
-                    if (!Number.isNaN(waarde) && waarde > hoogste) {
-                        hoogste = waarde;
-                        breedte = Math.max(2, nr.length);
-                    }
-                    return;
-                }
-                const losMatch = nr.match(/^([a-z0-9]+)[\s\-_]*(\d+)$/i);
-                if (losMatch && losMatch[1].toLowerCase() === genormaliseerdPrefix) {
-                    const cijfers = losMatch[2];
-                    const waarde = parseInt(cijfers, 10);
-                    if (!Number.isNaN(waarde) && waarde > hoogste) {
-                        hoogste = waarde;
-                        breedte = Math.max(2, cijfers.length);
-                    }
-                }
-            }
-
-            alleVondsten.forEach(v => verwerkNummer(v.inventarisnummer));
-            verwerkNummer(huidigeInvoer);
-
-            const volgend = String(hoogste + 1).padStart(breedte, '0');
-            return { nummer: volgend, volledig: `${schoonPrefix}${volgend}` };
-        }
-
-        window.stelVolgendInventarisnummerVoor = function(stil = false) {
-            const prefixInput = document.getElementById('inventaris-prefix');
-            const invInput = document.getElementById('inventarisnummer');
-            if (!prefixInput || !invInput) return;
-            const prefix = prefixInput.value.trim();
-            if (!prefix) {
-                if (!stil) alert("Vul eerst een voorvoegsel in (bijv. M01-, G01- of 2026-).");
-                return;
-            }
-            const voorstel = berekenVolgendNummer(prefix, invInput.value);
-            invInput.value = voorstel.nummer;
+        window.stelVolgendInventarisnummerVoor = (stil = false) => {
+            const prefix = document.getElementById('inventaris-prefix').value.trim();
+            if (!prefix) { if (!stil) alert('Vul eerst een voorvoegsel in.'); return; }
+            const esc = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const re = new RegExp(`^${esc}(\\d+)$`, 'i');
+            let max = 0, pad = 2;
+            alleVondsten.forEach(v => {
+                const m = (v.inventarisnummer || '').trim().match(re);
+                if (m) { max = Math.max(max, parseInt(m[1], 10)); pad = Math.max(pad, m[1].length); }
+            });
+            document.getElementById('inventarisnummer').value = String(max + 1).padStart(pad, '0');
             inventarisHandmatigAangepast = false;
         };
 
-        window.opslaanVondst = async function() {
-            const bewerkId = document.getElementById('bewerk-id').value;
-            const cat = document.getElementById('categorie').value;
-            const prefix = (document.getElementById('inventaris-prefix')?.value || '').trim();
-            const rawNr = document.getElementById('inventarisnummer').value.trim();
+        function parseCoords(str) {
+            if (!str) return null;
+            const m1 = str.match(/@([0-9.\-]+),([0-9.\-]+)/) || str.match(/[?&]q=([0-9.\-]+),([0-9.\-]+)/) || str.match(/([0-9]+\.[0-9]+)[^0-9\-]+([0-9]+\.[0-9]+)/);
+            return m1 ? { lat: parseFloat(m1[1]), lon: parseFloat(m1[2]) } : null;
+        }
 
+        window.opslaanVondst = async () => {
+            const id = document.getElementById('bewerk-id').value;
+            const cat = document.getElementById('categorie').value;
+            const prefix = document.getElementById('inventaris-prefix').value.trim();
+            const rawNr = document.getElementById('inventarisnummer').value.trim();
             let invNr = '';
             if (rawNr) {
-                const gesplitst = splitsVoorvoegselEnNummer(rawNr, prefix);
-                if (prefix) {
-                    invNr = `${prefix}${gesplitst.nummer}`;
-                    bewaarPrefixVoorCategorie(cat, prefix);
-                } else {
-                    invNr = rawNr;
-                }
+                const s = splitsVoorvoegselEnNummer(rawNr, prefix);
+                invNr = prefix ? `${prefix}${s.nummer}` : rawNr;
+                if (prefix) bewaarPrefix(cat, prefix);
             }
-
+            if (invNr && alleVondsten.some(v => v.id !== id && (v.inventarisnummer || '').toLowerCase() === invNr.toLowerCase())) {
+                if (!confirm(`Inventarisnummer "${invNr}" bestaat al. Toch opslaan?`)) return;
+            }
+            let gps = document.getElementById('locatie-gps').value.trim();
+            if (gps.includes('maps.app.goo.gl')) {
+                try { const r = await fetch(gps, { method: 'HEAD', redirect: 'follow' }); if (r.url) gps = r.url; } catch {}
+            }
             const data = {
-                categorie: cat,
-                inventarisnummer: invNr,
+                categorie: cat, inventarisnummer: invNr,
                 materiaal: document.getElementById('materiaal').value.trim() || 'Onbekend',
                 vondstType: document.getElementById('vondstType').value,
                 conserveringswijze: document.getElementById('conserveringswijze').value,
@@ -732,276 +556,300 @@
                 titel: document.getElementById('titel').value || 'Naamloze Vondst',
                 datering: document.getElementById('datering').value,
                 locatieNaam: document.getElementById('locatie-naam').value,
-                locatieGps: document.getElementById('locatie-gps').value.trim(),
-                weblink: document.getElementById('weblink').value,
-                info: document.getElementById('info').value,
-                foto1: fotoData[1].url, foto1Ref: fotoData[1].isReferentie,
-                foto2: fotoData[2].url, foto2Ref: fotoData[2].isReferentie,
-                foto3: fotoData[3].url, foto3Ref: fotoData[3].isReferentie,
-                foto4: fotoData[4].url, foto4Ref: fotoData[4].isReferentie,
+                locatieGps: gps, weblink: document.getElementById('weblink').value, info: document.getElementById('info').value,
+                foto1: fotoData[1].url, foto1Ref: fotoData[1].isReferentie, foto2: fotoData[2].url, foto2Ref: fotoData[2].isReferentie,
+                foto3: fotoData[3].url, foto3Ref: fotoData[3].isReferentie, foto4: fotoData[4].url, foto4Ref: fotoData[4].isReferentie,
                 datumToegevoegd: new Date().toISOString()
             };
-
-            try {
-                if (bewerkId) {
-                    await updateDoc(doc(db, "vondsten", bewerkId), data);
-                    alert("Vondst succesvol bijgewerkt!");
-                } else {
-                    await addDoc(collection(db, "vondsten"), data);
-                    alert("Nieuwe vondst opgeslagen in de cloud!");
-                }
-                toggleInvoerFormulier();
-                laadVondsten();
-            } catch (err) {
-                alert("Fout bij opslaan: " + err.message);
-            }
+            if (id) await updateDoc(doc(db, 'vondsten', id), data); else await addDoc(collection(db, 'vondsten'), data);
+            toggleInvoerFormulier();
+            await laadData();
         };
 
-        window.bewerkVondst = function(id) {
-            const v = alleVondsten.find(item => item.id === id);
-            if (!v) return;
+        window.bewerkVondst = (id) => {
+            const v = alleVondsten.find(x => x.id === id); if (!v) return;
             document.getElementById('bewerk-id').value = v.id;
             document.getElementById('form-titel').textContent = 'Vondst Bewerken';
             const cat = v.categorie || 'Munten';
             document.getElementById('categorie').value = cat;
-
-            const bestaandNr = (v.inventarisnummer || '').trim();
-            const fallbackPrefix = getPrefixVoorCategorie(cat);
-            const gesplitst = splitsVoorvoegselEnNummer(bestaandNr, fallbackPrefix);
-            document.getElementById('inventaris-prefix').value = gesplitst.prefix;
-            document.getElementById('inventarisnummer').value = gesplitst.nummer;
+            const s = splitsVoorvoegselEnNummer(v.inventarisnummer, getPrefix(cat));
+            document.getElementById('inventaris-prefix').value = s.prefix;
+            document.getElementById('inventarisnummer').value = s.nummer;
             inventarisHandmatigAangepast = true;
-
-            document.getElementById('materiaal').value = v.materiaal || 'Onbekend';
-            document.getElementById('vondstType').value = v.vondstType || 'Signaal (Metaaldetector)';
-            document.getElementById('conserveringswijze').value = v.conserveringswijze || '';
-            document.getElementById('vondstDatum').value = v.vondstDatum || new Date().toISOString().split('T')[0];
-            document.getElementById('staat').value = v.staat || 'Bodemvondst (Topeffect)';
-            document.getElementById('diameter').value = v.diameter || '';
-            document.getElementById('gewicht').value = v.gewicht || '';
-            document.getElementById('titel').value = v.titel || '';
-            document.getElementById('datering').value = v.datering || '';
+            ['materiaal','vondstType','conserveringswijze','vondstDatum','staat','diameter','gewicht','titel','datering','weblink','info'].forEach(k => {
+                if (document.getElementById(k)) document.getElementById(k).value = v[k] || '';
+            });
             document.getElementById('locatie-naam').value = v.locatieNaam || '';
             document.getElementById('locatie-gps').value = v.locatieGps || '';
-            document.getElementById('weblink').value = v.weblink || '';
-            document.getElementById('info').value = v.info || '';
-
-            fotoData = {
-                1: { url: v.foto1 || '', isReferentie: !!v.foto1Ref },
-                2: { url: v.foto2 || '', isReferentie: !!v.foto2Ref },
-                3: { url: v.foto3 || '', isReferentie: !!v.foto3Ref },
-                4: { url: v.foto4 || '', isReferentie: v.foto4Ref !== undefined ? !!v.foto4Ref : true }
-            };
-            [1, 2, 3, 4].forEach(num => {
-                const item = fotoData[num];
-                const selectEl = document.getElementById(`type-foto${num}`);
-                const wrapper = document.getElementById(`wrapper-preview${num}`);
-                selectEl.value = item.isReferentie ? 'referentie' : 'eigen';
-                wrapper.classList.toggle('orig-staat-preview', !!item.isReferentie);
-                if (item.url) {
-                    document.getElementById(`img-preview${num}`).src = item.url;
-                    wrapper.style.display = 'flex';
-                } else {
-                    wrapper.style.display = 'none';
-                }
+            [1,2,3,4].forEach(n => {
+                fotoData[n] = { url: v[`foto${n}`] || '', isReferentie: !!v[`foto${n}Ref`] };
+                document.getElementById(`type-foto${n}`).value = fotoData[n].isReferentie ? 'referentie' : 'eigen';
+                const w = document.getElementById(`wrapper-preview${n}`);
+                if (fotoData[n].url) { document.getElementById(`img-preview${n}`).src = fotoData[n].url; w.style.display = 'flex'; } else w.style.display = 'none';
             });
-
             document.getElementById('page-invoer').classList.add('active');
-            document.getElementById('top-toggle-btn').textContent = "✖ Sluiten";
+            document.getElementById('top-toggle-btn').textContent = '✖ Sluiten';
             document.getElementById('filter-tabs').style.display = 'none';
             document.getElementById('zoek-sectie').style.display = 'none';
             document.getElementById('vondsten-lijst').style.display = 'none';
             document.getElementById('map-section').classList.remove('active');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         };
 
-        window.toggleInvoerFormulier = function() {
-            const page = document.getElementById('page-invoer');
-            const btn = document.getElementById('top-toggle-btn');
-            const filterTabs = document.getElementById('filter-tabs');
-            const zoekSectie = document.getElementById('zoek-sectie');
-            const lijstContainer = document.getElementById('vondsten-lijst');
-            const mapSection = document.getElementById('map-section');
-            if (page.classList.contains('active')) {
-                page.classList.remove('active');
-                btn.textContent = "➕ Nieuwe Vondst";
-                filterTabs.style.display = 'flex';
-                zoekSectie.style.display = 'flex';
-                if (huidigeFilter === 'Kaart') {
-                    mapSection.classList.add('active');
-                    lijstContainer.style.display = 'none';
-                } else {
-                    lijstContainer.style.display = 'block';
-                    mapSection.classList.remove('active');
-                }
-                leegFormulier();
-            } else {
-                page.classList.add('active');
-                btn.textContent = "✖ Sluiten";
-                filterTabs.style.display = 'none';
-                zoekSectie.style.display = 'none';
-                lijstContainer.style.display = 'none';
-                mapSection.classList.remove('active');
-                leegFormulier();
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.toggleInvoerFormulier = () => {
+            const p = document.getElementById('page-invoer');
+            const open = !p.classList.contains('active');
+            p.classList.toggle('active', open);
+            document.getElementById('top-toggle-btn').textContent = open ? '✖ Sluiten' : '➕ Nieuwe Vondst';
+            document.getElementById('filter-tabs').style.display = open ? 'none' : 'flex';
+            document.getElementById('zoek-sectie').style.display = open ? 'none' : (huidigeFilter === 'Kaart' ? 'none' : 'flex');
+            document.getElementById('map-section').classList.toggle('active', !open && huidigeFilter === 'Kaart');
+            document.getElementById('vondsten-lijst').style.display = (!open && huidigeFilter !== 'Kaart') ? 'block' : 'none';
+            if (open) {
+                document.getElementById('bewerk-id').value = '';
+                document.getElementById('form-titel').textContent = 'Nieuwe Vondst';
+                document.getElementById('inventaris-prefix').value = getPrefix(document.getElementById('categorie').value);
+                document.getElementById('inventarisnummer').value = '';
+                inventarisHandmatigAangepast = false;
+                fotoData = { 1:{url:'',isReferentie:false}, 2:{url:'',isReferentie:false}, 3:{url:'',isReferentie:false}, 4:{url:'',isReferentie:true} };
+                [1,2,3,4].forEach(n => { document.getElementById(`foto${n}`).value = ''; document.getElementById(`wrapper-preview${n}`).style.display = 'none'; });
             }
         };
 
-        function leegFormulier() {
-            document.getElementById('bewerk-id').value = '';
-            document.getElementById('form-titel').textContent = 'Nieuwe Vondst';
-            const startCat = 'Munten';
-            document.getElementById('categorie').value = startCat;
-            document.getElementById('inventaris-prefix').value = getPrefixVoorCategorie(startCat);
-            document.getElementById('inventarisnummer').value = '';
-            inventarisHandmatigAangepast = false;
-            document.getElementById('materiaal').value = '';
-            document.getElementById('vondstType').value = 'Signaal (Metaaldetector)';
-            document.getElementById('conserveringswijze').value = '';
-            document.getElementById('vondstDatum').value = new Date().toISOString().split('T')[0];
-            document.getElementById('staat').value = 'Bodemvondst (Topeffect)';
-            document.getElementById('diameter').value = '';
-            document.getElementById('gewicht').value = '';
-            document.getElementById('titel').value = '';
-            document.getElementById('datering').value = '';
-            document.getElementById('locatie-naam').value = '';
-            document.getElementById('locatie-gps').value = '';
-            document.getElementById('weblink').value = '';
-            document.getElementById('info').value = '';
-            fotoData = { 1: { url: '', isReferentie: false }, 2: { url: '', isReferentie: false }, 3: { url: '', isReferentie: false }, 4: { url: '', isReferentie: true } };
-            for (let i = 1; i <= 4; i++) {
-                document.getElementById(`foto${i}`).value = '';
-                document.getElementById(`wrapper-preview${i}`).style.display = 'none';
-            }
-        }
-
-        window.setDatering = (p) => document.getElementById('datering').value = p;
-        window.setConservering = (t) => document.getElementById('conserveringswijze').value = t;
-        window.haalGPS = () => navigator.geolocation?.getCurrentPosition(pos => document.getElementById('locatie-gps').value = `${pos.coords.latitude.toFixed(6)}, ${pos.coords.longitude.toFixed(6)}`);
-        window.verwerkFoto = function(event, num) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = e => {
+        window.setDatering = (v) => document.getElementById('datering').value = v;
+        window.setConservering = (v) => document.getElementById('conserveringswijze').value = v;
+        window.haalGPS = () => navigator.geolocation?.getCurrentPosition(p => document.getElementById('locatie-gps').value = `${p.coords.latitude.toFixed(6)}, ${p.coords.longitude.toFixed(6)}`);
+        window.verwerkFoto = (e, n) => {
+            const f = e.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
                 const img = new Image();
                 img.onload = () => {
-                    const canvas = document.createElement('canvas');
-                    let w = img.width, h = img.height, maxDim = 800;
-                    if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; }
-                    else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
-                    canvas.width = w; canvas.height = h;
-                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    const url = canvas.toDataURL('image/jpeg', 0.7);
-                    fotoData[num].url = url;
-                    document.getElementById(`img-preview${num}`).src = url;
-                    document.getElementById(`wrapper-preview${num}`).style.display = 'flex';
+                    const c = document.createElement('canvas');
+                    let w = img.width, h = img.height, max = 800;
+                    if (w > h && w > max) { h *= max/w; w = max; } else if (h > max) { w *= max/h; h = max; }
+                    c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
+                    const url = c.toDataURL('image/jpeg', 0.7);
+                    fotoData[n].url = url;
+                    document.getElementById(`img-preview${n}`).src = url;
+                    document.getElementById(`wrapper-preview${n}`).style.display = 'flex';
                 };
-                img.src = e.target.result;
+                img.src = ev.target.result;
             };
-            reader.readAsDataURL(file);
+            r.readAsDataURL(f);
         };
-        window.updateFotoType = (num) => {
-            const isRef = document.getElementById(`type-foto${num}`).value === 'referentie';
-            fotoData[num].isReferentie = isRef;
-            document.getElementById(`wrapper-preview${num}`).classList.toggle('orig-staat-preview', isRef);
-        };
-        window.wisSpecifiekeFoto = (num) => {
-            fotoData[num].url = '';
-            document.getElementById(`foto${num}`).value = '';
-            document.getElementById(`wrapper-preview${num}`).style.display = 'none';
-        };
+        window.updateFotoType = (n) => { fotoData[n].isReferentie = document.getElementById(`type-foto${n}`).value === 'referentie'; };
+        window.wisSpecifiekeFoto = (n) => { fotoData[n].url = ''; document.getElementById(`foto${n}`).value = ''; document.getElementById(`wrapper-preview${n}`).style.display = 'none'; };
 
-        async function laadVondsten() {
-            const snap = await getDocs(collection(db, "vondsten"));
-            alleVondsten = [];
-            snap.forEach(d => alleVondsten.push({ id: d.id, ...d.data() }));
-            alleVondsten.sort((a, b) => new Date(b.vondstDatum || b.datumToegevoegd || 0) - new Date(a.vondstDatum || a.datumToegevoegd || 0));
-            updateStatistieken();
+        async function laadData() {
+            const [vs, fs] = await Promise.all([getDocs(collection(db, 'vondsten')), getDocs(collection(db, 'velden'))]);
+            alleVondsten = vs.docs.map(d => ({ id: d.id, ...d.data() }));
+            alleVelden = fs.docs.map(d => ({ id: d.id, ...d.data() }));
+            updateStats();
+            vulMateriaalFilter();
             toonVondsten();
+            if (map) renderKaartInhoud();
         }
 
-        function updateStatistieken() {
+        function updateStats() {
             document.getElementById('stat-total').textContent = alleVondsten.length;
-            const cats = ['Munten','Gespen','Knopen','Militaria','Gebruiksvoorwerpen','Loodjes','Hangertjes','Varia','Keramiek'];
-            const ids = ['munten','gespen','knopen','militaria','voorwerpen','loodjes','hangertjes','varia','keramiek'];
-            cats.forEach((c, i) => document.getElementById(`stat-${ids[i]}`).textContent = alleVondsten.filter(v => v.categorie === c).length);
+            const mapIds = { Munten:'munten', Gespen:'gespen', Knopen:'knopen', Militaria:'militaria', Gebruiksvoorwerpen:'voorwerpen', Loodjes:'loodjes', Hangertjes:'hangertjes', Varia:'varia', Keramiek:'keramiek' };
+            Object.entries(mapIds).forEach(([cat, id]) => document.getElementById(`stat-${id}`).textContent = alleVondsten.filter(v => v.categorie === cat).length);
         }
 
-        window.filterCategorie = function(cat, el) {
+        function vulMateriaalFilter() {
+            const sel = document.getElementById('kaart-filter-materiaal');
+            const mats = [...new Set(alleVondsten.map(v => v.materiaal).filter(Boolean))].sort();
+            sel.innerHTML = '<option value="Alles">Alle materialen</option>' + mats.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+        }
+
+        window.filterCategorie = (cat, el) => {
             huidigeFilter = cat;
-            if (el) {
-                document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
-                el.classList.add('active');
-            }
+            document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat || (el && t === el)));
             const isKaart = cat === 'Kaart';
             document.getElementById('map-section').classList.toggle('active', isKaart);
             document.getElementById('vondsten-lijst').style.display = isKaart ? 'none' : 'block';
             document.getElementById('zoek-sectie').style.display = isKaart ? 'none' : 'flex';
-            if (isKaart && !map) {
-                map = L.map('map-container').setView([51.34, 4.40], 11);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-            } else if (isKaart && map) {
-                map.invalidateSize();
-            } else {
-                toonVondsten();
-            }
+            if (isKaart) { initKaart(); renderKaartInhoud(); setTimeout(() => map.invalidateSize(), 100); }
+            else toonVondsten();
         };
 
-        document.getElementById('zoek-input').addEventListener('input', () => toonVondsten());
-        window.wisZoekbalk = () => { document.getElementById('zoek-input').value = ''; toonVondsten(); };
+        function initKaart() {
+            if (map) return;
+            map = L.map('map-container').setView([51.34, 4.40], 11);
+            const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OSM' });
+            const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution: '© Esri' });
+            sat.addTo(map);
+            L.control.layers({ 'Satelliet': sat, 'Kaart': osm }).addTo(map);
+            veldenLayer = L.layerGroup().addTo(map);
+            draftLayer = L.layerGroup().addTo(map);
+            markersLayer = L.markerClusterGroup({
+                iconCreateFunction: (c) => L.divIcon({ html: `<div class="marker-cluster-custom" style="width:38px;height:38px;">${c.getChildCount()}</div>`, className:'', iconSize:[38,38] })
+            });
+            map.on('click', (e) => {
+                if (!isDrawingVeld) return;
+                draftPoints.push([e.latlng.lat, e.latlng.lng]);
+                renderDraftVeld();
+            });
+        }
 
-        window.toonVondsten = function() {
-            const container = document.getElementById('vondsten-lijst');
-            const q = document.getElementById('zoek-input').value.toLowerCase().trim();
-            container.innerHTML = '';
-            let list = huidigeFilter === 'Alles' ? alleVondsten : alleVondsten.filter(v => v.categorie === huidigeFilter);
-            if (q) {
-                list = (huidigeFilter === 'Alles' ? alleVondsten : list).filter(v =>
-                    [v.titel, v.categorie, v.inventarisnummer, v.materiaal, v.locatieNaam, v.info].filter(Boolean).join(' ').toLowerCase().includes(q)
-                );
-            }
-            list.forEach(v => {
-                const card = document.createElement('div');
-                card.className = `vondst-card cat-${v.categorie}`;
-                let fotos = '';
-                [1,2,3,4].forEach(n => {
-                    if (v[`foto${n}`]) {
-                        fotos += `<div class="img-wrapper ${v[`foto${n}Ref`] ? 'orig-staat-wrapper' : ''}" onclick="openLightbox('${v[`foto${n}`]}')"><img src="${v[`foto${n}`]}" class="card-img">${v[`foto${n}Ref`] ? '<div class="orig-label">💡 Originele Staat</div>' : ''}<div class="zoom-icon">vergroot</div></div>`;
-                    }
+        function renderKaartInhoud() {
+            if (!map) return;
+            veldenLayer.clearLayers();
+            if (markersLayer.clearLayers) markersLayer.clearLayers();
+            if (map.hasLayer(markersLayer)) map.removeLayer(markersLayer);
+            markersLayer = clusteringEnabled
+                ? L.markerClusterGroup({ iconCreateFunction: (c) => L.divIcon({ html: `<div class="marker-cluster-custom" style="width:38px;height:38px;">${c.getChildCount()}</div>`, className:'', iconSize:[38,38] }) })
+                : L.layerGroup();
+
+            const fCat = document.getElementById('kaart-filter-cat').value;
+            const fMat = document.getElementById('kaart-filter-materiaal').value;
+            const fStatus = document.getElementById('kaart-filter-veldstatus').value;
+            const fZoek = document.getElementById('kaart-filter-zoek').value.trim().toLowerCase();
+
+            if (veldenZichtbaar) {
+                alleVelden.filter(v => fStatus === 'Alles' || v.status === fStatus).forEach(veld => {
+                    if (!Array.isArray(veld.punten) || veld.punten.length < 3) return;
+                    const poly = L.polygon(veld.punten, { color: VELD_COLORS[veld.status] || '#2ecc71', fillOpacity: 0.22, weight: 2 });
+                    poly.bindPopup(`<b>${esc(veld.naam || 'Veld')}</b><br>Status: ${esc(veld.status || '')}<br>${esc(veld.notitie || '')}`);
+                    poly.addTo(veldenLayer);
                 });
-                card.innerHTML = `
-                    <div class="vondst-header"><span class="vondst-titel-text">${escapeHtml(v.titel)}</span><span class="vondst-cat-badge">${escapeHtml(v.categorie)}</span></div>
-                    <div class="vondst-grid-meta">
-                        <div class="vondst-meta"><b>Inventarisnr:</b> ${escapeHtml(v.inventarisnummer || '-')}</div>
-                        <div class="vondst-meta"><b>Datum:</b> ${escapeHtml(v.vondstDatum || '-')}</div>
-                        <div class="vondst-meta"><b>Periode:</b> ${escapeHtml(v.datering || 'Onbekend')}</div>
-                        <div class="vondst-meta"><b>Materiaal:</b> ${escapeHtml(v.materiaal)}</div>
-                        <div class="vondst-meta"><b>Staat:</b> ${escapeHtml(v.staat)}</div>
-                        <div class="vondst-meta"><b>Locatie:</b> ${escapeHtml(v.locatieNaam || '-')}</div>
-                    </div>
-                    ${fotos ? `<div class="foto-container">${fotos}</div>` : ''}
-                    <div class="action-buttons">
-                        <button class="btn-small btn-edit" onclick="bewerkVondst('${v.id}')">✏️ Bewerken</button>
-                        <button class="btn-small btn-delete" onclick="verwijderVondst('${v.id}')">🗑️ Verwijderen</button>
-                    </div>
-                `;
-                container.appendChild(card);
+            }
+
+            const gefilterd = alleVondsten.filter(v => {
+                if (fCat !== 'Alles' && v.categorie !== fCat) return false;
+                if (fMat !== 'Alles' && v.materiaal !== fMat) return false;
+                if (fZoek) {
+                    const txt = [v.titel, v.inventarisnummer, v.materiaal, v.datering, v.locatieNaam, v.info].filter(Boolean).join(' ').toLowerCase();
+                    if (!txt.includes(fZoek)) return false;
+                }
+                return true;
+            });
+
+            let count = 0;
+            gefilterd.forEach(v => {
+                const coords = parseCoords(v.locatieGps);
+                if (!coords) return;
+                count++;
+                const m = L.marker([coords.lat, coords.lon], {
+                    draggable: isDraggingMarkers,
+                    icon: L.divIcon({
+                        html: `<div style="width:16px;height:16px;border-radius:50%;background:${CAT_COLORS[v.categorie]||'#f1c40f'};border:2px solid #fff;box-shadow:0 0 6px #000;"></div>`,
+                        className: '', iconSize: [16,16]
+                    })
+                });
+                m.bindPopup(`<b>${esc(v.titel)}</b><br>${esc(v.categorie)} · ${esc(v.inventarisnummer || '-')}<br>${esc(v.locatieNaam || '')}`);
+                m.on('dragend', async (ev) => {
+                    const p = ev.target.getLatLng();
+                    await updateDoc(doc(db, 'vondsten', v.id), { locatieGps: `${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}` });
+                    v.locatieGps = `${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}`;
+                });
+                markersLayer.addLayer(m);
+            });
+            markersLayer.addTo(map);
+            document.getElementById('kaart-filter-teller').textContent = `${count} vondsten op kaart`;
+        }
+
+        window.toggleLiveGPS = () => {
+            const btn = document.getElementById('btn-gps-live');
+            if (liveGpsWatchId !== null) {
+                navigator.geolocation.clearWatch(liveGpsWatchId); liveGpsWatchId = null; btn.classList.remove('active'); return;
+            }
+            btn.classList.add('active');
+            liveGpsWatchId = navigator.geolocation.watchPosition(p => {
+                const ll = [p.coords.latitude, p.coords.longitude];
+                if (!liveGpsMarker) {
+                    liveGpsMarker = L.circleMarker(ll, { radius: 8, color: '#fff', fillColor: '#3498db', fillOpacity: 1 }).addTo(map);
+                    liveGpsCircle = L.circle(ll, { radius: p.coords.accuracy || 20, color: '#3498db', fillOpacity: 0.15 }).addTo(map);
+                    map.setView(ll, 15);
+                } else {
+                    liveGpsMarker.setLatLng(ll);
+                    liveGpsCircle.setLatLng(ll).setRadius(p.coords.accuracy || 20);
+                }
             });
         };
-
-        window.verwijderVondst = async (id) => {
-            if (confirm("Vondst verwijderen?")) {
-                await deleteDoc(doc(db, "vondsten", id));
-                laadVondsten();
-            }
+        window.toggleVeldTekenen = () => {
+            isDrawingVeld = !isDrawingVeld; draftPoints = []; draftLayer.clearLayers();
+            document.getElementById('btn-veld-tekenen').classList.toggle('active', isDrawingVeld);
+            document.getElementById('veld-draw-panel').classList.toggle('active', isDrawingVeld);
+            document.getElementById('map-container').classList.toggle('drawing', isDrawingVeld);
         };
+        function renderDraftVeld() {
+            draftLayer.clearLayers();
+            if (draftPoints.length >= 2) L.polyline(draftPoints, { color: '#f1c40f', dashArray: '6,6' }).addTo(draftLayer);
+            draftPoints.forEach(pt => L.circleMarker(pt, { radius: 5, color: '#f1c40f' }).addTo(draftLayer));
+            document.getElementById('veld-punten-teller').textContent = `${draftPoints.length} punten (min. 3)`;
+        }
+        window.undoVeldPunt = () => { draftPoints.pop(); renderDraftVeld(); };
+        window.annuleerVeldTekenen = () => { isDrawingVeld = false; draftPoints = []; draftLayer.clearLayers(); document.getElementById('veld-draw-panel').classList.remove('active'); document.getElementById('btn-veld-tekenen').classList.remove('active'); document.getElementById('map-container').classList.remove('drawing'); };
+        window.opslaanVeld = async () => {
+            if (draftPoints.length < 3) { alert('Plaats minstens 3 punten.'); return; }
+            await addDoc(collection(db, 'velden'), {
+                naam: document.getElementById('veld-naam').value.trim() || 'Naamloos veld',
+                status: document.getElementById('veld-status').value,
+                notitie: document.getElementById('veld-notitie').value.trim(),
+                punten: draftPoints.map(p => ({ lat: p[0], lng: p[1] }))
+            });
+            annuleerVeldTekenen();
+            await laadData();
+        };
+        window.toggleVeldenZichtbaar = () => { veldenZichtbaar = !veldenZichtbaar; document.getElementById('btn-velden-zichtbaar').classList.toggle('active', veldenZichtbaar); renderKaartInhoud(); };
+        window.toggleMarkersSlepen = () => { isDraggingMarkers = !isDraggingMarkers; document.getElementById('btn-markers-slepen').classList.toggle('active', isDraggingMarkers); renderKaartInhoud(); };
+        window.toggleClustering = () => { clusteringEnabled = !clusteringEnabled; document.getElementById('btn-cluster-toggle').classList.toggle('active', clusteringEnabled); renderKaartInhoud(); };
+        window.toggleKaartFilters = () => { kaartFiltersOpen = !kaartFiltersOpen; document.getElementById('map-filter-panel').classList.toggle('active', kaartFiltersOpen); };
+        window.toggleCatDropdown = (e) => { e.stopPropagation(); document.getElementById('kaart-filter-cat-dropdown').classList.toggle('open'); };
+        window.selectKaartCategorie = (val, label, color) => {
+            document.getElementById('kaart-filter-cat').value = val;
+            document.getElementById('kaart-filter-cat-label').innerHTML = `<span class="cat-dot" style="background:${color};"></span>${label}`;
+            document.getElementById('kaart-filter-cat-dropdown').classList.remove('open');
+            pasKaartFiltersToe();
+        };
+        window.pasKaartFiltersToe = () => renderKaartInhoud();
+        window.resetKaartFilters = () => {
+            selectKaartCategorie('Alles', 'Alle categorieën', '#f1c40f');
+            document.getElementById('kaart-filter-materiaal').value = 'Alles';
+            document.getElementById('kaart-filter-veldstatus').value = 'Alles';
+            document.getElementById('kaart-filter-zoek').value = '';
+            renderKaartInhoud();
+        };
+
+        document.getElementById('zoek-input').addEventListener('input', toonVondsten);
+        window.wisZoekbalk = () => { document.getElementById('zoek-input').value = ''; toonVondsten(); };
+
+        function toonVondsten() {
+            const q = document.getElementById('zoek-input').value.toLowerCase().trim();
+            const c = document.getElementById('vondsten-lijst');
+            c.innerHTML = '';
+            alleVondsten
+                .filter(v => (huidigeFilter === 'Alles' || v.categorie === huidigeFilter) && (!q || [v.titel,v.categorie,v.inventarisnummer,v.materiaal,v.locatieNaam,v.info].filter(Boolean).join(' ').toLowerCase().includes(q)))
+                .forEach((v, idx) => {
+                    const fotos = [1,2,3,4].map(n => v[`foto${n}`] ? `<div class="img-wrapper ${v[`foto${n}Ref`]?'orig-staat-wrapper':''}" onclick="openLightbox('${v[`foto${n}`]}')"><img src="${v[`foto${n}`]}" class="card-img"></div>` : '').join('');
+                    const div = document.createElement('div');
+                    div.className = 'vondst-card';
+                    div.style.borderLeftColor = CAT_COLORS[v.categorie] || '#475569';
+                    div.innerHTML = `
+                        <div class="vondst-header"><span class="vondst-titel-text">${esc(v.titel)}</span><span>${esc(v.categorie)}</span></div>
+                        <div class="vondst-grid-meta">
+                            <div><b>Nr:</b> ${esc(v.inventarisnummer || '-')}</div>
+                            <div><b>Datum:</b> ${esc(v.vondstDatum || '-')}</div>
+                            <div><b>Materiaal:</b> ${esc(v.materiaal || '-')}</div>
+                            <div><b>Periode:</b> ${esc(v.datering || '-')}</div>
+                            <div><b>Locatie:</b> ${esc(v.locatieNaam || '-')}</div>
+                        </div>
+                        ${v.info ? `<button class="btn-toggle-info" onclick="toggleInfo(${idx})">📜 Extra info</button><div id="info-${idx}" class="info-content-box">${esc(v.info)}</div>` : ''}
+                        ${fotos ? `<div class="foto-container">${fotos}</div>` : ''}
+                        <div class="action-buttons">
+                            <button class="btn-small btn-edit" onclick="bewerkVondst('${v.id}')">✏️ Bewerken</button>
+                            <button class="btn-small btn-delete" onclick="verwijderVondst('${v.id}')">🗑️ Verwijderen</button>
+                        </div>`;
+                    c.appendChild(div);
+                });
+        }
+        window.toggleInfo = (i) => { const el = document.getElementById(`info-${i}`); el.style.display = el.style.display === 'block' ? 'none' : 'block'; };
+        window.verwijderVondst = async (id) => { if (confirm('Verwijderen?')) { await deleteDoc(doc(db, 'vondsten', id)); await laadData(); } };
         window.openLightbox = (src) => { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').style.display = 'flex'; };
         window.sluitLightbox = () => document.getElementById('lightbox').style.display = 'none';
-        window.scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-        window.addEventListener('scroll', () => document.getElementById('scroll-top-btn').classList.toggle('show', window.scrollY > 300));
-        function escapeHtml(s) { return s ? String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])) : ''; }
-
-        laadVondsten();
+        const esc = (s) => s ? String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])) : '';
+        laadData();
     </script>
 </body>
 </html>
