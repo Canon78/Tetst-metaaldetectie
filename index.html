@@ -104,10 +104,9 @@
             border: 1px solid #334155;
             background: var(--card-bg);
             box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-            transition: transform 0.2s, border-color 0.2s;
-            cursor: pointer;
+            cursor: default;
+            user-select: none;
         }
-        .stat-item:hover { transform: translateY(-2px); }
         .stat-item.total { border-color: rgba(241, 196, 15, 0.5); background: linear-gradient(135deg, #1a202c 0%, rgba(241, 196, 15, 0.2) 100%); }
         .stat-item.munt { border-color: var(--col-munten); background: linear-gradient(135deg, #1a202c 0%, rgba(255, 215, 0, 0.18) 100%); }
         .stat-item.gesp { border-color: var(--col-gespen); background: linear-gradient(135deg, #1a202c 0%, rgba(0, 180, 216, 0.18) 100%); }
@@ -380,16 +379,16 @@
     </div>
 
     <div class="stats-dashboard" id="dashboard-balk">
-        <div class="stat-item total" onclick="filterCategorie('Alles')"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">📜 Totaal</div></div>
-        <div class="stat-item munt" onclick="filterCategorie('Munten')"><div class="stat-val" id="stat-munten">0</div><div class="stat-lbl">🪙 Munten</div></div>
-        <div class="stat-item gesp" onclick="filterCategorie('Gespen')"><div class="stat-val" id="stat-gespen">0</div><div class="stat-lbl">🔍 Gespen</div></div>
-        <div class="stat-item knoop" onclick="filterCategorie('Knopen')"><div class="stat-val" id="stat-knopen">0</div><div class="stat-lbl">🧷 Knopen</div></div>
-        <div class="stat-item mili" onclick="filterCategorie('Militaria')"><div class="stat-val" id="stat-militaria">0</div><div class="stat-lbl">🛡 Militaria</div></div>
-        <div class="stat-item voorw" onclick="filterCategorie('Gebruiksvoorwerpen')"><div class="stat-val" id="stat-voorwerpen">0</div><div class="stat-lbl">🗝️ Voorw.</div></div>
-        <div class="stat-item lood" onclick="filterCategorie('Loodjes')"><div class="stat-val" id="stat-loodjes">0</div><div class="stat-lbl">⚖️ Loodjes</div></div>
-        <div class="stat-item hang" onclick="filterCategorie('Hangertjes')"><div class="stat-val" id="stat-hangertjes">0</div><div class="stat-lbl">📿 Hangertjes</div></div>
-        <div class="stat-item varia" onclick="filterCategorie('Varia')"><div class="stat-val" id="stat-varia">0</div><div class="stat-lbl">📦 Varia</div></div>
-        <div class="stat-item kera" onclick="filterCategorie('Keramiek')"><div class="stat-val" id="stat-keramiek">0</div><div class="stat-lbl">🏺 Keramiek</div></div>
+        <div class="stat-item total"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">📜 Totaal</div></div>
+        <div class="stat-item munt"><div class="stat-val" id="stat-munten">0</div><div class="stat-lbl">🪙 Munten</div></div>
+        <div class="stat-item gesp"><div class="stat-val" id="stat-gespen">0</div><div class="stat-lbl">🔍 Gespen</div></div>
+        <div class="stat-item knoop"><div class="stat-val" id="stat-knopen">0</div><div class="stat-lbl">🧷 Knopen</div></div>
+        <div class="stat-item mili"><div class="stat-val" id="stat-militaria">0</div><div class="stat-lbl">🛡 Militaria</div></div>
+        <div class="stat-item voorw"><div class="stat-val" id="stat-voorwerpen">0</div><div class="stat-lbl">🗝️ Voorw.</div></div>
+        <div class="stat-item lood"><div class="stat-val" id="stat-loodjes">0</div><div class="stat-lbl">⚖️ Loodjes</div></div>
+        <div class="stat-item hang"><div class="stat-val" id="stat-hangertjes">0</div><div class="stat-lbl">📿 Hangertjes</div></div>
+        <div class="stat-item varia"><div class="stat-val" id="stat-varia">0</div><div class="stat-lbl">📦 Varia</div></div>
+        <div class="stat-item kera"><div class="stat-val" id="stat-keramiek">0</div><div class="stat-lbl">🏺 Keramiek</div></div>
     </div>
 
     <div id="page-invoer" class="app-page">
@@ -822,7 +821,7 @@
 
         window.filterCategorie = (cat, el) => {
             huidigeFilter = cat;
-            document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.cat === cat || (el && t === el)));
+            document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('active', el ? t === el : t.dataset.cat === cat));
             const isKaart = cat === 'Kaart';
             document.getElementById('map-section').classList.toggle('active', isKaart);
             document.getElementById('vondsten-lijst').style.display = isKaart ? 'none' : 'block';
