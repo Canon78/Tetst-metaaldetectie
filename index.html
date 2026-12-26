@@ -405,6 +405,12 @@
             cursor: crosshair !important;
             border-color: var(--accent-gold);
         }
+        .custom-map-pin.draggable-pin {
+            cursor: grab !important;
+        }
+        .custom-map-pin.draggable-pin:active {
+            cursor: grabbing !important;
+        }
         .leaflet-control-layers {
             background-color: rgba(13, 17, 23, 0.94) !important;
             color: #f1f5f9 !important;
@@ -1008,6 +1014,7 @@
             <button type="button" id="btn-gps-live" class="map-btn" onclick="toggleLiveGPS()">📍 Mijn locatie</button>
             <button type="button" id="btn-veld-tekenen" class="map-btn" onclick="toggleVeldTekenen()">✏️ Veld tekenen</button>
             <button type="button" id="btn-velden-zichtbaar" class="map-btn active" onclick="toggleVeldenZichtbaar()">🌾 Velden tonen</button>
+            <button type="button" id="btn-markers-slepen" class="map-btn" onclick="toggleMarkersSlepen()">✋ Markers slepen</button>
             <button type="button" id="btn-kaart-filters" class="map-btn" onclick="toggleKaartFilters()">🎛️ Filters</button>
             <span id="map-status-text" class="map-status-text">Tik op een veld om status of notitie aan te passen.</span>
         </div>
@@ -1109,6 +1116,7 @@
         let isDrawingVeld = false;
         let draftPoints = [];
         let veldenZichtbaar = true;
+        let isDraggingMarkers = false;
         let kaartFiltersOpen = false;
 
         const VELD_STATUS_CONFIG = {
@@ -1432,6 +1440,11 @@
                 lijstContainer.style.display = 'block';
                 zoekSectie.style.display = 'flex';
                 annuleerVeldTekenen();
+                if (isDraggingMarkers) {
+                    isDraggingMarkers = false;
+                    const dragBtn = document.getElementById('btn-markers-slepen');
+                    if (dragBtn) dragBtn.classList.remove('active');
+                }
                 toonVondsten();
             }
         };
@@ -1462,6 +1475,23 @@
             if (!map) return;
             renderVeldenOpKaart();
             renderMarkersOpKaart(true);
+        };
+        window.toggleMarkersSlepen = function() {
+            if (!map) initialiseerKaart();
+            if (isDrawingVeld) annuleerVeldTekenen();
+            isDraggingMarkers = !isDraggingMarkers;
+            const btn = document.getElementById('btn-markers-slepen');
+            const statusText = document.getElementById('map-status-text');
+            if (btn) {
+                btn.classList.toggle('active', isDraggingMarkers);
+                btn.textContent = isDraggingMarkers ? '✋ Slepen actief' : '✋ Markers slepen';
+            }
+            if (statusText) {
+                statusText.textContent = isDraggingMarkers
+                    ? 'Sleep een marker naar de juiste plek en bevestig.'
+                    : 'Tik op een veld om status of notitie aan te passen.';
+            }
+            renderMarkersOpKaart(false);
         };
         function getCategorieKleur(cat) {
             switch(cat) {
@@ -1525,6 +1555,15 @@
             if (isDrawingVeld) {
                 annuleerVeldTekenen();
                 return;
+            }
+            if (isDraggingMarkers) {
+                isDraggingMarkers = false;
+                const dragBtn = document.getElementById('btn-markers-slepen');
+                if (dragBtn) {
+                    dragBtn.classList.remove('active');
+                    dragBtn.textContent = '✋ Markers slepen';
+                }
+                renderMarkersOpKaart(false);
             }
             isDrawingVeld = true;
             draftPoints = [];
@@ -1733,25 +1772,54 @@
 
                 const adresId = `kaart-adres-${index}`;
                 const popupContent = `
-                    <div style="font-family:'Segoe UI',sans-serif; text-align:center; min-width:140px;">
+                    <div style="font-family:'Segoe UI',sans-serif; text-align:center; min-width:150px;">
                         ${thumbnailHtml}
                         <b style="color:#d97706; font-size:14px;">${escapeHtml(v.titel)}</b><br>
                         <span style="font-size:12px; color:#333;"><b>Cat:</b> ${escapeHtml(v.categorie)}</span><br>
                         <span style="font-size:12px; color:#555;"><b>Datum:</b> ${escapeHtml(v.vondstDatum || 'Onbekend')}</span><br>
                         <div id="${adresId}" style="font-size:11.5px; color:#1e293b; margin-top:4px; border-top:1px solid #ddd; padding-top:3px;">📍 Adres laden...</div>
+                        <button type="button" onclick="bewerkVondst('${escapeHtml(v.id)}')" style="margin-top:7px; padding:5px 10px; background:#1a202c; color:#f1c40f; border:1px solid #f1c40f; border-radius:5px; cursor:pointer; font-size:12px; font-weight:600; width:100%;">✏️ Bewerken</button>
                     </div>
                 `;
                 const catKleur = getCategorieKleur(v.categorie);
                 const customIcon = L.divIcon({
-                    className: 'custom-map-pin',
-                    html: `<div style="background-color: ${catKleur}; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 6px rgba(0,0,0,0.8);"></div>`,
+                    className: `custom-map-pin ${isDraggingMarkers ? 'draggable-pin' : ''}`,
+                    html: `<div style="background-color: ${catKleur}; width: 16px; height: 16px; border-radius: 50%; border: 2px solid ${isDraggingMarkers ? '#f1c40f' : '#fff'}; box-shadow: 0 0 6px rgba(0,0,0,0.8);"></div>`,
                     iconSize: [20, 20],
                     iconAnchor: [10, 10]
                 });
-                const marker = L.marker([lat, lon], { icon: customIcon }).bindPopup(popupContent);
+                const marker = L.marker([lat, lon], {
+                    icon: customIcon,
+                    draggable: isDraggingMarkers
+                }).bindPopup(popupContent);
+
                 marker.on('popupopen', () => {
-                    haalAdresOp(lat, lon, adresId);
+                    haalAdresOp(marker.getLatLng().lat, marker.getLatLng().lng, adresId);
                 });
+
+                marker.on('dragend', async (e) => {
+                    const nieuwLatLng = e.target.getLatLng();
+                    const nieuwLat = nieuwLatLng.lat.toFixed(6);
+                    const nieuwLon = nieuwLatLng.lng.toFixed(6);
+                    const nieuwGps = `${nieuwLat}, ${nieuwLon}`;
+
+                    const bevestig = confirm(
+                        `Nieuwe GPS-coördinaten opslaan voor "${v.titel || 'Vondst'}"?\n${nieuwGps}`
+                    );
+                    if (!bevestig) {
+                        e.target.setLatLng([lat, lon]);
+                        return;
+                    }
+                    try {
+                        await updateDoc(doc(db, "vondsten", v.id), { locatieGps: nieuwGps });
+                        v.locatieGps = nieuwGps;
+                        renderMarkersOpKaart(false);
+                    } catch (err) {
+                        alert("Fout bij opslaan van nieuwe GPS: " + err.message);
+                        e.target.setLatLng([lat, lon]);
+                    }
+                });
+
                 markersLayer.addLayer(marker);
             });
 
