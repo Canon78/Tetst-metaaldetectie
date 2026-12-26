@@ -672,9 +672,10 @@
         function splitsVoorvoegselEnNummer(raw, fallbackPrefix = 'M01-') {
             const s = (raw || '').trim();
             if (!s) return { prefix: fallbackPrefix, nummer: '' };
-            const m = s.match(/^([A-Za-z0-9]+[-_]?)\s*(\d+)$/);
-            if (m) return { prefix: /[-_]$/.test(m[1]) ? m[1] : m[1] + '-', nummer: m[2] };
-            return /^\d+$/.test(s) ? { prefix: fallbackPrefix, nummer: s } : { prefix: fallbackPrefix, nummer: s };
+            const m = s.match(/^([A-Za-z0-9]+[-_])\s*(\d+)$/);
+            if (m) return { prefix: m[1], nummer: m[2] };
+            if (/^\d+$/.test(s)) return { prefix: fallbackPrefix, nummer: s };
+            return { prefix: fallbackPrefix, nummer: s };
         }
 
         window.markeerHandmatigInventarisnummer = () => { inventarisHandmatigAangepast = true; };
@@ -691,11 +692,19 @@
             const prefix = document.getElementById('inventaris-prefix').value.trim();
             if (!prefix) { if (!stil) alert('Vul eerst een voorvoegsel in.'); return; }
             const esc = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const re = new RegExp(`^${esc}(\\d+)$`, 'i');
+            const re = new RegExp(`^${esc}\\s*(\\d+)`, 'i');
+            const cat = document.getElementById('categorie').value;
             let max = 0, pad = 2;
             alleVondsten.forEach(v => {
-                const m = (v.inventarisnummer || '').trim().match(re);
-                if (m) { max = Math.max(max, parseInt(m[1], 10)); pad = Math.max(pad, m[1].length); }
+                const raw = (v.inventarisnummer || '').trim();
+                let m = raw.match(re);
+                if (!m && v.categorie === cat && /^\d+$/.test(raw)) {
+                    m = [raw, raw];
+                }
+                if (m) {
+                    const num = parseInt(m[1], 10);
+                    if (num > max) { max = num; pad = Math.max(2, m[1].length); }
+                }
             });
             document.getElementById('inventarisnummer').value = String(max + 1).padStart(pad, '0');
             inventarisHandmatigAangepast = false;
@@ -705,7 +714,6 @@
             if (!str) return null;
             const clean = String(str).trim();
 
-            // 1. DMS-formaat: bv. 51°19'34.7"N 4°21'55.7"E
             const dms = clean.match(
                 /(\d+)[°\s]+(\d+)['′\s]+(\d+(?:[.,]\d+)?)["″\s]*([NnZzSs])\s*,?\s*(\d+)[°\s]+(\d+)['′\s]+(\d+(?:[.,]\d+)?)["″\s]*([EeOoWw])/
             );
@@ -722,7 +730,6 @@
                 }
             }
 
-            // 2. Decimaal / Google Maps-link (met punt of komma)
             const m =
                 clean.match(/@(-?\d+[.,]\d+),\s*(-?\d+[.,]\d+)/) ||
                 clean.match(/[?&](?:q|ll|query)=(-?\d+[.,]\d+),\s*(-?\d+[.,]\d+)/) ||
@@ -743,7 +750,8 @@
             let invNr = '';
             if (rawNr) {
                 const s = splitsVoorvoegselEnNummer(rawNr, prefix);
-                invNr = prefix ? `${prefix}${s.nummer}` : rawNr;
+                const cleanNr = s.nummer.replace(/^[-_\s]+/, '');
+                invNr = prefix ? `${prefix}${cleanNr}` : cleanNr;
                 if (prefix) bewaarPrefix(cat, prefix);
             }
             if (invNr && alleVondsten.some(v => v.id !== id && (v.inventarisnummer || '').toLowerCase() === invNr.toLowerCase())) {
@@ -1063,6 +1071,7 @@
             const id = document.getElementById('bewerk-veld-id').value;
             if (id) await window.verwijderVeld(id);
         };
+
         window.toggleVeldenZichtbaar = () => { veldenZichtbaar = !veldenZichtbaar; document.getElementById('btn-velden-zichtbaar').classList.toggle('active', veldenZichtbaar); renderKaartInhoud(); };
         window.toggleMarkersSlepen = () => { isDraggingMarkers = !isDraggingMarkers; document.getElementById('btn-markers-slepen').classList.toggle('active', isDraggingMarkers); renderKaartInhoud(); };
         window.toggleClustering = () => { clusteringEnabled = !clusteringEnabled; document.getElementById('btn-cluster-toggle').classList.toggle('active', clusteringEnabled); renderKaartInhoud(); };
