@@ -282,19 +282,96 @@
         .tab.active[data-cat="Varia"] { background-color: var(--col-varia); border-color: var(--col-varia); color: #000; font-weight: bold; }
         .tab.active[data-cat="Keramiek"] { background-color: var(--col-keramiek); border-color: var(--col-keramiek); color: #fff; font-weight: bold; }
         .tab.active[data-cat="Kaart"] { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #fff; font-weight: bold; }
-        #map-container {
+        #map-section {
             display: none;
+            margin-bottom: 20px;
+        }
+        #map-section.active {
+            display: block;
+        }
+        .map-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background-color: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+        .map-btn {
+            background-color: #0d1117;
+            color: #f1f5f9;
+            border: 1px solid #475569;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .map-btn:hover {
+            border-color: var(--accent-gold);
+        }
+        .map-btn.active {
+            background-color: var(--accent-gold);
+            color: #000;
+            border-color: var(--accent-gold);
+        }
+        .map-btn.save {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+            border-color: #2ecc71;
+        }
+        .map-btn.danger {
+            background-color: rgba(255, 56, 56, 0.18);
+            color: #ff6b6b;
+            border-color: var(--accent-red);
+        }
+        .map-status-text {
+            font-size: 12.5px;
+            color: #cbd5e1;
+            margin-left: auto;
+        }
+        .veld-draw-panel {
+            display: none;
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent-gold);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+        .veld-draw-panel.active {
+            display: block;
+        }
+        .veld-draw-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .veld-draw-grid > * {
+            flex: 1;
+            min-width: 170px;
+        }
+        .veld-draw-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        #map-container {
             width: 100%;
             height: 550px;
             border-radius: 12px;
             border: 2px solid #334155;
-            margin-bottom: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
-        #map-container.active {
-            display: block;
+        #map-container.drawing {
+            cursor: crosshair !important;
+            border-color: var(--accent-gold);
         }
-        /* Donkere styling voor Leaflet laagwisselaar */
         .leaflet-control-layers {
             background-color: rgba(13, 17, 23, 0.94) !important;
             color: #f1f5f9 !important;
@@ -892,8 +969,33 @@
         <input type="text" id="zoek-input" class="search-input" placeholder="🔍 Zoek op titel, datering, materiaal, staat, locatie, type of info...">
         <button type="button" class="clear-search-btn" onclick="wisZoekbalk()">❌ Wis</button>
     </div>
-    <!-- Interactieve Kaart Container -->
-    <div id="map-container"></div>
+    <!-- Interactieve Kaart Sectie -->
+    <div id="map-section">
+        <div class="map-toolbar">
+            <button type="button" id="btn-gps-live" class="map-btn" onclick="toggleLiveGPS()">📍 Mijn locatie</button>
+            <button type="button" id="btn-veld-tekenen" class="map-btn" onclick="toggleVeldTekenen()">✏️ Veld tekenen</button>
+            <button type="button" id="btn-velden-zichtbaar" class="map-btn active" onclick="toggleVeldenZichtbaar()">🌾 Velden tonen</button>
+            <span id="map-status-text" class="map-status-text">Tik op een veld om status of notitie aan te passen.</span>
+        </div>
+        <div id="veld-draw-panel" class="veld-draw-panel">
+            <div class="veld-draw-grid">
+                <input type="text" id="veld-naam" placeholder="Naam veld / perceel (bv. Polder Noord)">
+                <select id="veld-status">
+                    <option value="nog_te_doen">🟢 Nog te doen / Toestemming</option>
+                    <option value="bezig">🟡 Bezig / Gedeeltelijk gezocht</option>
+                    <option value="afgezocht">🔴 Volledig afgezocht</option>
+                </select>
+                <input type="text" id="veld-notitie" placeholder="Notitie (bv. Oostkant gedaan, boer Jan)">
+            </div>
+            <div class="veld-draw-actions">
+                <button type="button" class="map-btn" onclick="undoVeldPunt()">↩️ Laatste punt</button>
+                <button type="button" class="map-btn save" onclick="opslaanVeld()">💾 Veld opslaan</button>
+                <button type="button" class="map-btn danger" onclick="annuleerVeldTekenen()">✖ Annuleren</button>
+                <span id="veld-punten-teller" class="map-status-text">0 punten geplaatst (min. 3 nodig)</span>
+            </div>
+        </div>
+        <div id="map-container"></div>
+    </div>
     <div id="vondsten-lijst"></div>
     <!-- Scroll naar boven knop -->
     <button id="scroll-top-btn" onclick="scrollToTop()" title="Naar boven">▲</button>
@@ -919,6 +1021,7 @@
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
         let alleVondsten = [];
+        let alleVelden = [];
         let huidigeFilter = 'Alles';
         
         let fotoData = { 
@@ -930,7 +1033,24 @@
         
         let map = null;
         let markersLayer = null;
+        let veldenLayer = null;
+        let draftLayer = null;
         let actieveKaartLaag = 'Satelliet';
+
+        let liveGpsWatchId = null;
+        let liveGpsMarker = null;
+        let liveGpsCircle = null;
+        let liveGpsCenteredOnce = false;
+
+        let isDrawingVeld = false;
+        let draftPoints = [];
+        let veldenZichtbaar = true;
+
+        const VELD_STATUS_CONFIG = {
+            nog_te_doen: { label: '🟢 Nog te doen', color: '#2ecc71' },
+            bezig: { label: '🟡 Bezig / Gedeeltelijk', color: '#f1c40f' },
+            afgezocht: { label: '🔴 Afgezocht', color: '#ff3838' }
+        };
 
         window.toggleInvoerFormulier = function() {
             const page = document.getElementById('page-invoer');
@@ -938,19 +1058,19 @@
             const filterTabs = document.getElementById('filter-tabs');
             const zoekSectie = document.getElementById('zoek-sectie');
             const lijstContainer = document.getElementById('vondsten-lijst');
-            const mapContainer = document.getElementById('map-container');
+            const mapSection = document.getElementById('map-section');
             if (page.classList.contains('active')) {
                 page.classList.remove('active');
                 btn.textContent = "➕ Nieuwe Vondst";
                 filterTabs.style.display = 'flex';
                 zoekSectie.style.display = 'flex';
                 if (huidigeFilter === 'Kaart') {
-                    mapContainer.classList.add('active');
+                    mapSection.classList.add('active');
                     lijstContainer.style.display = 'none';
                     initialiseerKaart();
                 } else {
                     lijstContainer.style.display = 'block';
-                    mapContainer.classList.remove('active');
+                    mapSection.classList.remove('active');
                 }
                 leegFormulier();
             } else {
@@ -959,7 +1079,7 @@
                 filterTabs.style.display = 'none';
                 zoekSectie.style.display = 'none';
                 lijstContainer.style.display = 'none';
-                mapContainer.classList.remove('active');
+                mapSection.classList.remove('active');
                 leegFormulier();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
@@ -1149,6 +1269,20 @@
                 alert("Fout bij opslaan: " + err.message);
             }
         };
+        async function laadVelden() {
+            try {
+                const snap = await getDocs(collection(db, "velden"));
+                alleVelden = [];
+                snap.forEach((docSnap) => {
+                    alleVelden.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                if (huidigeFilter === 'Kaart' && map) {
+                    renderVeldenOpKaart();
+                }
+            } catch (err) {
+                console.error("Fout bij laden van velden:", err);
+            }
+        }
         async function laadVondsten() {
             const lijstContainer = document.getElementById('vondsten-lijst');
             if (lijstContainer && huidigeFilter !== 'Kaart') {
@@ -1166,6 +1300,7 @@
                     return datumB - datumA;
                 });
                 updateStatistieken();
+                await laadVelden();
                 
                 if (huidigeFilter === 'Kaart') {
                     initialiseerKaart();
@@ -1197,18 +1332,19 @@
                 document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
                 tabElement.classList.add('active');
             }
-            const mapContainer = document.getElementById('map-container');
+            const mapSection = document.getElementById('map-section');
             const lijstContainer = document.getElementById('vondsten-lijst');
             const zoekSectie = document.getElementById('zoek-sectie');
             if (cat === 'Kaart') {
-                mapContainer.classList.add('active');
+                mapSection.classList.add('active');
                 lijstContainer.style.display = 'none';
                 zoekSectie.style.display = 'none';
                 initialiseerKaart();
             } else {
-                mapContainer.classList.remove('active');
+                mapSection.classList.remove('active');
                 lijstContainer.style.display = 'block';
                 zoekSectie.style.display = 'flex';
+                annuleerVeldTekenen();
                 toonVondsten();
             }
         };
@@ -1244,6 +1380,242 @@
                 }
             } catch(e) {}
         }
+
+        function updateDraftLayer() {
+            if (!draftLayer) return;
+            draftLayer.clearLayers();
+            draftPoints.forEach((pt, idx) => {
+                L.circleMarker(pt, {
+                    radius: 6,
+                    color: '#000',
+                    weight: 2,
+                    fillColor: '#f1c40f',
+                    fillOpacity: 1
+                }).bindTooltip(`Punt ${idx + 1}`).addTo(draftLayer);
+            });
+            if (draftPoints.length >= 2) {
+                L.polyline(draftPoints, { color: '#f1c40f', weight: 3, dashArray: '6, 6' }).addTo(draftLayer);
+            }
+            if (draftPoints.length >= 3) {
+                L.polygon(draftPoints, { color: '#f1c40f', weight: 2, fillColor: '#f1c40f', fillOpacity: 0.22 }).addTo(draftLayer);
+            }
+            const teller = document.getElementById('veld-punten-teller');
+            if (teller) {
+                teller.textContent = `${draftPoints.length} ${draftPoints.length === 1 ? 'punt' : 'punten'} geplaatst (min. 3 nodig)`;
+            }
+        }
+
+        window.toggleVeldTekenen = function() {
+            if (!map) initialiseerKaart();
+            if (isDrawingVeld) {
+                annuleerVeldTekenen();
+                return;
+            }
+            isDrawingVeld = true;
+            draftPoints = [];
+            updateDraftLayer();
+            document.getElementById('veld-naam').value = '';
+            document.getElementById('veld-status').value = 'bezig';
+            document.getElementById('veld-notitie').value = '';
+            document.getElementById('veld-draw-panel').classList.add('active');
+            document.getElementById('btn-veld-tekenen').classList.add('active');
+            document.getElementById('map-container').classList.add('drawing');
+            document.getElementById('map-status-text').textContent = 'Tik op de hoeken van het veld op de kaart.';
+        };
+
+        window.undoVeldPunt = function() {
+            draftPoints.pop();
+            updateDraftLayer();
+        };
+
+        window.annuleerVeldTekenen = function() {
+            isDrawingVeld = false;
+            draftPoints = [];
+            if (draftLayer) draftLayer.clearLayers();
+            const panel = document.getElementById('veld-draw-panel');
+            const btn = document.getElementById('veld-draw-panel') ? document.getElementById('btn-veld-tekenen') : null;
+            const container = document.getElementById('map-container');
+            if (panel) panel.classList.remove('active');
+            if (btn) btn.classList.remove('active');
+            if (container) container.classList.remove('drawing');
+            const statusText = document.getElementById('map-status-text');
+            if (statusText) statusText.textContent = 'Tik op een veld om status of notitie aan te passen.';
+        };
+
+        window.opslaanVeld = async function() {
+            if (draftPoints.length < 3) {
+                alert("Plaats minstens 3 punten op de kaart om een veld te tekenen.");
+                return;
+            }
+            const naam = document.getElementById('veld-naam').value.trim() || 'Naamloos veld';
+            const status = document.getElementById('veld-status').value;
+            const notitie = document.getElementById('veld-notitie').value.trim();
+            const points = draftPoints.map(p => ({ lat: p[0], lng: p[1] }));
+
+            try {
+                const docRef = await addDoc(collection(db, "velden"), {
+                    naam,
+                    status,
+                    notitie,
+                    points,
+                    bijgewerkt: new Date().toISOString()
+                });
+                alleVelden.push({ id: docRef.id, naam, status, notitie, points });
+                annuleerVeldTekenen();
+                renderVeldenOpKaart();
+                alert("Veld opgeslagen in de cloud!");
+            } catch (err) {
+                alert("Fout bij opslaan van veld: " + err.message);
+            }
+        };
+
+        window.updateVeld = async function(id) {
+            const statusEl = document.getElementById(`veld-edit-status-${id}`);
+            const notitieEl = document.getElementById(`veld-edit-notitie-${id}`);
+            if (!statusEl || !notitieEl) return;
+            const status = statusEl.value;
+            const notitie = notitieEl.value.trim();
+            try {
+                await updateDoc(doc(db, "velden", id), {
+                    status,
+                    notitie,
+                    bijgewerkt: new Date().toISOString()
+                });
+                const idx = alleVelden.findIndex(v => v.id === id);
+                if (idx !== -1) {
+                    alleVelden[idx].status = status;
+                    alleVelden[idx].notitie = notitie;
+                }
+                renderVeldenOpKaart();
+                alert("Veld bijgewerkt!");
+            } catch (err) {
+                alert("Fout bij bijwerken: " + err.message);
+            }
+        };
+
+        window.verwijderVeld = async function(id) {
+            if (!confirm("Weet je zeker dat je dit veld wilt verwijderen?")) return;
+            try {
+                await deleteDoc(doc(db, "velden", id));
+                alleVelden = alleVelden.filter(v => v.id !== id);
+                renderVeldenOpKaart();
+            } catch (err) {
+                alert("Fout bij verwijderen: " + err.message);
+            }
+        };
+
+        window.toggleVeldenZichtbaar = function() {
+            veldenZichtbaar = !veldenZichtbaar;
+            const btn = document.getElementById('btn-velden-zichtbaar');
+            if (btn) btn.classList.toggle('active', veldenZichtbaar);
+            renderVeldenOpKaart();
+        };
+
+        function renderVeldenOpKaart() {
+            if (!veldenLayer) return;
+            veldenLayer.clearLayers();
+            if (!veldenZichtbaar) return;
+
+            alleVelden.forEach((veld) => {
+                if (!Array.isArray(veld.points) || veld.points.length < 3) return;
+                const latlngs = veld.points.map(p => [p.lat, p.lng]);
+                const cfg = VELD_STATUS_CONFIG[veld.status] || VELD_STATUS_CONFIG.bezig;
+
+                const poly = L.polygon(latlngs, {
+                    color: cfg.color,
+                    weight: 2.5,
+                    fillColor: cfg.color,
+                    fillOpacity: 0.24
+                });
+
+                const popupHtml = `
+                    <div style="font-family:'Segoe UI',sans-serif; min-width:190px; color:#111;">
+                        <b style="font-size:14px;">${escapeHtml(veld.naam || 'Veld')}</b><br>
+                        <div style="margin-top:6px;">
+                            <label style="font-size:11px; color:#333;">Status:</label>
+                            <select id="veld-edit-status-${escapeHtml(veld.id)}" style="width:100%; padding:4px; margin-top:2px;">
+                                <option value="nog_te_doen" ${veld.status === 'nog_te_doen' ? 'selected' : ''}>🟢 Nog te doen</option>
+                                <option value="bezig" ${veld.status === 'bezig' ? 'selected' : ''}>🟡 Bezig / Gedeeltelijk</option>
+                                <option value="afgezocht" ${veld.status === 'afgezocht' ? 'selected' : ''}>🔴 Afgezocht</option>
+                            </select>
+                        </div>
+                        <div style="margin-top:6px;">
+                            <label style="font-size:11px; color:#333;">Notitie:</label>
+                            <input id="veld-edit-notitie-${escapeHtml(veld.id)}" type="text" value="${escapeHtml(veld.notitie || '')}" style="width:100%; padding:4px; margin-top:2px; box-sizing:border-box;">
+                        </div>
+                        <div style="display:flex; gap:6px; margin-top:8px;">
+                            <button type="button" onclick="updateVeld('${escapeHtml(veld.id)}')" style="flex:1; padding:5px; background:#16a34a; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:600;">Opslaan</button>
+                            <button type="button" onclick="verwijderVeld('${escapeHtml(veld.id)}')" style="padding:5px 8px; background:#dc2626; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:600;">Wis</button>
+                        </div>
+                    </div>
+                `;
+                poly.bindPopup(popupHtml);
+                poly.bindTooltip(`${escapeHtml(veld.naam || 'Veld')} (${cfg.label})`, { sticky: true });
+                poly.addTo(veldenLayer);
+            });
+        }
+
+        window.toggleLiveGPS = function() {
+            if (!map) initialiseerKaart();
+            const btn = document.getElementById('btn-gps-live');
+
+            if (liveGpsWatchId !== null) {
+                navigator.geolocation.clearWatch(liveGpsWatchId);
+                liveGpsWatchId = null;
+                liveGpsCenteredOnce = false;
+                if (liveGpsMarker) { map.removeLayer(liveGpsMarker); liveGpsMarker = null; }
+                if (liveGpsCircle) { map.removeLayer(liveGpsCircle); liveGpsCircle = null; }
+                btn.classList.remove('active');
+                btn.textContent = "📍 Mijn locatie";
+                return;
+            }
+
+            if (!navigator.geolocation) {
+                alert("Geolocatie wordt niet ondersteund door deze browser.");
+                return;
+            }
+
+            btn.classList.add('active');
+            btn.textContent = "📍 GPS actief (stop)";
+
+            liveGpsWatchId = navigator.geolocation.watchPosition(
+                (pos) => {
+                    const lat = pos.coords.latitude;
+                    const lon = pos.coords.longitude;
+                    const acc = pos.coords.accuracy || 15;
+
+                    if (!liveGpsMarker) {
+                        liveGpsMarker = L.circleMarker([lat, lon], {
+                            radius: 8,
+                            color: '#ffffff',
+                            weight: 2.5,
+                            fillColor: '#3b82f6',
+                            fillOpacity: 1
+                        }).bindTooltip("Jij bent hier").addTo(map);
+                        liveGpsCircle = L.circle([lat, lon], {
+                            radius: acc,
+                            color: '#3b82f6',
+                            weight: 1,
+                            fillColor: '#3b82f6',
+                            fillOpacity: 0.16
+                        }).addTo(map);
+                    } else {
+                        liveGpsMarker.setLatLng([lat, lon]);
+                        liveGpsCircle.setLatLng([lat, lon]).setRadius(acc);
+                    }
+
+                    if (!liveGpsCenteredOnce) {
+                        map.setView([lat, lon], 16);
+                        liveGpsCenteredOnce = true;
+                    }
+                },
+                (err) => {
+                    alert("GPS-fout: " + err.message);
+                },
+                { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+            );
+        };
+
         function initialiseerKaart() {
             if (!map) {
                 const osmLaag = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -1254,35 +1626,37 @@
                     maxZoom: 19,
                     attribution: 'Tiles &copy; Esri'
                 });
-                const labelsLaag = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-                    maxZoom: 19,
-                    attribution: 'Labels &copy; Esri'
-                });
-                const hybrideLaag = L.layerGroup([satellietLaag, labelsLaag]);
 
                 map = L.map('map-container', {
                     center: [51.3400, 4.4000],
                     zoom: 13,
-                    layers: [actieveKaartLaag === 'Kaart' ? osmLaag : (actieveKaartLaag === 'Hybride' ? hybrideLaag : satellietLaag)]
+                    layers: [actieveKaartLaag === 'Kaart' ? osmLaag : satellietLaag]
                 });
 
                 const basisLagen = {
                     "🛰️ Satelliet": satellietLaag,
-                    "🏷️ Hybride (Satelliet + labels)": hybrideLaag,
                     "🗺️ Kaart (OpenStreetMap)": osmLaag
                 };
                 L.control.layers(basisLagen, null, { position: 'topright', collapsed: false }).addTo(map);
 
                 map.on('baselayerchange', (e) => {
-                    if (e.name.includes('Kaart')) actieveKaartLaag = 'Kaart';
-                    else if (e.name.includes('Hybride')) actieveKaartLaag = 'Hybride';
-                    else actieveKaartLaag = 'Satelliet';
+                    actieveKaartLaag = e.name.includes('Kaart') ? 'Kaart' : 'Satelliet';
                 });
 
+                map.on('click', (e) => {
+                    if (!isDrawingVeld) return;
+                    draftPoints.push([e.latlng.lat, e.latlng.lng]);
+                    updateDraftLayer();
+                });
+
+                veldenLayer = L.layerGroup().addTo(map);
+                draftLayer = L.layerGroup().addTo(map);
                 markersLayer = L.layerGroup().addTo(map);
             } else {
                 map.invalidateSize();
             }
+
+            renderVeldenOpKaart();
             markersLayer.clearLayers();
             let bounds = [];
             alleVondsten.forEach((v, index) => {
@@ -1506,7 +1880,7 @@
             document.getElementById('filter-tabs').style.display = 'none';
             document.getElementById('zoek-sectie').style.display = 'none';
             document.getElementById('vondsten-lijst').style.display = 'none';
-            document.getElementById('map-container').classList.remove('active');
+            document.getElementById('map-section').classList.remove('active');
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
         window.verwijderVondst = async function(id) {
@@ -1540,11 +1914,12 @@
         });
         function escapeHtml(str) {
             if (!str) return '';
-            return str.replace(/&/g, "&amp;")
-                      .replace(/</g, "&lt;")
-                      .replace(/>/g, "&gt;")
-                      .replace(/"/g, "&quot;")
-                      .replace(/'/g, "&#039;");
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
         laadVondsten();
     </script>
