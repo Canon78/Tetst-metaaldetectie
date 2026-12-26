@@ -363,6 +363,77 @@
             padding: 9px 10px;
             font-size: 14px;
         }
+        .cat-dropdown {
+            position: relative;
+        }
+        .cat-dropdown-btn {
+            width: 100%;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid #475569;
+            background-color: #0d1117;
+            color: #f1f5f9;
+            font-size: 14px;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
+            box-sizing: border-box;
+        }
+        .cat-dropdown-btn:hover,
+        .cat-dropdown.open .cat-dropdown-btn {
+            border-color: var(--accent-gold);
+        }
+        .cat-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background-color: #0d1117;
+            border: 1px solid var(--accent-gold);
+            border-radius: 8px;
+            padding: 6px;
+            z-index: 1200;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+            max-height: 280px;
+            overflow-y: auto;
+        }
+        .cat-dropdown.open .cat-dropdown-menu {
+            display: block;
+        }
+        .cat-dropdown-option {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            color: #f1f5f9;
+            font-size: 13.5px;
+            font-family: inherit;
+            padding: 7px 9px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            cursor: pointer;
+            text-align: left;
+        }
+        .cat-dropdown-option:hover,
+        .cat-dropdown-option.active {
+            background-color: rgba(241, 196, 15, 0.16);
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+        .cat-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1.5px solid #ffffff;
+            flex-shrink: 0;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.7);
+        }
         .map-filter-footer {
             display: flex;
             flex-wrap: wrap;
@@ -1047,18 +1118,48 @@
         </div>
         <div id="map-filter-panel" class="map-filter-panel">
             <div class="map-filter-grid">
-                <select id="kaart-filter-cat" onchange="pasKaartFiltersToe()">
-                    <option value="Alles">Alle categorieën</option>
-                    <option value="Munten">🪙 Munten</option>
-                    <option value="Gespen">🔍 Gespen</option>
-                    <option value="Knopen">🧷 Knopen</option>
-                    <option value="Militaria">🛡️ Militaria</option>
-                    <option value="Gebruiksvoorwerpen">🗝️ Gebruiksvoorwerpen</option>
-                    <option value="Loodjes">⚖️ Loodjes</option>
-                    <option value="Hangertjes">📿 Hangertjes</option>
-                    <option value="Varia">📦 Varia</option>
-                    <option value="Keramiek">🏺 Keramiek</option>
-                </select>
+                <div id="kaart-filter-cat-dropdown" class="cat-dropdown">
+                    <input type="hidden" id="kaart-filter-cat" value="Alles">
+                    <button type="button" id="kaart-filter-cat-btn" class="cat-dropdown-btn" onclick="toggleCatDropdown(event)">
+                        <span id="kaart-filter-cat-label" style="display:flex; align-items:center; gap:8px;">
+                            <span class="cat-dot" style="background:#f1c40f;"></span>
+                            <span>Alle categorieën</span>
+                        </span>
+                        <span>▾</span>
+                    </button>
+                    <div class="cat-dropdown-menu" role="listbox">
+                        <button type="button" class="cat-dropdown-option active" data-val="Alles" onclick="selectKaartCategorie('Alles', 'Alle categorieën', '#f1c40f')">
+                            <span class="cat-dot" style="background:#f1c40f;"></span>Alle categorieën
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Munten" onclick="selectKaartCategorie('Munten', 'Munten', '#ffd700')">
+                            <span class="cat-dot" style="background:#ffd700;"></span>Munten
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Gespen" onclick="selectKaartCategorie('Gespen', 'Gespen', '#00b4d8')">
+                            <span class="cat-dot" style="background:#00b4d8;"></span>Gespen
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Knopen" onclick="selectKaartCategorie('Knopen', 'Knopen', '#00f5d4')">
+                            <span class="cat-dot" style="background:#00f5d4;"></span>Knopen
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Militaria" onclick="selectKaartCategorie('Militaria', 'Militaria', '#ff4d4d')">
+                            <span class="cat-dot" style="background:#ff4d4d;"></span>Militaria
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Gebruiksvoorwerpen" onclick="selectKaartCategorie('Gebruiksvoorwerpen', 'Gebruiksvoorwerpen', '#00e676')">
+                            <span class="cat-dot" style="background:#00e676;"></span>Gebruiksvoorwerpen
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Loodjes" onclick="selectKaartCategorie('Loodjes', 'Loodjes', '#f97316')">
+                            <span class="cat-dot" style="background:#f97316;"></span>Loodjes
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Hangertjes" onclick="selectKaartCategorie('Hangertjes', 'Hangertjes', '#ec4899')">
+                            <span class="cat-dot" style="background:#ec4899;"></span>Hangertjes
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Varia" onclick="selectKaartCategorie('Varia', 'Varia', '#8b5cf6')">
+                            <span class="cat-dot" style="background:#8b5cf6;"></span>Varia
+                        </button>
+                        <button type="button" class="cat-dropdown-option" data-val="Keramiek" onclick="selectKaartCategorie('Keramiek', 'Keramiek', '#d97706')">
+                            <span class="cat-dot" style="background:#d97706;"></span>Keramiek
+                        </button>
+                    </div>
+                </div>
                 <select id="kaart-filter-materiaal" onchange="pasKaartFiltersToe()">
                     <option value="Alles">Alle materialen</option>
                 </select>
@@ -1130,6 +1231,7 @@
         };
         
         let map = null;
+        let kaartReedsGeopend = false;
         let markersLayer = null;
         let veldenLayer = null;
         let draftLayer = null;
@@ -1468,6 +1570,7 @@
                 lijstContainer.style.display = 'block';
                 zoekSectie.style.display = 'flex';
                 annuleerVeldTekenen();
+                sluitCatDropdown();
                 if (isDraggingMarkers) {
                     isDraggingMarkers = false;
                     const dragBtn = document.getElementById('btn-markers-slepen');
@@ -1476,6 +1579,33 @@
                 toonVondsten();
             }
         };
+        function sluitCatDropdown() {
+            const dd = document.getElementById('kaart-filter-cat-dropdown');
+            if (dd) dd.classList.remove('open');
+        }
+        window.toggleCatDropdown = function(event) {
+            event.stopPropagation();
+            const dd = document.getElementById('kaart-filter-cat-dropdown');
+            if (dd) dd.classList.toggle('open');
+        };
+        window.selectKaartCategorie = function(waarde, label, kleur) {
+            document.getElementById('kaart-filter-cat').value = waarde;
+            document.getElementById('kaart-filter-cat-label').innerHTML = `
+                <span class="cat-dot" style="background:${kleur};"></span>
+                <span>${escapeHtml(label)}</span>
+            `;
+            document.querySelectorAll('#kaart-filter-cat-dropdown .cat-dropdown-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.val === waarde);
+            });
+            sluitCatDropdown();
+            pasKaartFiltersToe();
+        };
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('kaart-filter-cat-dropdown');
+            if (dd && !dd.contains(e.target)) {
+                sluitCatDropdown();
+            }
+        });
         window.toggleKaartFilters = function() {
             kaartFiltersOpen = !kaartFiltersOpen;
             const panel = document.getElementById('map-filter-panel');
@@ -1492,6 +1622,13 @@
         }
         window.resetKaartFilters = function() {
             document.getElementById('kaart-filter-cat').value = 'Alles';
+            document.getElementById('kaart-filter-cat-label').innerHTML = `
+                <span class="cat-dot" style="background:#f1c40f;"></span>
+                <span>Alle categorieën</span>
+            `;
+            document.querySelectorAll('#kaart-filter-cat-dropdown .cat-dropdown-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.val === 'Alles');
+            });
             document.getElementById('kaart-filter-materiaal').value = 'Alles';
             document.getElementById('kaart-filter-veldstatus').value = 'Alles';
             document.getElementById('kaart-filter-zoek').value = '';
@@ -1982,7 +2119,7 @@
 
                 map = L.map('map-container', {
                     center: [51.3400, 4.4000],
-                    zoom: 13,
+                    zoom: 12,
                     layers: [actieveKaartLaag === 'Kaart' ? osmLaag : satellietLaag]
                 });
 
@@ -2011,7 +2148,8 @@
 
             syncClusterKnop();
             renderVeldenOpKaart();
-            renderMarkersOpKaart(true);
+            renderMarkersOpKaart(false);
+            kaartReedsGeopend = true;
         }
         const zoekInputEl = document.getElementById('zoek-input');
         zoekInputEl.addEventListener('input', () => toonVondsten());
