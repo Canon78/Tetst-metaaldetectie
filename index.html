@@ -53,8 +53,16 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 12px;
+            gap: 15px;
             text-align: center;
+        }
+        .detector-icon-svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--accent-gold);
+            filter: drop-shadow(0 0 6px rgba(241, 196, 15, 0.5));
+            flex-shrink: 0;
+            display: block;
         }
         .main-app-title {
             font-family: 'Playfair Display', serif;
@@ -77,23 +85,48 @@
             border-radius: 6px;
             cursor: pointer;
             white-space: nowrap;
+            transition: all 0.2s;
         }
         .btn-top-invoer:hover { background-color: rgba(241, 196, 15, 0.15); }
-        .stats-dashboard { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
-        .stat-item {
-            flex: 1; min-width: 110px; text-align: center; padding: 12px 8px;
-            border-radius: 8px; border: 1px solid #334155; background: var(--card-bg); cursor: pointer;
+        .stats-dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding: 5px;
         }
-        .stat-item.total { border-color: rgba(241, 196, 15, 0.5); }
-        .stat-val { font-size: 22px; font-weight: bold; color: white; }
+        .stat-item {
+            flex: 1;
+            min-width: 110px;
+            text-align: center;
+            padding: 12px 8px;
+            border-radius: 8px;
+            border: 1px solid #334155;
+            background: var(--card-bg);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            transition: transform 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+        .stat-item:hover { transform: translateY(-2px); }
+        .stat-item.total { border-color: rgba(241, 196, 15, 0.5); background: linear-gradient(135deg, #1a202c 0%, rgba(241, 196, 15, 0.2) 100%); }
+        .stat-item.munt { border-color: var(--col-munten); background: linear-gradient(135deg, #1a202c 0%, rgba(255, 215, 0, 0.18) 100%); }
+        .stat-item.gesp { border-color: var(--col-gespen); background: linear-gradient(135deg, #1a202c 0%, rgba(0, 180, 216, 0.18) 100%); }
+        .stat-item.knoop { border-color: var(--col-knopen); background: linear-gradient(135deg, #1a202c 0%, rgba(0, 245, 212, 0.18) 100%); }
+        .stat-item.mili { border-color: var(--col-militaria); background: linear-gradient(135deg, #1a202c 0%, rgba(255, 77, 77, 0.18) 100%); }
+        .stat-item.voorw { border-color: var(--col-voorwerpen); background: linear-gradient(135deg, #1a202c 0%, rgba(0, 230, 118, 0.18) 100%); }
+        .stat-item.lood { border-color: var(--col-loodjes); background: linear-gradient(135deg, #1a202c 0%, rgba(249, 115, 22, 0.18) 100%); }
+        .stat-item.hang { border-color: var(--col-hangertjes); background: linear-gradient(135deg, #1a202c 0%, rgba(236, 72, 153, 0.18) 100%); }
+        .stat-item.varia { border-color: var(--col-varia); background: linear-gradient(135deg, #1a202c 0%, rgba(139, 92, 246, 0.18) 100%); }
+        .stat-item.kera { border-color: var(--col-keramiek); background: linear-gradient(135deg, #1a202c 0%, rgba(217, 119, 6, 0.18) 100%); }
+        .stat-val { font-size: 22px; font-weight: bold; color: white; margin-bottom: 2px; }
         .stat-item.total .stat-val { color: var(--accent-gold); }
-        .stat-lbl { font-size: 11px; color: #cbd5e1; text-transform: uppercase; font-weight: bold; }
+        .stat-lbl { font-size: 11px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; font-weight: bold; }
         h2 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--accent-gold); margin: 5px 0 15px; }
         .app-page { display: none; }
         .app-page.active { display: block; }
         .form-container {
             background-color: var(--card-bg); padding: 20px; border-radius: 12px;
-            margin-bottom: 25px; border: 1px solid #334155;
+            margin-bottom: 25px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
         }
         .form-row { display: flex; gap: 15px; flex-wrap: wrap; }
         .form-row .form-group { flex: 1; min-width: 160px; }
@@ -102,37 +135,55 @@
         input, select, textarea {
             width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #475569;
             background-color: #0d1117; color: #f1f5f9; box-sizing: border-box; font-size: 15px;
+            font-family: inherit; outline: none;
         }
+        input:focus, select:focus, textarea:focus { border-color: var(--accent-gold); }
         textarea { height: 90px; resize: vertical; }
         .inv-helper-row { display: flex; gap: 8px; align-items: center; }
-        .inv-prefix-input { width: 96px !important; flex: 0 0 96px; padding: 12px 10px !important; }
+        .inv-prefix-input { width: 96px !important; flex: 0 0 96px; padding: 12px 10px !important; font-size: 14px !important; }
         .inv-suggest-btn {
             background-color: #0d1117; color: var(--accent-gold);
             border: 1px solid rgba(241, 196, 15, 0.55); padding: 12px; border-radius: 8px;
             font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
         }
+        .inv-suggest-btn:hover { background-color: rgba(241, 196, 15, 0.15); }
         .inv-hint { font-size: 11.5px; color: #94a3b8; margin-top: 5px; }
         .quick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
         .tag-btn {
             background-color: #1a202c; color: #cbd5e1; border: 1px solid #475569;
             padding: 4px 10px; font-size: 12px; border-radius: 4px; cursor: pointer;
         }
-        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; }
+        .tag-btn:hover { border-color: var(--accent-gold); color: white; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 15px; padding-bottom: 5px; }
         .tab {
-            padding: 10px 16px; background-color: var(--card-bg); border-radius: 30px;
-            cursor: pointer; border: 2px solid #475569; font-size: 14px; color: #cbd5e1; font-weight: 600;
+            padding: 10px 18px; background-color: var(--card-bg); border-radius: 30px;
+            white-space: nowrap; cursor: pointer; border: 2px solid #475569;
+            font-size: 14px; color: #cbd5e1; font-weight: 600;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15); transition: all 0.2s;
         }
-        .tab.active { background-color: var(--accent-gold); border-color: var(--accent-gold); color: #000; }
-        .tab.active[data-cat="Kaart"] { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+        .tab.active[data-cat="Alles"] { background-color: var(--accent-gold); border-color: var(--accent-gold); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Munten"] { background-color: var(--col-munten); border-color: var(--col-munten); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Gespen"] { background-color: var(--col-gespen); border-color: var(--col-gespen); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Knopen"] { background-color: var(--col-knopen); border-color: var(--col-knopen); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Militaria"] { background-color: var(--col-militaria); border-color: var(--col-militaria); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Gebruiksvoorwerpen"] { background-color: var(--col-voorwerpen); border-color: var(--col-voorwerpen); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Loodjes"] { background-color: var(--col-loodjes); border-color: var(--col-loodjes); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Hangertjes"] { background-color: var(--col-hangertjes); border-color: var(--col-hangertjes); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Varia"] { background-color: var(--col-varia); border-color: var(--col-varia); color: #000; font-weight: bold; }
+        .tab.active[data-cat="Keramiek"] { background-color: var(--col-keramiek); border-color: var(--col-keramiek); color: #fff; font-weight: bold; }
+        .tab.active[data-cat="Kaart"] { background-color: var(--accent-blue); border-color: var(--accent-blue); color: #fff; font-weight: bold; }
         .search-container { display: flex; gap: 10px; margin-bottom: 20px; }
         .search-input {
             flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid #475569;
-            background-color: var(--card-bg); color: #f1f5f9; font-size: 15px;
+            background-color: var(--card-bg); color: #f1f5f9; font-size: 15px; outline: none;
         }
+        .search-input:focus { border-color: var(--accent-gold); }
         .clear-search-btn {
             background-color: rgba(255, 56, 56, 0.2); color: #ff6b6b;
-            border: 1px solid var(--accent-red); padding: 0 16px; border-radius: 8px; cursor: pointer; font-weight: bold;
+            border: 1px solid var(--accent-red); padding: 0 16px; border-radius: 8px;
+            cursor: pointer; font-weight: bold; font-size: 14px;
         }
+        .clear-search-btn:hover { background-color: rgba(255, 56, 56, 0.35); }
         #map-section { display: none; margin-bottom: 20px; }
         #map-section.active { display: block; }
         .map-toolbar {
@@ -144,6 +195,7 @@
             background-color: #0d1117; color: #f1f5f9; border: 1px solid #475569;
             padding: 8px 12px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer;
         }
+        .map-btn:hover { border-color: var(--accent-gold); }
         .map-btn.active { background-color: var(--accent-gold); color: #000; border-color: var(--accent-gold); }
         .map-btn.save { background-color: rgba(46, 204, 113, 0.2); color: #2ecc71; border-color: #2ecc71; }
         .map-btn.danger { background-color: rgba(255, 56, 56, 0.18); color: #ff6b6b; border-color: var(--accent-red); }
@@ -166,58 +218,130 @@
             display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0;
             background-color: #0d1117; border: 1px solid var(--accent-gold); border-radius: 8px;
             padding: 6px; z-index: 1200; max-height: 260px; overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
         }
         .cat-dropdown.open .cat-dropdown-menu { display: block; }
         .cat-dropdown-option {
             width: 100%; background: transparent; border: none; color: #f1f5f9;
             padding: 7px 9px; display: flex; align-items: center; gap: 9px; cursor: pointer; text-align: left;
+            border-radius: 6px;
+        }
+        .cat-dropdown-option:hover, .cat-dropdown-option.active {
+            background-color: rgba(241, 196, 15, 0.16); color: var(--accent-gold); font-weight: 600;
         }
         .cat-dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; flex-shrink: 0; }
         .map-filter-footer, .veld-draw-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
-        #map-container { width: 100%; height: 550px; border-radius: 12px; border: 2px solid #334155; }
+        #map-container { width: 100%; height: 550px; border-radius: 12px; border: 2px solid #334155; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
         #map-container.drawing { cursor: crosshair !important; border-color: var(--accent-gold); }
         .marker-cluster-custom {
             background: rgba(13, 17, 23, 0.92); border: 2.5px solid var(--accent-gold);
-            border-radius: 50%; color: var(--accent-gold); font-weight: 700;
+            border-radius: 50%; color: var(--accent-gold); font-weight: 700; font-size: 13px;
             display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.65);
+        }
+        .leaflet-control-layers {
+            background-color: rgba(13, 17, 23, 0.94) !important; color: #f1f5f9 !important;
+            border: 1px solid #475569 !important; border-radius: 8px !important;
         }
         .vondst-card {
             background-color: var(--card-bg); border-radius: 12px; padding: 18px;
-            margin-bottom: 18px; border-left: 6px solid #475569;
+            margin-bottom: 18px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border-left: 6px solid #475569;
         }
-        .vondst-header { display: flex; justify-content: space-between; align-items: center; font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 12px; }
-        .vondst-titel-text { color: var(--accent-gold); }
-        .vondst-grid-meta { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px 15px; margin-bottom: 10px; }
+        .vondst-card.cat-Munten { border-left-color: var(--col-munten); }
+        .vondst-card.cat-Gespen { border-left-color: var(--col-gespen); }
+        .vondst-card.cat-Knopen { border-left-color: var(--col-knopen); }
+        .vondst-card.cat-Militaria { border-left-color: var(--col-militaria); }
+        .vondst-card.cat-Gebruiksvoorwerpen { border-left-color: var(--col-voorwerpen); }
+        .vondst-card.cat-Loodjes { border-left-color: var(--col-loodjes); }
+        .vondst-card.cat-Hangertjes { border-left-color: var(--col-hangertjes); }
+        .vondst-card.cat-Varia { border-left-color: var(--col-varia); }
+        .vondst-card.cat-Keramiek { border-left-color: var(--col-keramiek); }
+        .vondst-header {
+            display: flex; justify-content: space-between; align-items: center;
+            font-family: 'Playfair Display', serif; font-size: 20px; font-weight: bold;
+            background-color: rgba(13, 17, 23, 0.8); padding: 10px 14px;
+            border-radius: 6px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.08);
+        }
+        .vondst-titel-text { color: var(--accent-gold); letter-spacing: 0.5px; }
+        .vondst-cat-badge { font-size: 13px; font-family: 'Segoe UI', sans-serif; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px; }
+        .vondst-grid-meta {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 8px 15px; margin-bottom: 10px; padding: 12px 14px;
+            border-radius: 0 8px 8px 0; border-left: 5px solid #475569;
+            background-color: rgba(255, 255, 255, 0.04);
+        }
+        .cat-Munten .vondst-grid-meta { background-color: rgba(255, 215, 0, 0.12); border-left-color: var(--col-munten); }
+        .cat-Gespen .vondst-grid-meta { background-color: rgba(0, 180, 216, 0.12); border-left-color: var(--col-gespen); }
+        .cat-Knopen .vondst-grid-meta { background-color: rgba(0, 245, 212, 0.12); border-left-color: var(--col-knopen); }
+        .cat-Militaria .vondst-grid-meta { background-color: rgba(255, 77, 77, 0.12); border-left-color: var(--col-militaria); }
+        .cat-Gebruiksvoorwerpen .vondst-grid-meta { background-color: rgba(0, 230, 118, 0.12); border-left-color: var(--col-voorwerpen); }
+        .cat-Loodjes .vondst-grid-meta { background-color: rgba(249, 115, 22, 0.12); border-left-color: var(--col-loodjes); }
+        .cat-Hangertjes .vondst-grid-meta { background-color: rgba(236, 72, 153, 0.12); border-left-color: var(--col-hangertjes); }
+        .cat-Varia .vondst-grid-meta { background-color: rgba(139, 92, 246, 0.12); border-left-color: var(--col-varia); }
+        .cat-Keramiek .vondst-grid-meta { background-color: rgba(217, 119, 6, 0.12); border-left-color: var(--col-keramiek); }
+        .vondst-meta { font-size: 14px; color: #f1f5f9; }
+        .vondst-meta b { color: #94a3b8; }
         .btn-toggle-info {
             background-color: #0d1117; color: var(--accent-gold); border: 1px solid rgba(241, 196, 15, 0.4);
-            padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600;
+            padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px;
         }
+        .btn-toggle-info:hover { background-color: rgba(241, 196, 15, 0.15); }
         .info-content-box {
-            display: none; margin-top: 8px; padding: 12px; background-color: #0d1117;
+            display: none; margin-top: 8px; padding: 12px; background-color: rgba(13, 17, 23, 0.9);
             border: 1px solid #334155; border-radius: 8px; font-size: 13.5px; color: #cbd5e1;
+            line-height: 1.5; word-break: break-word;
         }
-        .foto-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+        .foto-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding: 0 4px; }
         .img-wrapper {
             position: relative; width: 110px; height: 110px; border: 2px solid #475569;
             border-radius: 8px; overflow: hidden; cursor: pointer; background-color: #0d1117;
+            display: flex; align-items: center; justify-content: center;
         }
-        .img-wrapper.orig-staat-wrapper { border-style: dashed; border-color: var(--accent-gold); }
+        .img-wrapper.orig-staat-wrapper { border: 2px dashed var(--accent-gold); }
         .card-img { width: 100%; height: 100%; object-fit: contain; }
-        .preview-img-container { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
-        .preview-wrapper {
-            display: none; flex-direction: column; width: 160px; align-items: center;
-            background-color: #0d1117; padding: 8px; border-radius: 8px; border: 1px solid #475569;
+        .zoom-icon, .orig-label {
+            position: absolute; border-radius: 4px; font-weight: bold; pointer-events: none;
         }
-        .preview-img { max-width: 100%; max-height: 100px; object-fit: contain; }
-        .action-buttons { display: flex; gap: 8px; margin-top: 12px; border-top: 1px solid #334155; padding-top: 10px; }
-        .btn-small { padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; background: #0d1117; }
+        .zoom-icon {
+            bottom: 4px; right: 4px; background-color: rgba(0,0,0,0.82);
+            color: var(--accent-gold); padding: 2px 5px; font-size: 10px;
+        }
+        .orig-label {
+            top: 4px; left: 4px; background-color: rgba(241, 196, 15, 0.92);
+            color: #000; padding: 1px 4px; font-size: 9px;
+        }
+        .preview-img-container { display: flex; flex-wrap: wrap; gap: 15px; margin: 12px 0 15px; }
+        .preview-wrapper {
+            display: none; flex-direction: column; width: 22%; min-width: 120px; flex-grow: 1;
+            align-items: center; background-color: #0d1117; padding: 10px; border-radius: 8px;
+            border: 1px solid #475569; color: #cbd5e1;
+        }
+        .preview-wrapper.orig-staat-preview { border: 1px dashed var(--accent-gold); }
+        .preview-wrapper span { font-size: 11px; color: var(--accent-gold); margin-bottom: 4px; font-weight: 600; }
+        .preview-img { max-width: 100%; max-height: 110px; border-radius: 6px; object-fit: contain; }
+        .foto-type-select { margin-top: 6px; font-size: 11px; padding: 4px; }
+        .btn-delete-photo {
+            background-color: rgba(255, 56, 56, 0.2); color: #ff6b6b; border: 1px solid var(--accent-red);
+            font-size: 11px; padding: 5px 8px; border-radius: 4px; cursor: pointer; margin-top: 6px; font-weight: bold; width: 100%;
+        }
+        .action-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; border-top: 1px solid #334155; padding-top: 12px; }
+        .btn-small { padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; background: #0d1117; font-size: 13px; }
         .btn-edit { color: #f39c12; border: 1px solid rgba(243, 156, 18, 0.5); }
         .btn-delete { color: #ff6b6b; border: 1px solid rgba(255, 56, 56, 0.5); }
         .form-buttons-row { display: flex; gap: 10px; }
-        button.main-btn { flex: 2; padding: 14px; background-color: var(--accent-gold); color: #000; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
-        button.cancel-btn { flex: 1; padding: 14px; background-color: #0d1117; color: #cbd5e1; border: 1px solid #475569; border-radius: 8px; font-weight: bold; cursor: pointer; }
-        button.gps-btn { background-color: #0d1117; color: var(--col-gespen); border: 1px solid rgba(0, 180, 216, 0.5); margin-top: 6px; padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; }
-        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; }
+        button.main-btn { flex: 2; padding: 14px; background-color: var(--accent-gold); color: #000; border: none; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        button.cancel-btn { flex: 1; padding: 14px; background-color: #0d1117; color: #cbd5e1; border: 1px solid #475569; border-radius: 8px; font-weight: bold; font-size: 16px; cursor: pointer; }
+        button.gps-btn { background-color: #0d1117; color: var(--col-gespen); border: 1px solid rgba(0, 180, 216, 0.5); margin-top: 6px; padding: 10px; width: 100%; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; }
+        #scroll-top-btn {
+            position: fixed; bottom: 25px; right: 25px; z-index: 999; background-color: var(--card-bg);
+            color: var(--accent-gold); border: 2px solid var(--accent-gold); width: 46px; height: 46px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px;
+            cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+        }
+        #scroll-top-btn.show { opacity: 1; visibility: visible; }
+        #scroll-top-btn:hover { transform: scale(1.1); background-color: rgba(241, 196, 15, 0.2); }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; flex-direction: column; padding: 20px; }
         .lightbox-img { max-width: 90%; max-height: 85%; border: 2px solid var(--accent-gold); border-radius: 8px; }
         .lightbox-close { position: absolute; top: 20px; right: 20px; background: #11151c; color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: bold; }
     </style>
@@ -226,22 +350,28 @@
     <div class="app-header">
         <div></div>
         <div class="main-app-title-container">
+            <svg class="detector-icon-svg" viewBox="0 0 64 64">
+                <path d="M52.1 41.4l-11.8-19c-.3-.5-.9-.8-1.5-.8h-4.3l3-7.6c.4-1 .1-2.1-.8-2.6L24.8 4.7c-.9-.5-2.1-.1-2.6.8l-3 7.6H15c-.6 0-1.2.3-1.5.8l-4.2 6.8c-.5.8-.4 1.9.3 2.6l1 1c.5.5 1.2.6 1.8.3l3.2-1.7 6.1 14.8c.2.5.7.9 1.3 1h9.1l11.8 19c.4.6 1 .9 1.7.9h4.1c1 0 1.8-.8 1.8-1.8 0-.4-.1-.9-.3-1.2zM25.7 8.3l9.4 5.2-1.6 4.1h-6.2l-1.6-4.1 3-5.2zM15 37.5c-4.1 0-7.5 3.4-7.5 7.5s3.4 7.5 7.5 7.5 7.5-3.4 7.5-7.5-3.4-7.5-7.5-7.5zm0 12.5c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"/>
+            </svg>
             <h1 class="main-app-title">Metaaldetectievondsten</h1>
+            <svg class="detector-icon-svg" viewBox="0 0 64 64">
+                <path d="M52.1 41.4l-11.8-19c-.3-.5-.9-.8-1.5-.8h-4.3l3-7.6c.4-1 .1-2.1-.8-2.6L24.8 4.7c-.9-.5-2.1-.1-2.6.8l-3 7.6H15c-.6 0-1.2.3-1.5.8l-4.2 6.8c-.5.8-.4 1.9.3 2.6l1 1c.5.5 1.2.6 1.8.3l3.2-1.7 6.1 14.8c.2.5.7.9 1.3 1h9.1l11.8 19c.4.6 1 .9 1.7.9h4.1c1 0 1.8-.8 1.8-1.8 0-.4-.1-.9-.3-1.2zM25.7 8.3l9.4 5.2-1.6 4.1h-6.2l-1.6-4.1 3-5.2zM15 37.5c-4.1 0-7.5 3.4-7.5 7.5s3.4 7.5 7.5 7.5 7.5-3.4 7.5-7.5-3.4-7.5-7.5-7.5zm0 12.5c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"/>
+            </svg>
         </div>
         <button id="top-toggle-btn" class="btn-top-invoer" onclick="toggleInvoerFormulier()">➕ Nieuwe Vondst</button>
     </div>
 
     <div class="stats-dashboard" id="dashboard-balk">
-        <div class="stat-item total" onclick="filterCategorie('Alles')"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">Totaal</div></div>
-        <div class="stat-item" onclick="filterCategorie('Munten')"><div class="stat-val" id="stat-munten">0</div><div class="stat-lbl">Munten</div></div>
-        <div class="stat-item" onclick="filterCategorie('Gespen')"><div class="stat-val" id="stat-gespen">0</div><div class="stat-lbl">Gespen</div></div>
-        <div class="stat-item" onclick="filterCategorie('Knopen')"><div class="stat-val" id="stat-knopen">0</div><div class="stat-lbl">Knopen</div></div>
-        <div class="stat-item" onclick="filterCategorie('Militaria')"><div class="stat-val" id="stat-militaria">0</div><div class="stat-lbl">Militaria</div></div>
-        <div class="stat-item" onclick="filterCategorie('Gebruiksvoorwerpen')"><div class="stat-val" id="stat-voorwerpen">0</div><div class="stat-lbl">Voorw.</div></div>
-        <div class="stat-item" onclick="filterCategorie('Loodjes')"><div class="stat-val" id="stat-loodjes">0</div><div class="stat-lbl">Loodjes</div></div>
-        <div class="stat-item" onclick="filterCategorie('Hangertjes')"><div class="stat-val" id="stat-hangertjes">0</div><div class="stat-lbl">Hangertjes</div></div>
-        <div class="stat-item" onclick="filterCategorie('Varia')"><div class="stat-val" id="stat-varia">0</div><div class="stat-lbl">Varia</div></div>
-        <div class="stat-item" onclick="filterCategorie('Keramiek')"><div class="stat-val" id="stat-keramiek">0</div><div class="stat-lbl">Keramiek</div></div>
+        <div class="stat-item total" onclick="filterCategorie('Alles')"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">📜 Totaal</div></div>
+        <div class="stat-item munt" onclick="filterCategorie('Munten')"><div class="stat-val" id="stat-munten">0</div><div class="stat-lbl">🪙 Munten</div></div>
+        <div class="stat-item gesp" onclick="filterCategorie('Gespen')"><div class="stat-val" id="stat-gespen">0</div><div class="stat-lbl">🔍 Gespen</div></div>
+        <div class="stat-item knoop" onclick="filterCategorie('Knopen')"><div class="stat-val" id="stat-knopen">0</div><div class="stat-lbl">🧷 Knopen</div></div>
+        <div class="stat-item mili" onclick="filterCategorie('Militaria')"><div class="stat-val" id="stat-militaria">0</div><div class="stat-lbl">🛡 Militaria</div></div>
+        <div class="stat-item voorw" onclick="filterCategorie('Gebruiksvoorwerpen')"><div class="stat-val" id="stat-voorwerpen">0</div><div class="stat-lbl">🗝️ Voorw.</div></div>
+        <div class="stat-item lood" onclick="filterCategorie('Loodjes')"><div class="stat-val" id="stat-loodjes">0</div><div class="stat-lbl">⚖️ Loodjes</div></div>
+        <div class="stat-item hang" onclick="filterCategorie('Hangertjes')"><div class="stat-val" id="stat-hangertjes">0</div><div class="stat-lbl">📿 Hangertjes</div></div>
+        <div class="stat-item varia" onclick="filterCategorie('Varia')"><div class="stat-val" id="stat-varia">0</div><div class="stat-lbl">📦 Varia</div></div>
+        <div class="stat-item kera" onclick="filterCategorie('Keramiek')"><div class="stat-val" id="stat-keramiek">0</div><div class="stat-lbl">🏺 Keramiek</div></div>
     </div>
 
     <div id="page-invoer" class="app-page">
@@ -250,21 +380,21 @@
             <input type="hidden" id="bewerk-id" value="">
             <div class="form-row">
                 <div class="form-group">
-                    <label for="categorie">Categorie</label>
+                    <label for="categorie">Categorie (Mapje)</label>
                     <select id="categorie" onchange="onCategorieGewijzigd()">
-                        <option value="Munten">Munten</option>
-                        <option value="Gespen">Gespen</option>
-                        <option value="Knopen">Knopen</option>
-                        <option value="Militaria">Militaria</option>
-                        <option value="Gebruiksvoorwerpen">Gebruiksvoorwerpen</option>
-                        <option value="Loodjes">Loodjes</option>
-                        <option value="Hangertjes">Hangertjes</option>
-                        <option value="Varia">Varia</option>
-                        <option value="Keramiek">Keramiek</option>
+                        <option value="Munten">🪙 Munten</option>
+                        <option value="Gespen">🔍 Gespen</option>
+                        <option value="Knopen">🧷 Knopen</option>
+                        <option value="Militaria">🛡️ Militaria</option>
+                        <option value="Gebruiksvoorwerpen">🗝️ Gebruiksvoorwerpen</option>
+                        <option value="Loodjes">⚖️ Loodjes</option>
+                        <option value="Hangertjes">📿 Hangertjes</option>
+                        <option value="Varia">📦 Varia</option>
+                        <option value="Keramiek">🏺 Keramiek</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="inventarisnummer">Inventarisnummer (optioneel)</label>
+                    <label for="inventarisnummer">🏷️ Inventarisnummer (optioneel)</label>
                     <div class="inv-helper-row">
                         <input type="text" id="inventaris-prefix" class="inv-prefix-input" value="M01-" oninput="onPrefixGewijzigd()">
                         <input type="text" id="inventarisnummer" placeholder="Enkel nr., bv. 04" oninput="markeerHandmatigInventarisnummer()">
@@ -287,98 +417,103 @@
                 <div class="form-group">
                     <label for="vondstType">Type Vondst</label>
                     <select id="vondstType">
-                        <option value="Signaal (Metaaldetector)">Signaal (Metaaldetector)</option>
-                        <option value="Oogvondst (Zonder detector)">Oogvondst (Zonder detector)</option>
+                        <option value="Signaal (Metaaldetector)">🌟 Signaal (Metaaldetector)</option>
+                        <option value="Oogvondst (Zonder detector)">👀 Oogvondst (Zonder detector)</option>
                     </select>
                 </div>
-                <div class="form-group"><label for="vondstDatum">Vondstdatum</label><input type="date" id="vondstDatum"></div>
+                <div class="form-group"><label for="vondstDatum">📅 Vondstdatum</label><input type="date" id="vondstDatum"></div>
                 <div class="form-group">
-                    <label for="staat">Staat</label>
+                    <label for="staat">Staat van de vondst</label>
                     <select id="staat">
                         <option value="Bodemvondst (Topeffect)">Bodemvondst (Topeffect)</option>
-                        <option value="Prachtig">Prachtig</option><option value="Mooi">Mooi</option>
-                        <option value="Matig">Matig</option><option value="Onleesbaar">Onleesbaar</option>
-                        <option value="Voorkant blank">Voorkant blank</option><option value="Achterkant blank">Achterkant blank</option>
-                        <option value="Fragment">Fragment</option>
+                        <option value="Prachtig">✨ Prachtig</option><option value="Mooi">👍 Mooi</option>
+                        <option value="Matig">📉 Matig</option><option value="Onleesbaar">❌ Onleesbaar / Afgesleten</option>
+                        <option value="Voorkant blank">🔲 Voorkant blank</option><option value="Achterkant blank">🔲 Achterkant blank</option>
+                        <option value="Fragment">🧩 Fragment / Stukje</option>
                     </select>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group"><label for="diameter">Diameter (mm)</label><input type="number" id="diameter" step="0.1"></div>
-                <div class="form-group"><label for="gewicht">Gewicht (g)</label><input type="number" id="gewicht" step="0.01"></div>
+                <div class="form-group"><label for="gewicht">Gewicht (gram)</label><input type="number" id="gewicht" step="0.01"></div>
                 <div class="form-group"><label for="titel">Beschrijving / Naam</label><input type="text" id="titel"></div>
             </div>
 
             <div class="form-group">
-                <label for="datering">Periode</label>
+                <label for="datering">Vermoedelijke Periode</label>
                 <input type="text" id="datering">
                 <div class="quick-tags">
                     <button type="button" class="tag-btn" onclick="setDatering('Romeins')">Romeins</button>
                     <button type="button" class="tag-btn" onclick="setDatering('Middeleeuws')">Middeleeuws</button>
+                    <button type="button" class="tag-btn" onclick="setDatering('16e eeuw')">16e eeuw</button>
+                    <button type="button" class="tag-btn" onclick="setDatering('17e eeuw')">17e eeuw</button>
                     <button type="button" class="tag-btn" onclick="setDatering('18e eeuw')">18e eeuw</button>
+                    <button type="button" class="tag-btn" onclick="setDatering('19e eeuw')">19e eeuw</button>
                     <button type="button" class="tag-btn" onclick="setDatering('WO1')">WO1</button>
                     <button type="button" class="tag-btn" onclick="setDatering('WO2')">WO2</button>
                 </div>
             </div>
 
             <div class="form-group">
-                <label for="conserveringswijze">Conservering</label>
+                <label for="conserveringswijze">🛡️ Conserveringswijze / Behandeling</label>
                 <input type="text" id="conserveringswijze">
                 <div class="quick-tags">
-                    <button type="button" class="tag-btn" onclick="setConservering('Nog te behandelen')">Nog te behandelen</button>
-                    <button type="button" class="tag-btn" onclick="setConservering('Alleen afgespoeld met water')">Afgespoeld</button>
-                    <button type="button" class="tag-btn" onclick="setConservering('Paraloid / Laklaag')">Paraloid</button>
+                    <button type="button" class="tag-btn" onclick="setConservering('Nog te behandelen')">⏳ Nog te behandelen</button>
+                    <button type="button" class="tag-btn" onclick="setConservering('Alleen afgespoeld met water')">💧 Afgespoeld met water</button>
+                    <button type="button" class="tag-btn" onclick="setConservering('Mechanisch gereinigd')">🪡 Mechanisch gereinigd</button>
+                    <button type="button" class="tag-btn" onclick="setConservering('Gedestilleerd water bad')">🧪 Gedestilleerd water</button>
+                    <button type="button" class="tag-btn" onclick="setConservering('Conserverende laklaag / Paraloid')">✨ Paraloid / Laklaag</button>
                 </div>
             </div>
 
-            <div class="form-group"><label for="locatie-naam">Stad / Dorp / Zoekveld</label><input type="text" id="locatie-naam"></div>
+            <div class="form-group"><label for="locatie-naam">📍 Stad / Dorp / Zoekveld</label><input type="text" id="locatie-naam"></div>
             <div class="form-group">
-                <label for="locatie-gps">Coördinaten of Google Maps Link</label>
+                <label for="locatie-gps">🌍 Coördinaten of Google Maps Link</label>
                 <input type="text" id="locatie-gps">
                 <button type="button" class="gps-btn" onclick="haalGPS()">📍 Leg Huidige Exacte GPS Vast</button>
             </div>
-            <div class="form-group"><label for="weblink">Referentie Link</label><input type="url" id="weblink"></div>
-            <div class="form-group"><label for="info">Extra Informatie</label><textarea id="info"></textarea></div>
+            <div class="form-group"><label for="weblink">🌐 Referentie Website / Link</label><input type="url" id="weblink"></div>
+            <div class="form-group"><label for="info">📜 Extra Informatie & Historisch Gebruik</label><textarea id="info"></textarea></div>
 
             <div class="form-row">
-                <div class="form-group"><label for="foto1">Foto 1</label><input type="file" id="foto1" accept="image/*" onchange="verwerkFoto(event, 1)"></div>
-                <div class="form-group"><label for="foto2">Foto 2</label><input type="file" id="foto2" accept="image/*" onchange="verwerkFoto(event, 2)"></div>
-                <div class="form-group"><label for="foto3">Foto 3</label><input type="file" id="foto3" accept="image/*" onchange="verwerkFoto(event, 3)"></div>
-                <div class="form-group"><label for="foto4">Foto 4</label><input type="file" id="foto4" accept="image/*" onchange="verwerkFoto(event, 4)"></div>
+                <div class="form-group"><label for="foto1">📸 Foto 1</label><input type="file" id="foto1" accept="image/*" onchange="verwerkFoto(event, 1)"></div>
+                <div class="form-group"><label for="foto2">📸 Foto 2</label><input type="file" id="foto2" accept="image/*" onchange="verwerkFoto(event, 2)"></div>
+                <div class="form-group"><label for="foto3">📸 Foto 3</label><input type="file" id="foto3" accept="image/*" onchange="verwerkFoto(event, 3)"></div>
+                <div class="form-group"><label for="foto4">📸 Foto 4</label><input type="file" id="foto4" accept="image/*" onchange="verwerkFoto(event, 4)"></div>
             </div>
 
             <div class="preview-img-container">
-                <div id="wrapper-preview1" class="preview-wrapper"><img id="img-preview1" class="preview-img"><select id="type-foto1" onchange="updateFotoType(1)"><option value="eigen">Eigen Vondst</option><option value="referentie">Referentie</option></select><button type="button" onclick="wisSpecifiekeFoto(1)">Wis</button></div>
-                <div id="wrapper-preview2" class="preview-wrapper"><img id="img-preview2" class="preview-img"><select id="type-foto2" onchange="updateFotoType(2)"><option value="eigen">Eigen Vondst</option><option value="referentie">Referentie</option></select><button type="button" onclick="wisSpecifiekeFoto(2)">Wis</button></div>
-                <div id="wrapper-preview3" class="preview-wrapper"><img id="img-preview3" class="preview-img"><select id="type-foto3" onchange="updateFotoType(3)"><option value="eigen">Eigen Vondst</option><option value="referentie">Referentie</option></select><button type="button" onclick="wisSpecifiekeFoto(3)">Wis</button></div>
-                <div id="wrapper-preview4" class="preview-wrapper"><img id="img-preview4" class="preview-img"><select id="type-foto4" onchange="updateFotoType(4)"><option value="referentie">Referentie</option><option value="eigen">Eigen Vondst</option></select><button type="button" onclick="wisSpecifiekeFoto(4)">Wis</button></div>
+                <div id="wrapper-preview1" class="preview-wrapper"><span>Foto 1</span><img id="img-preview1" class="preview-img"><select id="type-foto1" class="foto-type-select" onchange="updateFotoType(1)"><option value="eigen">📸 Eigen Vondst</option><option value="referentie">💡 Originele Staat / Ref</option></select><button type="button" class="btn-delete-photo" onclick="wisSpecifiekeFoto(1)">🗑️ Wis</button></div>
+                <div id="wrapper-preview2" class="preview-wrapper"><span>Foto 2</span><img id="img-preview2" class="preview-img"><select id="type-foto2" class="foto-type-select" onchange="updateFotoType(2)"><option value="eigen">📸 Eigen Vondst</option><option value="referentie">💡 Originele Staat / Ref</option></select><button type="button" class="btn-delete-photo" onclick="wisSpecifiekeFoto(2)">🗑️ Wis</button></div>
+                <div id="wrapper-preview3" class="preview-wrapper"><span>Foto 3</span><img id="img-preview3" class="preview-img"><select id="type-foto3" class="foto-type-select" onchange="updateFotoType(3)"><option value="eigen">📸 Eigen Vondst</option><option value="referentie">💡 Originele Staat / Ref</option></select><button type="button" class="btn-delete-photo" onclick="wisSpecifiekeFoto(3)">🗑️ Wis</button></div>
+                <div id="wrapper-preview4" class="preview-wrapper orig-staat-preview"><span>Foto 4</span><img id="img-preview4" class="preview-img"><select id="type-foto4" class="foto-type-select" onchange="updateFotoType(4)"><option value="referentie" selected>💡 Originele Staat / Ref</option><option value="eigen">📸 Eigen Vondst</option></select><button type="button" class="btn-delete-photo" onclick="wisSpecifiekeFoto(4)">🗑️ Wis</button></div>
             </div>
 
             <div class="form-buttons-row">
                 <button type="button" class="main-btn" onclick="opslaanVondst()">Opslaan in Cloud</button>
-                <button type="button" class="cancel-btn" onclick="toggleInvoerFormulier()">Annuleren</button>
+                <button type="button" class="cancel-btn" onclick="toggleInvoerFormulier()">❌ Annuleren</button>
             </div>
         </div>
     </div>
 
     <div class="tabs" id="filter-tabs">
-        <div class="tab active" data-cat="Alles" onclick="filterCategorie('Alles', this)">Alle Vondsten</div>
-        <div class="tab" data-cat="Munten" onclick="filterCategorie('Munten', this)">Munten</div>
-        <div class="tab" data-cat="Gespen" onclick="filterCategorie('Gespen', this)">Gespen</div>
-        <div class="tab" data-cat="Knopen" onclick="filterCategorie('Knopen', this)">Knopen</div>
-        <div class="tab" data-cat="Militaria" onclick="filterCategorie('Militaria', this)">Militaria</div>
-        <div class="tab" data-cat="Gebruiksvoorwerpen" onclick="filterCategorie('Gebruiksvoorwerpen', this)">Voorwerpen</div>
-        <div class="tab" data-cat="Loodjes" onclick="filterCategorie('Loodjes', this)">Loodjes</div>
-        <div class="tab" data-cat="Hangertjes" onclick="filterCategorie('Hangertjes', this)">Hangertjes</div>
-        <div class="tab" data-cat="Varia" onclick="filterCategorie('Varia', this)">Varia</div>
-        <div class="tab" data-cat="Keramiek" onclick="filterCategorie('Keramiek', this)">Keramiek</div>
+        <div class="tab active" data-cat="Alles" onclick="filterCategorie('Alles', this)">📜 Alle Vondsten</div>
+        <div class="tab" data-cat="Munten" onclick="filterCategorie('Munten', this)">🪙 Munten</div>
+        <div class="tab" data-cat="Gespen" onclick="filterCategorie('Gespen', this)">🔍 Gespen</div>
+        <div class="tab" data-cat="Knopen" onclick="filterCategorie('Knopen', this)">🧷 Knopen</div>
+        <div class="tab" data-cat="Militaria" onclick="filterCategorie('Militaria', this)">🛡️ Militaria</div>
+        <div class="tab" data-cat="Gebruiksvoorwerpen" onclick="filterCategorie('Gebruiksvoorwerpen', this)">🗝️ Gebruiksvoorwerpen</div>
+        <div class="tab" data-cat="Loodjes" onclick="filterCategorie('Loodjes', this)">⚖️ Loodjes</div>
+        <div class="tab" data-cat="Hangertjes" onclick="filterCategorie('Hangertjes', this)">📿 Hangertjes</div>
+        <div class="tab" data-cat="Varia" onclick="filterCategorie('Varia', this)">📦 Varia</div>
+        <div class="tab" data-cat="Keramiek" onclick="filterCategorie('Keramiek', this)">🏺 Keramiek</div>
         <div class="tab" data-cat="Kaart" onclick="filterCategorie('Kaart', this)">🗺️ Kaart (Overzicht)</div>
     </div>
 
     <div class="search-container" id="zoek-sectie">
-        <input type="text" id="zoek-input" class="search-input" placeholder="Zoek op nummer, titel, materiaal, plaats of info...">
-        <button type="button" class="clear-search-btn" onclick="wisZoekbalk()">Wis</button>
+        <input type="text" id="zoek-input" class="search-input" placeholder="🔍 Zoek op inventarisnr, titel, datering, materiaal, staat, locatie, type of info...">
+        <button type="button" class="clear-search-btn" onclick="wisZoekbalk()">❌ Wis</button>
     </div>
 
     <div id="map-section">
@@ -406,7 +541,7 @@
                         <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Gespen','Gespen','#00b4d8')"><span class="cat-dot" style="background:#00b4d8;"></span>Gespen</button>
                         <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Knopen','Knopen','#00f5d4')"><span class="cat-dot" style="background:#00f5d4;"></span>Knopen</button>
                         <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Militaria','Militaria','#ff4d4d')"><span class="cat-dot" style="background:#ff4d4d;"></span>Militaria</button>
-                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Gebruiksvoorwerpen','Gebruiksvoorwerpen','#00e676')"><span class="cat-dot" style="background:#00e676;"></span>Voorwerpen</button>
+                        <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Gebruiksvoorwerpen','Voorwerpen','#00e676')"><span class="cat-dot" style="background:#00e676;"></span>Voorwerpen</button>
                         <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Loodjes','Loodjes','#f97316')"><span class="cat-dot" style="background:#f97316;"></span>Loodjes</button>
                         <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Hangertjes','Hangertjes','#ec4899')"><span class="cat-dot" style="background:#ec4899;"></span>Hangertjes</button>
                         <button type="button" class="cat-dropdown-option" onclick="selectKaartCategorie('Varia','Varia','#8b5cf6')"><span class="cat-dot" style="background:#8b5cf6;"></span>Varia</button>
@@ -450,6 +585,7 @@
     </div>
 
     <div id="vondsten-lijst"></div>
+    <button id="scroll-top-btn" onclick="scrollToTop()" title="Naar boven">▲</button>
     <div id="lightbox" class="lightbox" onclick="sluitLightbox()"><button class="lightbox-close">Sluiten</button><img id="lightbox-img" class="lightbox-img"></div>
 
     <script type="module">
@@ -637,7 +773,11 @@
             };
             r.readAsDataURL(f);
         };
-        window.updateFotoType = (n) => { fotoData[n].isReferentie = document.getElementById(`type-foto${n}`).value === 'referentie'; };
+        window.updateFotoType = (n) => {
+            const isRef = document.getElementById(`type-foto${n}`).value === 'referentie';
+            fotoData[n].isReferentie = isRef;
+            document.getElementById(`wrapper-preview${n}`).classList.toggle('orig-staat-preview', isRef);
+        };
         window.wisSpecifiekeFoto = (n) => { fotoData[n].url = ''; document.getElementById(`foto${n}`).value = ''; document.getElementById(`wrapper-preview${n}`).style.display = 'none'; };
 
         async function laadData() {
@@ -822,18 +962,17 @@
             alleVondsten
                 .filter(v => (huidigeFilter === 'Alles' || v.categorie === huidigeFilter) && (!q || [v.titel,v.categorie,v.inventarisnummer,v.materiaal,v.locatieNaam,v.info].filter(Boolean).join(' ').toLowerCase().includes(q)))
                 .forEach((v, idx) => {
-                    const fotos = [1,2,3,4].map(n => v[`foto${n}`] ? `<div class="img-wrapper ${v[`foto${n}Ref`]?'orig-staat-wrapper':''}" onclick="openLightbox('${v[`foto${n}`]}')"><img src="${v[`foto${n}`]}" class="card-img"></div>` : '').join('');
+                    const fotos = [1,2,3,4].map(n => v[`foto${n}`] ? `<div class="img-wrapper ${v[`foto${n}Ref`]?'orig-staat-wrapper':''}" onclick="openLightbox('${v[`foto${n}`]}')"><img src="${v[`foto${n}`]}" class="card-img">${v[`foto${n}Ref`]?'<div class="orig-label">Origineel</div>':''}<div class="zoom-icon">vergroot</div></div>` : '').join('');
                     const div = document.createElement('div');
-                    div.className = 'vondst-card';
-                    div.style.borderLeftColor = CAT_COLORS[v.categorie] || '#475569';
+                    div.className = `vondst-card cat-${esc(v.categorie || '')}`;
                     div.innerHTML = `
-                        <div class="vondst-header"><span class="vondst-titel-text">${esc(v.titel)}</span><span>${esc(v.categorie)}</span></div>
+                        <div class="vondst-header"><span class="vondst-titel-text">${esc(v.titel)}</span><span class="vondst-cat-badge" style="color:${CAT_COLORS[v.categorie] || '#f1c40f'};">${esc(v.categorie)}</span></div>
                         <div class="vondst-grid-meta">
-                            <div><b>Nr:</b> ${esc(v.inventarisnummer || '-')}</div>
-                            <div><b>Datum:</b> ${esc(v.vondstDatum || '-')}</div>
-                            <div><b>Materiaal:</b> ${esc(v.materiaal || '-')}</div>
-                            <div><b>Periode:</b> ${esc(v.datering || '-')}</div>
-                            <div><b>Locatie:</b> ${esc(v.locatieNaam || '-')}</div>
+                            <div class="vondst-meta"><b>Nr:</b> ${esc(v.inventarisnummer || '-')}</div>
+                            <div class="vondst-meta"><b>Datum:</b> ${esc(v.vondstDatum || '-')}</div>
+                            <div class="vondst-meta"><b>Materiaal:</b> ${esc(v.materiaal || '-')}</div>
+                            <div class="vondst-meta"><b>Periode:</b> ${esc(v.datering || '-')}</div>
+                            <div class="vondst-meta"><b>Locatie:</b> ${esc(v.locatieNaam || '-')}</div>
                         </div>
                         ${v.info ? `<button class="btn-toggle-info" onclick="toggleInfo(${idx})">📜 Extra info</button><div id="info-${idx}" class="info-content-box">${esc(v.info)}</div>` : ''}
                         ${fotos ? `<div class="foto-container">${fotos}</div>` : ''}
@@ -848,6 +987,8 @@
         window.verwijderVondst = async (id) => { if (confirm('Verwijderen?')) { await deleteDoc(doc(db, 'vondsten', id)); await laadData(); } };
         window.openLightbox = (src) => { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').style.display = 'flex'; };
         window.sluitLightbox = () => document.getElementById('lightbox').style.display = 'none';
+        window.scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.addEventListener('scroll', () => document.getElementById('scroll-top-btn').classList.toggle('show', window.scrollY > 300));
         const esc = (s) => s ? String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])) : '';
         laadData();
     </script>
