@@ -294,6 +294,21 @@
         #map-container.active {
             display: block;
         }
+        /* Donkere styling voor Leaflet laagwisselaar */
+        .leaflet-control-layers {
+            background-color: rgba(13, 17, 23, 0.94) !important;
+            color: #f1f5f9 !important;
+            border: 1px solid #475569 !important;
+            border-radius: 8px !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+        }
+        .leaflet-control-layers-toggle {
+            background-color: #1a202c !important;
+            border-radius: 6px !important;
+        }
+        .leaflet-control-layers-separator {
+            border-top-color: #334155 !important;
+        }
         .vondst-card {
             background-color: var(--card-bg);
             border-radius: 12px;
@@ -915,6 +930,8 @@
         
         let map = null;
         let markersLayer = null;
+        let actieveKaartLaag = 'Satelliet';
+
         window.toggleInvoerFormulier = function() {
             const page = document.getElementById('page-invoer');
             const btn = document.getElementById('top-toggle-btn');
@@ -930,6 +947,7 @@
                 if (huidigeFilter === 'Kaart') {
                     mapContainer.classList.add('active');
                     lijstContainer.style.display = 'none';
+                    initialiseerKaart();
                 } else {
                     lijstContainer.style.display = 'block';
                     mapContainer.classList.remove('active');
@@ -1227,14 +1245,40 @@
             } catch(e) {}
         }
         function initialiseerKaart() {
-            const mapContainer = document.getElementById('map-container');
-            
             if (!map) {
-                map = L.map('map-container').setView([51.3400, 4.4000], 13);
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                const osmLaag = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     maxZoom: 19,
                     attribution: '&copy; OpenStreetMap contributors'
-                }).addTo(map);
+                });
+                const satellietLaag = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                    maxZoom: 19,
+                    attribution: 'Tiles &copy; Esri'
+                });
+                const labelsLaag = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+                    maxZoom: 19,
+                    attribution: 'Labels &copy; Esri'
+                });
+                const hybrideLaag = L.layerGroup([satellietLaag, labelsLaag]);
+
+                map = L.map('map-container', {
+                    center: [51.3400, 4.4000],
+                    zoom: 13,
+                    layers: [actieveKaartLaag === 'Kaart' ? osmLaag : (actieveKaartLaag === 'Hybride' ? hybrideLaag : satellietLaag)]
+                });
+
+                const basisLagen = {
+                    "🛰️ Satelliet": satellietLaag,
+                    "🏷️ Hybride (Satelliet + labels)": hybrideLaag,
+                    "🗺️ Kaart (OpenStreetMap)": osmLaag
+                };
+                L.control.layers(basisLagen, null, { position: 'topright', collapsed: false }).addTo(map);
+
+                map.on('baselayerchange', (e) => {
+                    if (e.name.includes('Kaart')) actieveKaartLaag = 'Kaart';
+                    else if (e.name.includes('Hybride')) actieveKaartLaag = 'Hybride';
+                    else actieveKaartLaag = 'Satelliet';
+                });
+
                 markersLayer = L.layerGroup().addTo(map);
             } else {
                 map.invalidateSize();
@@ -1307,10 +1351,8 @@
             let gefilterd = huidigeFilter === 'Alles' 
                 ? alleVondsten 
                 : alleVondsten.filter(v => v.categorie === huidigeFilter);
-
             const zoekWoorden = zoekTerm.split(/\s+/).filter(Boolean);
             let bronLijst = (zoekWoorden.length > 0 && huidigeFilter === 'Alles') ? alleVondsten : gefilterd;
-
             if (zoekWoorden.length > 0) {
                 bronLijst = bronLijst.filter(v => {
                     const doorzoekbareTekst = [
@@ -1333,7 +1375,6 @@
                         .filter(Boolean)
                         .join(' ')
                         .toLowerCase();
-
                     return zoekWoorden.every(woord => doorzoekbareTekst.includes(woord));
                 });
             }
