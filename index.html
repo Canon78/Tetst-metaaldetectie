@@ -9,7 +9,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <style>
         :root {
             --bg-color: #11151c;
@@ -410,6 +413,29 @@
         }
         .custom-map-pin.draggable-pin:active {
             cursor: grabbing !important;
+        }
+        .marker-cluster-custom {
+            background: rgba(13, 17, 23, 0.92);
+            border: 2.5px solid var(--accent-gold);
+            border-radius: 50%;
+            color: var(--accent-gold);
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.65);
+        }
+        .marker-cluster-custom.medium {
+            border-color: #f97316;
+            color: #fdba74;
+            font-size: 14px;
+        }
+        .marker-cluster-custom.large {
+            border-color: #ff4d4d;
+            color: #fecaca;
+            font-size: 15px;
         }
         .leaflet-control-layers {
             background-color: rgba(13, 17, 23, 0.94) !important;
@@ -1015,6 +1041,7 @@
             <button type="button" id="btn-veld-tekenen" class="map-btn" onclick="toggleVeldTekenen()">✏️ Veld tekenen</button>
             <button type="button" id="btn-velden-zichtbaar" class="map-btn active" onclick="toggleVeldenZichtbaar()">🌾 Velden tonen</button>
             <button type="button" id="btn-markers-slepen" class="map-btn" onclick="toggleMarkersSlepen()">✋ Markers slepen</button>
+            <button type="button" id="btn-cluster-toggle" class="map-btn active" onclick="toggleClustering()">🫧 Groeperen</button>
             <button type="button" id="btn-kaart-filters" class="map-btn" onclick="toggleKaartFilters()">🎛️ Filters</button>
             <span id="map-status-text" class="map-status-text">Tik op een veld om status of notitie aan te passen.</span>
         </div>
@@ -1117,6 +1144,7 @@
         let draftPoints = [];
         let veldenZichtbaar = true;
         let isDraggingMarkers = false;
+        let clusteringEnabled = true;
         let kaartFiltersOpen = false;
 
         const VELD_STATUS_CONFIG = {
@@ -1476,6 +1504,46 @@
             renderVeldenOpKaart();
             renderMarkersOpKaart(true);
         };
+        function maakMarkersLaag() {
+            if (clusteringEnabled && !isDraggingMarkers && typeof L.markerClusterGroup === 'function') {
+                return L.markerClusterGroup({
+                    maxClusterRadius: 48,
+                    spiderfyOnMaxZoom: true,
+                    showCoverageOnHover: false,
+                    iconCreateFunction: (cluster) => {
+                        const count = cluster.getChildCount();
+                        let maatClass = '';
+                        let grootte = 38;
+                        if (count >= 25) { maatClass = 'large'; grootte = 48; }
+                        else if (count >= 10) { maatClass = 'medium'; grootte = 43; }
+                        return L.divIcon({
+                            html: `<div>${count}</div>`,
+                            className: `marker-cluster-custom ${maatClass}`,
+                            iconSize: [grootte, grootte]
+                        });
+                    }
+                });
+            }
+            return L.layerGroup();
+        }
+        function syncClusterKnop() {
+            const btn = document.getElementById('btn-cluster-toggle');
+            if (!btn) return;
+            const actief = clusteringEnabled && !isDraggingMarkers;
+            btn.classList.toggle('active', actief);
+            btn.textContent = isDraggingMarkers
+                ? '🫧 Groeperen (uit bij slepen)'
+                : (clusteringEnabled ? '🫧 Groeperen' : '🫧 Losse pins');
+        }
+        window.toggleClustering = function() {
+            if (isDraggingMarkers) {
+                alert("Zet eerst 'Markers slepen' uit om groeperen opnieuw te gebruiken.");
+                return;
+            }
+            clusteringEnabled = !clusteringEnabled;
+            syncClusterKnop();
+            if (map) renderMarkersOpKaart(false);
+        };
         window.toggleMarkersSlepen = function() {
             if (!map) initialiseerKaart();
             if (isDrawingVeld) annuleerVeldTekenen();
@@ -1486,6 +1554,7 @@
                 btn.classList.toggle('active', isDraggingMarkers);
                 btn.textContent = isDraggingMarkers ? '✋ Slepen actief' : '✋ Markers slepen';
             }
+            syncClusterKnop();
             if (statusText) {
                 statusText.textContent = isDraggingMarkers
                     ? 'Sleep een marker naar de juiste plek en bevestig.'
@@ -1563,6 +1632,7 @@
                     dragBtn.classList.remove('active');
                     dragBtn.textContent = '✋ Markers slepen';
                 }
+                syncClusterKnop();
                 renderMarkersOpKaart(false);
             }
             isDrawingVeld = true;
@@ -1714,8 +1784,11 @@
         }
 
         function renderMarkersOpKaart(shouldFitBounds) {
-            if (!markersLayer || !map) return;
-            markersLayer.clearLayers();
+            if (!map) return;
+            if (markersLayer) {
+                map.removeLayer(markersLayer);
+            }
+            markersLayer = maakMarkersLaag();
 
             const catFilter = document.getElementById('kaart-filter-cat')?.value || 'Alles';
             const matFilter = document.getElementById('kaart-filter-materiaal')?.value || 'Alles';
@@ -1823,6 +1896,8 @@
                 markersLayer.addLayer(marker);
             });
 
+            markersLayer.addTo(map);
+
             const teller = document.getElementById('kaart-filter-teller');
             if (teller) {
                 teller.textContent = `${zichtbareCount} ${zichtbareCount === 1 ? 'vondst' : 'vondsten'}`;
@@ -1929,11 +2004,12 @@
 
                 veldenLayer = L.layerGroup().addTo(map);
                 draftLayer = L.layerGroup().addTo(map);
-                markersLayer = L.layerGroup().addTo(map);
+                markersLayer = maakMarkersLaag().addTo(map);
             } else {
                 map.invalidateSize();
             }
 
+            syncClusterKnop();
             renderVeldenOpKaart();
             renderMarkersOpKaart(true);
         }
