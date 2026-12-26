@@ -703,8 +703,36 @@
 
         function parseCoords(str) {
             if (!str) return null;
-            const m1 = str.match(/@([0-9.\-]+),([0-9.\-]+)/) || str.match(/[?&]q=([0-9.\-]+),([0-9.\-]+)/) || str.match(/([0-9]+\.[0-9]+)[^0-9\-]+([0-9]+\.[0-9]+)/);
-            return m1 ? { lat: parseFloat(m1[1]), lon: parseFloat(m1[2]) } : null;
+            const clean = String(str).trim();
+
+            // 1. DMS-formaat: bv. 51°19'34.7"N 4°21'55.7"E
+            const dms = clean.match(
+                /(\d+)[°\s]+(\d+)['′\s]+(\d+(?:[.,]\d+)?)["″\s]*([NnZzSs])\s*,?\s*(\d+)[°\s]+(\d+)['′\s]+(\d+(?:[.,]\d+)?)["″\s]*([EeOoWw])/
+            );
+            if (dms) {
+                const toDec = (deg, min, sec, dir) => {
+                    let val = parseFloat(deg) + parseFloat(min) / 60 + parseFloat(sec.replace(',', '.')) / 3600;
+                    if (/[SsZzWw]/.test(dir)) val = -val;
+                    return val;
+                };
+                const lat = toDec(dms[1], dms[2], dms[3], dms[4]);
+                const lon = toDec(dms[5], dms[6], dms[7], dms[8]);
+                if (!Number.isNaN(lat) && !Number.isNaN(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+                    return { lat, lon };
+                }
+            }
+
+            // 2. Decimaal / Google Maps-link (met punt of komma)
+            const m =
+                clean.match(/@(-?\d+[.,]\d+),\s*(-?\d+[.,]\d+)/) ||
+                clean.match(/[?&](?:q|ll|query)=(-?\d+[.,]\d+),\s*(-?\d+[.,]\d+)/) ||
+                clean.match(/(-?\d+[.,]\d+)\s*[,;\s]\s*(-?\d+[.,]\d+)/);
+            if (!m) return null;
+
+            const lat = parseFloat(m[1].replace(',', '.'));
+            const lon = parseFloat(m[2].replace(',', '.'));
+            if (Number.isNaN(lat) || Number.isNaN(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+            return { lat, lon };
         }
 
         window.opslaanVondst = async () => {
@@ -919,9 +947,10 @@
             });
 
             let count = 0;
+            let zonderGps = 0;
             gefilterd.forEach(v => {
                 const coords = parseCoords(v.locatieGps);
-                if (!coords) return;
+                if (!coords) { zonderGps++; return; }
                 count++;
                 const m = L.marker([coords.lat, coords.lon], {
                     draggable: isDraggingMarkers,
@@ -955,7 +984,9 @@
                 markersLayer.addLayer(m);
             });
             markersLayer.addTo(map);
-            document.getElementById('kaart-filter-teller').textContent = `${count} vondsten op kaart`;
+            document.getElementById('kaart-filter-teller').textContent = zonderGps > 0
+                ? `${count} vondsten op kaart · ${zonderGps} zonder GPS`
+                : `${count} vondsten op kaart`;
         }
 
         window.toggleLiveGPS = () => {
