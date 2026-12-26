@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Metaaldetectievondsten - Museum Editie v7</title>
+    <title>Metaaldetectievondsten - Museum Editie v8</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -695,7 +695,7 @@
         function vindHoogsteInventarisnummer(cat, prefix) {
             const p = (prefix || '').trim();
             const escPrefix = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const re = p ? new RegExp(`^${escPrefix}\s*(\d+)`, 'i') : null;
+            const re = p ? new RegExp(`^${escPrefix}\\s*(\\d+)`, 'i') : null;
             let max = 0, pad = 2, latestRaw = '';
             alleVondsten.forEach(v => {
                 const raw = (v.inventarisnummer || '').trim();
