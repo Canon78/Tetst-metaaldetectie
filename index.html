@@ -197,6 +197,37 @@
         input:focus, select:focus, textarea:focus {
             border-color: var(--accent-gold) !important;
         }
+        .inv-helper-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .inv-prefix-input {
+            width: 96px !important;
+            flex: 0 0 96px;
+            padding: 12px 10px !important;
+            font-size: 14px !important;
+        }
+        .inv-suggest-btn {
+            background-color: #0d1117;
+            color: var(--accent-gold);
+            border: 1px solid rgba(241, 196, 15, 0.55);
+            padding: 12px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.2s;
+        }
+        .inv-suggest-btn:hover {
+            background-color: rgba(241, 196, 15, 0.15);
+        }
+        .inv-hint {
+            font-size: 11.5px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
         textarea {
             height: 90px;
             resize: vertical;
@@ -908,7 +939,7 @@
             <div class="form-row">
                 <div class="form-group">
                     <label for="categorie">Categorie (Mapje)</label>
-                    <select id="categorie">
+                    <select id="categorie" onchange="onCategorieGewijzigd()">
                         <option value="Munten">🪙 Munten</option>
                         <option value="Gespen">🔍 Gespen</option>
                         <option value="Knopen">🧷 Knopen</option>
@@ -921,8 +952,13 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label for="inventarisnummer">🏷️ Inventarisnummer</label>
-                    <input type="text" id="inventarisnummer" placeholder="Bijv. INV-2026-001">
+                    <label for="inventarisnummer">🏷️ Inventarisnummer (optioneel)</label>
+                    <div class="inv-helper-row">
+                        <input type="text" id="inventaris-prefix" class="inv-prefix-input" value="M01-" title="Voorvoegsel (bijv. M01-, 2026-, LOS-)" placeholder="M01-">
+                        <input type="text" id="inventarisnummer" placeholder="Bijv. M01-01 of 2026-001" oninput="markeerHandmatigInventarisnummer()">
+                        <button type="button" class="inv-suggest-btn" onclick="stelVolgendInventarisnummerVoor()">✨ Volgend nr.</button>
+                    </div>
+                    <div class="inv-hint">Vrijblijvend: pas het voorvoegsel aan of typ zelf een nummer.</div>
                 </div>
                 <div class="form-group">
                     <label for="materiaal">Metaal / Materiaal</label>
@@ -1102,7 +1138,7 @@
     </div>
     <!-- Zoekbalk met Wisknop -->
     <div class="search-container" id="zoek-sectie">
-        <input type="text" id="zoek-input" class="search-input" placeholder="🔍 Zoek op titel, datering, materiaal, staat, locatie, type of info...">
+        <input type="text" id="zoek-input" class="search-input" placeholder="🔍 Zoek op inventarisnr, titel, datering, materiaal, staat, locatie, type of info...">
         <button type="button" class="clear-search-btn" onclick="wisZoekbalk()">❌ Wis</button>
     </div>
     <!-- Interactieve Kaart Sectie -->
@@ -1222,7 +1258,20 @@
         let alleVondsten = [];
         let alleVelden = [];
         let huidigeFilter = 'Alles';
+        let inventarisHandmatigAangepast = false;
         
+        const CATEGORIE_PREFIX_STANDAARD = {
+            'Munten': 'M01-',
+            'Gespen': 'G01-',
+            'Knopen': 'K01-',
+            'Militaria': 'MI01-',
+            'Gebruiksvoorwerpen': 'V01-',
+            'Loodjes': 'L01-',
+            'Hangertjes': 'H01-',
+            'Varia': 'VA01-',
+            'Keramiek': 'KE01-'
+        };
+
         let fotoData = { 
             1: { url: '', isReferentie: false }, 
             2: { url: '', isReferentie: false }, 
@@ -1236,25 +1285,74 @@
         let veldenLayer = null;
         let draftLayer = null;
         let actieveKaartLaag = 'Kaart';
-
         let liveGpsWatchId = null;
         let liveGpsMarker = null;
         let liveGpsCircle = null;
         let liveGpsCenteredOnce = false;
-
         let isDrawingVeld = false;
         let draftPoints = [];
         let veldenZichtbaar = true;
         let isDraggingMarkers = false;
         let clusteringEnabled = true;
         let kaartFiltersOpen = false;
-
         const VELD_STATUS_CONFIG = {
             nog_te_doen: { label: '🟢 Nog te doen', color: '#2ecc71' },
             bezig: { label: '🟡 Bezig / Gedeeltelijk', color: '#f1c40f' },
             afgezocht: { label: '🔴 Afgezocht', color: '#ff3838' }
         };
+        window.markeerHandmatigInventarisnummer = function() {
+            inventarisHandmatigAangepast = true;
+        };
+        window.onCategorieGewijzigd = function() {
+            const bewerkId = document.getElementById('bewerk-id').value;
+            if (bewerkId) return;
+            const cat = document.getElementById('categorie').value;
+            const prefixInput = document.getElementById('inventaris-prefix');
+            if (prefixInput && CATEGORIE_PREFIX_STANDAARD[cat]) {
+                prefixInput.value = CATEGORIE_PREFIX_STANDAARD[cat];
+            }
+            if (!inventarisHandmatigAangepast) {
+                stelVolgendInventarisnummerVoor(true);
+            }
+        };
+        function berekenVolgendNummer(prefix) {
+            const schoonPrefix = (prefix || '').trim();
+            if (!schoonPrefix) return '';
+            const escaped = schoonPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`^${escaped}(\\d+)$`, 'i');
+            let hoogste = 0;
+            let breedte = 2;
 
+            alleVondsten.forEach(v => {
+                const nr = (v.inventarisnummer || '').trim();
+                const match = nr.match(regex);
+                if (match) {
+                    const cijfers = match[1];
+                    const waarde = parseInt(cijfers, 10);
+                    if (!Number.isNaN(waarde)) {
+                        if (waarde > hoogste) {
+                            hoogste = waarde;
+                            breedte = Math.max(2, cijfers.length);
+                        }
+                    }
+                }
+            });
+
+            const volgend = String(hoogste + 1).padStart(breedte, '0');
+            return `${schoonPrefix}${volgend}`;
+        }
+        window.stelVolgendInventarisnummerVoor = function(stil = false) {
+            const prefixInput = document.getElementById('inventaris-prefix');
+            const invInput = document.getElementById('inventarisnummer');
+            if (!prefixInput || !invInput) return;
+            const voorstel = berekenVolgendNummer(prefixInput.value);
+            if (!voorstel) {
+                if (!stil) alert("Vul eerst een voorvoegsel in (bijv. M01- of 2026-).");
+                return;
+            }
+            invInput.value = voorstel;
+            inventarisHandmatigAangepast = false;
+        };
         window.toggleInvoerFormulier = function() {
             const page = document.getElementById('page-invoer');
             const btn = document.getElementById('top-toggle-btn');
@@ -1363,7 +1461,9 @@
             document.getElementById('bewerk-id').value = '';
             document.getElementById('form-titel').textContent = 'Nieuwe Vondst';
             document.getElementById('categorie').value = 'Munten';
+            document.getElementById('inventaris-prefix').value = 'M01-';
             document.getElementById('inventarisnummer').value = '';
+            inventarisHandmatigAangepast = false;
             document.getElementById('materiaal').value = '';
             document.getElementById('vondstType').value = 'Signaal (Metaaldetector)';
             document.getElementById('conserveringswijze').value = '';
@@ -1427,6 +1527,21 @@
         }
         window.opslaanVondst = async function() {
             const bewerkId = document.getElementById('bewerk-id').value;
+            const invNr = document.getElementById('inventarisnummer').value.trim();
+
+            if (invNr) {
+                const dubbel = alleVondsten.find(v =>
+                    v.id !== bewerkId &&
+                    (v.inventarisnummer || '').trim().toLowerCase() === invNr.toLowerCase()
+                );
+                if (dubbel) {
+                    const doorGaan = confirm(
+                        `Inventarisnummer "${invNr}" komt al voor bij "${dubbel.titel || 'een andere vondst'}". Toch opslaan?`
+                    );
+                    if (!doorGaan) return;
+                }
+            }
+
             let gpsInput = document.getElementById('locatie-gps').value.trim();
             if (gpsInput.includes('maps.app.goo.gl')) {
                 try {
@@ -1438,7 +1553,7 @@
             }
             const data = {
                 categorie: document.getElementById('categorie').value,
-                inventarisnummer: document.getElementById('inventarisnummer').value,
+                inventarisnummer: invNr,
                 materiaal: document.getElementById('materiaal').value.trim() || 'Onbekend',
                 vondstType: document.getElementById('vondstType').value,
                 conserveringswijze: document.getElementById('conserveringswijze').value,
@@ -1527,7 +1642,6 @@
                     .map(v => (v.materiaal || '').trim())
                     .filter(Boolean)
             )].sort((a, b) => a.localeCompare(b, 'nl'));
-
             select.innerHTML = '<option value="Alles">Alle materialen</option>';
             materialen.forEach(mat => {
                 const opt = document.createElement('option');
@@ -1731,7 +1845,6 @@
                 }
             } catch(e) {}
         }
-
         function updateDraftLayer() {
             if (!draftLayer) return;
             draftLayer.clearLayers();
@@ -1755,7 +1868,6 @@
                 teller.textContent = `${draftPoints.length} ${draftPoints.length === 1 ? 'punt' : 'punten'} geplaatst (min. 3 nodig)`;
             }
         }
-
         window.toggleVeldTekenen = function() {
             if (!map) initialiseerKaart();
             if (isDrawingVeld) {
@@ -1783,12 +1895,10 @@
             document.getElementById('map-container').classList.add('drawing');
             document.getElementById('map-status-text').textContent = 'Tik op de hoeken van het veld op de kaart.';
         };
-
         window.undoVeldPunt = function() {
             draftPoints.pop();
             updateDraftLayer();
         };
-
         window.annuleerVeldTekenen = function() {
             isDrawingVeld = false;
             draftPoints = [];
@@ -1802,7 +1912,6 @@
             const statusText = document.getElementById('map-status-text');
             if (statusText) statusText.textContent = 'Tik op een veld om status of notitie aan te passen.';
         };
-
         window.opslaanVeld = async function() {
             if (draftPoints.length < 3) {
                 alert("Plaats minstens 3 punten op de kaart om een veld te tekenen.");
@@ -1812,7 +1921,6 @@
             const status = document.getElementById('veld-status').value;
             const notitie = document.getElementById('veld-notitie').value.trim();
             const points = draftPoints.map(p => ({ lat: p[0], lng: p[1] }));
-
             try {
                 const docRef = await addDoc(collection(db, "velden"), {
                     naam,
@@ -1829,7 +1937,6 @@
                 alert("Fout bij opslaan van veld: " + err.message);
             }
         };
-
         window.updateVeld = async function(id) {
             const statusEl = document.getElementById(`veld-edit-status-${id}`);
             const notitieEl = document.getElementById(`veld-edit-notitie-${id}`);
@@ -1853,7 +1960,6 @@
                 alert("Fout bij bijwerken: " + err.message);
             }
         };
-
         window.verwijderVeld = async function(id) {
             if (!confirm("Weet je zeker dat je dit veld wilt verwijderen?")) return;
             try {
@@ -1864,35 +1970,28 @@
                 alert("Fout bij verwijderen: " + err.message);
             }
         };
-
         window.toggleVeldenZichtbaar = function() {
             veldenZichtbaar = !veldenZichtbaar;
             const btn = document.getElementById('btn-velden-zichtbaar');
             if (btn) btn.classList.toggle('active', veldenZichtbaar);
             renderVeldenOpKaart();
         };
-
         function renderVeldenOpKaart() {
             if (!veldenLayer) return;
             veldenLayer.clearLayers();
             if (!veldenZichtbaar) return;
-
             const statusFilter = document.getElementById('kaart-filter-veldstatus')?.value || 'Alles';
-
             alleVelden.forEach((veld) => {
                 if (!Array.isArray(veld.points) || veld.points.length < 3) return;
                 if (statusFilter !== 'Alles' && veld.status !== statusFilter) return;
-
                 const latlngs = veld.points.map(p => [p.lat, p.lng]);
                 const cfg = VELD_STATUS_CONFIG[veld.status] || VELD_STATUS_CONFIG.bezig;
-
                 const poly = L.polygon(latlngs, {
                     color: cfg.color,
                     weight: 2.5,
                     fillColor: cfg.color,
                     fillOpacity: 0.24
                 });
-
                 const popupHtml = `
                     <div style="font-family:'Segoe UI',sans-serif; min-width:190px; color:#111;">
                         <b style="font-size:14px;">${escapeHtml(veld.naam || 'Veld')}</b><br>
@@ -1919,14 +2018,12 @@
                 poly.addTo(veldenLayer);
             });
         }
-
         function renderMarkersOpKaart(shouldFitBounds) {
             if (!map) return;
             if (markersLayer) {
                 map.removeLayer(markersLayer);
             }
             markersLayer = maakMarkersLaag();
-
             const catFilter = document.getElementById('kaart-filter-cat')?.value || 'Alles';
             const matFilter = document.getElementById('kaart-filter-materiaal')?.value || 'Alles';
             const zoekWoorden = (document.getElementById('kaart-filter-zoek')?.value || '')
@@ -1934,14 +2031,11 @@
                 .trim()
                 .split(/\s+/)
                 .filter(Boolean);
-
             let bounds = [];
             let zichtbareCount = 0;
-
             alleVondsten.forEach((v, index) => {
                 if (catFilter !== 'Alles' && v.categorie !== catFilter) return;
                 if (matFilter !== 'Alles' && (v.materiaal || '').trim() !== matFilter) return;
-
                 if (zoekWoorden.length > 0) {
                     const tekst = [
                         v.titel,
@@ -1954,16 +2048,13 @@
                     ].filter(Boolean).join(' ').toLowerCase();
                     if (!zoekWoorden.every(w => tekst.includes(w))) return;
                 }
-
                 if (!v.locatieGps) return;
                 const coords = parseCoords(v.locatieGps);
                 if (!coords) return;
-
                 zichtbareCount++;
                 const lat = coords.lat;
                 const lon = coords.lon;
                 bounds.push([lat, lon]);
-
                 let thumbnailHtml = '';
                 for (let i = 1; i <= 4; i++) {
                     if (v[`foto${i}`] && !v[`foto${i}Ref`]) {
@@ -1979,7 +2070,6 @@
                         }
                     }
                 }
-
                 const adresId = `kaart-adres-${index}`;
                 const popupContent = `
                     <div style="font-family:'Segoe UI',sans-serif; text-align:center; min-width:150px;">
@@ -2002,17 +2092,14 @@
                     icon: customIcon,
                     draggable: isDraggingMarkers
                 }).bindPopup(popupContent);
-
                 marker.on('popupopen', () => {
                     haalAdresOp(marker.getLatLng().lat, marker.getLatLng().lng, adresId);
                 });
-
                 marker.on('dragend', async (e) => {
                     const nieuwLatLng = e.target.getLatLng();
                     const nieuwLat = nieuwLatLng.lat.toFixed(6);
                     const nieuwLon = nieuwLatLng.lng.toFixed(6);
                     const nieuwGps = `${nieuwLat}, ${nieuwLon}`;
-
                     const bevestig = confirm(
                         `Nieuwe GPS-coördinaten opslaan voor "${v.titel || 'Vondst'}"?\n${nieuwGps}`
                     );
@@ -2029,26 +2116,20 @@
                         e.target.setLatLng([lat, lon]);
                     }
                 });
-
                 markersLayer.addLayer(marker);
             });
-
             markersLayer.addTo(map);
-
             const teller = document.getElementById('kaart-filter-teller');
             if (teller) {
                 teller.textContent = `${zichtbareCount} ${zichtbareCount === 1 ? 'vondst' : 'vondsten'}`;
             }
-
             if (shouldFitBounds && bounds.length > 0) {
                 map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
             }
         }
-
         window.toggleLiveGPS = function() {
             if (!map) initialiseerKaart();
             const btn = document.getElementById('btn-gps-live');
-
             if (liveGpsWatchId !== null) {
                 navigator.geolocation.clearWatch(liveGpsWatchId);
                 liveGpsWatchId = null;
@@ -2059,21 +2140,17 @@
                 btn.textContent = "📍 Mijn locatie";
                 return;
             }
-
             if (!navigator.geolocation) {
                 alert("Geolocatie wordt niet ondersteund door deze browser.");
                 return;
             }
-
             btn.classList.add('active');
             btn.textContent = "📍 GPS actief (stop)";
-
             liveGpsWatchId = navigator.geolocation.watchPosition(
                 (pos) => {
                     const lat = pos.coords.latitude;
                     const lon = pos.coords.longitude;
                     const acc = pos.coords.accuracy || 15;
-
                     if (!liveGpsMarker) {
                         liveGpsMarker = L.circleMarker([lat, lon], {
                             radius: 8,
@@ -2093,7 +2170,6 @@
                         liveGpsMarker.setLatLng([lat, lon]);
                         liveGpsCircle.setLatLng([lat, lon]).setRadius(acc);
                     }
-
                     if (!liveGpsCenteredOnce) {
                         map.setView([lat, lon], 16);
                         liveGpsCenteredOnce = true;
@@ -2105,7 +2181,6 @@
                 { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
             );
         };
-
         function initialiseerKaart() {
             if (!map) {
                 const osmLaag = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -2116,36 +2191,30 @@
                     maxZoom: 19,
                     attribution: 'Tiles &copy; Esri'
                 });
-
                 map = L.map('map-container', {
                     center: [51.3400, 4.4000],
                     zoom: 11,
                     layers: [actieveKaartLaag === 'Satelliet' ? satellietLaag : osmLaag]
                 });
-
                 const basisLagen = {
                     "🗺️ Kaart (OpenStreetMap)": osmLaag,
                     "🛰️ Satelliet": satellietLaag
                 };
                 L.control.layers(basisLagen, null, { position: 'topright', collapsed: false }).addTo(map);
-
                 map.on('baselayerchange', (e) => {
                     actieveKaartLaag = e.name.includes('Satelliet') ? 'Satelliet' : 'Kaart';
                 });
-
                 map.on('click', (e) => {
                     if (!isDrawingVeld) return;
                     draftPoints.push([e.latlng.lat, e.latlng.lng]);
                     updateDraftLayer();
                 });
-
                 veldenLayer = L.layerGroup().addTo(map);
                 draftLayer = L.layerGroup().addTo(map);
                 markersLayer = maakMarkersLaag().addTo(map);
             } else {
                 map.invalidateSize();
             }
-
             syncClusterKnop();
             renderVeldenOpKaart();
             renderMarkersOpKaart(false);
@@ -2273,7 +2342,9 @@
             document.getElementById('bewerk-id').value = v.id;
             document.getElementById('form-titel').textContent = 'Vondst Bewerken';
             document.getElementById('categorie').value = v.categorie || 'Munten';
+            document.getElementById('inventaris-prefix').value = CATEGORIE_PREFIX_STANDAARD[v.categorie] || 'M01-';
             document.getElementById('inventarisnummer').value = v.inventarisnummer || '';
+            inventarisHandmatigAangepast = true;
             document.getElementById('materiaal').value = v.materiaal || 'Onbekend';
             document.getElementById('vondstType').value = v.vondstType || 'Signaal (Metaaldetector)';
             document.getElementById('conserveringswijze').value = v.conserveringswijze || '';
