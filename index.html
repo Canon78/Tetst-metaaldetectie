@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Metaaldetectievondsten - Museum Editie v8</title>
+    <title>Metaaldetectievondsten - Museum Editie v9</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -871,12 +871,25 @@
             if (open) {
                 document.getElementById('bewerk-id').value = '';
                 document.getElementById('form-titel').textContent = 'Nieuwe Vondst';
-                document.getElementById('inventaris-prefix').value = getPrefix(document.getElementById('categorie').value);
+                document.getElementById('categorie').value = 'Munten';
+                document.getElementById('inventaris-prefix').value = getPrefix('Munten');
                 document.getElementById('inventarisnummer').value = '';
+                ['materiaal','vondstDatum','diameter','gewicht','titel','datering','conserveringswijze','locatie-naam','locatie-gps','weblink','info'].forEach(k => {
+                    const el = document.getElementById(k);
+                    if (el) el.value = '';
+                });
+                document.getElementById('vondstType').selectedIndex = 0;
+                document.getElementById('staat').selectedIndex = 0;
                 inventarisHandmatigAangepast = false;
                 updateLaatsteNummerHint();
                 fotoData = { 1:{url:'',isReferentie:false}, 2:{url:'',isReferentie:false}, 3:{url:'',isReferentie:false}, 4:{url:'',isReferentie:true} };
-                [1,2,3,4].forEach(n => { document.getElementById(`foto${n}`).value = ''; document.getElementById(`wrapper-preview${n}`).style.display = 'none'; });
+                [1,2,3,4].forEach(n => {
+                    document.getElementById(`foto${n}`).value = '';
+                    document.getElementById(`type-foto${n}`).value = n === 4 ? 'referentie' : 'eigen';
+                    const w = document.getElementById(`wrapper-preview${n}`);
+                    w.style.display = 'none';
+                    w.classList.toggle('orig-staat-preview', n === 4);
+                });
             }
         };
 
