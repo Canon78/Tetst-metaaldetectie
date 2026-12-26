@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Metaaldetectievondsten - Museum Editie</title>
+    <title>Metaaldetectievondsten - Museum Editie v7</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,6 +147,7 @@
         }
         .inv-suggest-btn:hover { background-color: rgba(241, 196, 15, 0.15); }
         .inv-hint { font-size: 11.5px; color: #94a3b8; margin-top: 5px; }
+        .inv-last-hint { color: var(--accent-gold); font-weight: 600; }
         .quick-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
         .tag-btn {
             background-color: #1a202c; color: #cbd5e1; border: 1px solid #475569;
@@ -423,7 +424,7 @@
                         <input type="text" id="inventarisnummer" placeholder="Enkel nr., bv. 04" oninput="markeerHandmatigInventarisnummer()">
                         <button type="button" class="inv-suggest-btn" onclick="stelVolgendInventarisnummerVoor()">✨ Volgend nr.</button>
                     </div>
-                    <div class="inv-hint">Links: voorvoegsel (per categorie onthouden). Rechts: enkel nummer.</div>
+                    <div class="inv-hint">Links: voorvoegsel (per categorie onthouden). Rechts: enkel nummer. <span id="inv-last-hint" class="inv-last-hint"></span></div>
                 </div>
                 <div class="form-group">
                     <label for="materiaal">Metaal / Materiaal</label>
@@ -682,32 +683,77 @@
         window.onPrefixGewijzigd = () => {
             const p = document.getElementById('inventaris-prefix').value.trim();
             if (p) bewaarPrefix(document.getElementById('categorie').value, p);
+            updateLaatsteNummerHint();
         };
         window.onCategorieGewijzigd = () => {
             const cat = document.getElementById('categorie').value;
             document.getElementById('inventaris-prefix').value = getPrefix(cat);
+            updateLaatsteNummerHint();
             if (!document.getElementById('bewerk-id').value && !inventarisHandmatigAangepast) stelVolgendInventarisnummerVoor(true);
         };
-        window.stelVolgendInventarisnummerVoor = (stil = false) => {
-            const prefix = document.getElementById('inventaris-prefix').value.trim();
-            if (!prefix) { if (!stil) alert('Vul eerst een voorvoegsel in.'); return; }
-            const esc = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const re = new RegExp(`^${esc}\\s*(\\d+)`, 'i');
-            const cat = document.getElementById('categorie').value;
-            let max = 0, pad = 2;
+
+        function vindHoogsteInventarisnummer(cat, prefix) {
+            const p = (prefix || '').trim();
+            const escPrefix = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const re = p ? new RegExp(`^${escPrefix}\s*(\d+)`, 'i') : null;
+            let max = 0, pad = 2, latestRaw = '';
             alleVondsten.forEach(v => {
                 const raw = (v.inventarisnummer || '').trim();
-                let m = raw.match(re);
+                let m = re ? raw.match(re) : null;
                 if (!m && v.categorie === cat && /^\d+$/.test(raw)) {
                     m = [raw, raw];
                 }
                 if (m) {
                     const num = parseInt(m[1], 10);
-                    if (num > max) { max = num; pad = Math.max(2, m[1].length); }
+                    if (num > max) {
+                        max = num;
+                        pad = Math.max(2, m[1].length);
+                        latestRaw = raw;
+                    }
                 }
             });
+            return { max, pad, latestRaw };
+        }
+
+        function updateLaatsteNummerHint() {
+            const el = document.getElementById('inv-last-hint');
+            if (!el) return;
+            const cat = document.getElementById('categorie').value;
+            const prefix = document.getElementById('inventaris-prefix').value.trim();
+            const info = vindHoogsteInventarisnummer(cat, prefix);
+            el.textContent = info.max > 0
+                ? `· Laatste bij ${cat}: ${info.latestRaw || (prefix + String(info.max).padStart(info.pad, '0'))}`
+                : `· Nog geen nummers voor ${prefix || cat}`;
+        }
+
+        function vergelijkInventarisnummer(a, b) {
+            const rawA = (a.inventarisnummer || '').trim();
+            const rawB = (b.inventarisnummer || '').trim();
+            if (!rawA && !rawB) return 0;
+            if (!rawA) return 1;
+            if (!rawB) return -1;
+
+            const sA = splitsVoorvoegselEnNummer(rawA, '');
+            const sB = splitsVoorvoegselEnNummer(rawB, '');
+            const pCmp = sA.prefix.localeCompare(sB.prefix, 'nl', { sensitivity: 'base' });
+            if (pCmp !== 0) return pCmp;
+
+            const numA = parseInt(sA.nummer, 10);
+            const numB = parseInt(sB.nummer, 10);
+            if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
+                return numA - numB;
+            }
+            return rawA.localeCompare(rawB, 'nl', { numeric: true, sensitivity: 'base' });
+        }
+
+        window.stelVolgendInventarisnummerVoor = (stil = false) => {
+            const prefix = document.getElementById('inventaris-prefix').value.trim();
+            if (!prefix) { if (!stil) alert('Vul eerst een voorvoegsel in.'); return; }
+            const cat = document.getElementById('categorie').value;
+            const { max, pad } = vindHoogsteInventarisnummer(cat, prefix);
             document.getElementById('inventarisnummer').value = String(max + 1).padStart(pad, '0');
             inventarisHandmatigAangepast = false;
+            updateLaatsteNummerHint();
         };
 
         function parseCoords(str) {
@@ -793,6 +839,7 @@
             document.getElementById('inventaris-prefix').value = s.prefix;
             document.getElementById('inventarisnummer').value = s.nummer;
             inventarisHandmatigAangepast = true;
+            updateLaatsteNummerHint();
             ['materiaal','vondstType','conserveringswijze','vondstDatum','staat','diameter','gewicht','titel','datering','weblink','info'].forEach(k => {
                 if (document.getElementById(k)) document.getElementById(k).value = v[k] || '';
             });
@@ -827,6 +874,7 @@
                 document.getElementById('inventaris-prefix').value = getPrefix(document.getElementById('categorie').value);
                 document.getElementById('inventarisnummer').value = '';
                 inventarisHandmatigAangepast = false;
+                updateLaatsteNummerHint();
                 fotoData = { 1:{url:'',isReferentie:false}, 2:{url:'',isReferentie:false}, 3:{url:'',isReferentie:false}, 4:{url:'',isReferentie:true} };
                 [1,2,3,4].forEach(n => { document.getElementById(`foto${n}`).value = ''; document.getElementById(`wrapper-preview${n}`).style.display = 'none'; });
             }
@@ -1101,6 +1149,13 @@
             c.innerHTML = '';
             alleVondsten
                 .filter(v => (huidigeFilter === 'Alles' || v.categorie === huidigeFilter) && (!q || [v.titel,v.categorie,v.inventarisnummer,v.materiaal,v.staat,v.datering,v.vondstType,v.conserveringswijze,v.locatieNaam,v.info].filter(Boolean).join(' ').toLowerCase().includes(q)))
+                .sort((a, b) => {
+                    if (huidigeFilter === 'Alles') {
+                        const cCmp = (a.categorie || '').localeCompare(b.categorie || '', 'nl', { sensitivity: 'base' });
+                        if (cCmp !== 0) return cCmp;
+                    }
+                    return vergelijkInventarisnummer(a, b);
+                })
                 .forEach((v, idx) => {
                     const fotos = [1,2,3,4].map(n => v[`foto${n}`] ? `<div class="img-wrapper ${v[`foto${n}Ref`]?'orig-staat-wrapper':''}" onclick="openLightbox('${v[`foto${n}`]}')"><img src="${v[`foto${n}`]}" class="card-img">${v[`foto${n}Ref`]?'<div class="orig-label">Origineel</div>':''}<div class="zoom-icon">vergroot</div></div>` : '').join('');
                     const div = document.createElement('div');
