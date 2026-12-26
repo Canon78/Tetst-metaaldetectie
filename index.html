@@ -334,6 +334,39 @@
             color: #cbd5e1;
             margin-left: auto;
         }
+        .map-filter-panel {
+            display: none;
+            background-color: var(--card-bg);
+            border: 1px solid #475569;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .map-filter-panel.active {
+            display: block;
+        }
+        .map-filter-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+        .map-filter-grid > * {
+            flex: 1;
+            min-width: 150px;
+        }
+        .map-filter-grid input,
+        .map-filter-grid select {
+            padding: 9px 10px;
+            font-size: 14px;
+        }
+        .map-filter-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 10px;
+        }
         .veld-draw-panel {
             display: none;
             background-color: var(--card-bg);
@@ -975,7 +1008,38 @@
             <button type="button" id="btn-gps-live" class="map-btn" onclick="toggleLiveGPS()">📍 Mijn locatie</button>
             <button type="button" id="btn-veld-tekenen" class="map-btn" onclick="toggleVeldTekenen()">✏️ Veld tekenen</button>
             <button type="button" id="btn-velden-zichtbaar" class="map-btn active" onclick="toggleVeldenZichtbaar()">🌾 Velden tonen</button>
+            <button type="button" id="btn-kaart-filters" class="map-btn" onclick="toggleKaartFilters()">🎛️ Filters</button>
             <span id="map-status-text" class="map-status-text">Tik op een veld om status of notitie aan te passen.</span>
+        </div>
+        <div id="map-filter-panel" class="map-filter-panel">
+            <div class="map-filter-grid">
+                <select id="kaart-filter-cat" onchange="pasKaartFiltersToe()">
+                    <option value="Alles">Alle categorieën</option>
+                    <option value="Munten">🪙 Munten</option>
+                    <option value="Gespen">🔍 Gespen</option>
+                    <option value="Knopen">🧷 Knopen</option>
+                    <option value="Militaria">🛡️ Militaria</option>
+                    <option value="Gebruiksvoorwerpen">🗝️ Gebruiksvoorwerpen</option>
+                    <option value="Loodjes">⚖️ Loodjes</option>
+                    <option value="Hangertjes">📿 Hangertjes</option>
+                    <option value="Varia">📦 Varia</option>
+                    <option value="Keramiek">🏺 Keramiek</option>
+                </select>
+                <select id="kaart-filter-materiaal" onchange="pasKaartFiltersToe()">
+                    <option value="Alles">Alle materialen</option>
+                </select>
+                <select id="kaart-filter-veldstatus" onchange="pasKaartFiltersToe()">
+                    <option value="Alles">Alle veldstatussen</option>
+                    <option value="nog_te_doen">🟢 Nog te doen</option>
+                    <option value="bezig">🟡 Bezig</option>
+                    <option value="afgezocht">🔴 Afgezocht</option>
+                </select>
+                <input type="text" id="kaart-filter-zoek" placeholder="Periode, plaats of woord..." oninput="pasKaartFiltersToe()">
+            </div>
+            <div class="map-filter-footer">
+                <button type="button" class="map-btn danger" onclick="resetKaartFilters()">↺ Reset</button>
+                <span id="kaart-filter-teller" class="map-status-text">0 vondsten</span>
+            </div>
         </div>
         <div id="veld-draw-panel" class="veld-draw-panel">
             <div class="veld-draw-grid">
@@ -1045,6 +1109,7 @@
         let isDrawingVeld = false;
         let draftPoints = [];
         let veldenZichtbaar = true;
+        let kaartFiltersOpen = false;
 
         const VELD_STATUS_CONFIG = {
             nog_te_doen: { label: '🟢 Nog te doen', color: '#2ecc71' },
@@ -1300,6 +1365,7 @@
                     return datumB - datumA;
                 });
                 updateStatistieken();
+                vulMateriaalFilterOpties();
                 await laadVelden();
                 
                 if (huidigeFilter === 'Kaart') {
@@ -1312,6 +1378,27 @@
                 if (lijstContainer) {
                     lijstContainer.innerHTML = `<p style="text-align:center; color:#ff6b6b; padding:20px;">⚠️ Kon de vondsten niet laden. Controleer je verbinding.</p>`;
                 }
+            }
+        }
+        function vulMateriaalFilterOpties() {
+            const select = document.getElementById('kaart-filter-materiaal');
+            if (!select) return;
+            const huidigeWaarde = select.value;
+            const materialen = [...new Set(
+                alleVondsten
+                    .map(v => (v.materiaal || '').trim())
+                    .filter(Boolean)
+            )].sort((a, b) => a.localeCompare(b, 'nl'));
+
+            select.innerHTML = '<option value="Alles">Alle materialen</option>';
+            materialen.forEach(mat => {
+                const opt = document.createElement('option');
+                opt.value = mat;
+                opt.textContent = mat;
+                select.appendChild(opt);
+            });
+            if ([...select.options].some(o => o.value === huidigeWaarde)) {
+                select.value = huidigeWaarde;
             }
         }
         function updateStatistieken() {
@@ -1347,6 +1434,34 @@
                 annuleerVeldTekenen();
                 toonVondsten();
             }
+        };
+        window.toggleKaartFilters = function() {
+            kaartFiltersOpen = !kaartFiltersOpen;
+            const panel = document.getElementById('map-filter-panel');
+            const btn = document.getElementById('btn-kaart-filters');
+            if (panel) panel.classList.toggle('active', kaartFiltersOpen);
+            if (btn) btn.classList.toggle('active', kaartFiltersOpen || heeftActieveKaartFilters());
+        };
+        function heeftActieveKaartFilters() {
+            const cat = document.getElementById('kaart-filter-cat')?.value || 'Alles';
+            const mat = document.getElementById('kaart-filter-materiaal')?.value || 'Alles';
+            const status = document.getElementById('kaart-filter-veldstatus')?.value || 'Alles';
+            const zoek = (document.getElementById('kaart-filter-zoek')?.value || '').trim();
+            return cat !== 'Alles' || mat !== 'Alles' || status !== 'Alles' || zoek !== '';
+        }
+        window.resetKaartFilters = function() {
+            document.getElementById('kaart-filter-cat').value = 'Alles';
+            document.getElementById('kaart-filter-materiaal').value = 'Alles';
+            document.getElementById('kaart-filter-veldstatus').value = 'Alles';
+            document.getElementById('kaart-filter-zoek').value = '';
+            pasKaartFiltersToe();
+        };
+        window.pasKaartFiltersToe = function() {
+            const btn = document.getElementById('btn-kaart-filters');
+            if (btn) btn.classList.toggle('active', kaartFiltersOpen || heeftActieveKaartFilters());
+            if (!map) return;
+            renderVeldenOpKaart();
+            renderMarkersOpKaart(true);
         };
         function getCategorieKleur(cat) {
             switch(cat) {
@@ -1516,8 +1631,12 @@
             veldenLayer.clearLayers();
             if (!veldenZichtbaar) return;
 
+            const statusFilter = document.getElementById('kaart-filter-veldstatus')?.value || 'Alles';
+
             alleVelden.forEach((veld) => {
                 if (!Array.isArray(veld.points) || veld.points.length < 3) return;
+                if (statusFilter !== 'Alles' && veld.status !== statusFilter) return;
+
                 const latlngs = veld.points.map(p => [p.lat, p.lng]);
                 const cfg = VELD_STATUS_CONFIG[veld.status] || VELD_STATUS_CONFIG.bezig;
 
@@ -1553,6 +1672,97 @@
                 poly.bindTooltip(`${escapeHtml(veld.naam || 'Veld')} (${cfg.label})`, { sticky: true });
                 poly.addTo(veldenLayer);
             });
+        }
+
+        function renderMarkersOpKaart(shouldFitBounds) {
+            if (!markersLayer || !map) return;
+            markersLayer.clearLayers();
+
+            const catFilter = document.getElementById('kaart-filter-cat')?.value || 'Alles';
+            const matFilter = document.getElementById('kaart-filter-materiaal')?.value || 'Alles';
+            const zoekWoorden = (document.getElementById('kaart-filter-zoek')?.value || '')
+                .toLowerCase()
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean);
+
+            let bounds = [];
+            let zichtbareCount = 0;
+
+            alleVondsten.forEach((v, index) => {
+                if (catFilter !== 'Alles' && v.categorie !== catFilter) return;
+                if (matFilter !== 'Alles' && (v.materiaal || '').trim() !== matFilter) return;
+
+                if (zoekWoorden.length > 0) {
+                    const tekst = [
+                        v.titel,
+                        v.categorie,
+                        v.materiaal,
+                        v.datering,
+                        v.locatieNaam,
+                        v.staat,
+                        v.info
+                    ].filter(Boolean).join(' ').toLowerCase();
+                    if (!zoekWoorden.every(w => tekst.includes(w))) return;
+                }
+
+                if (!v.locatieGps) return;
+                const coords = parseCoords(v.locatieGps);
+                if (!coords) return;
+
+                zichtbareCount++;
+                const lat = coords.lat;
+                const lon = coords.lon;
+                bounds.push([lat, lon]);
+
+                let thumbnailHtml = '';
+                for (let i = 1; i <= 4; i++) {
+                    if (v[`foto${i}`] && !v[`foto${i}Ref`]) {
+                        thumbnailHtml = `<img src="${v[`foto${i}`]}" style="width:60px; height:60px; object-fit:contain; border-radius:4px; margin-bottom:5px; display:block;">`;
+                        break;
+                    }
+                }
+                if (!thumbnailHtml) {
+                    for (let i = 1; i <= 4; i++) {
+                        if (v[`foto${i}`]) {
+                            thumbnailHtml = `<img src="${v[`foto${i}`]}" style="width:60px; height:60px; object-fit:contain; border-radius:4px; margin-bottom:5px; display:block;">`;
+                            break;
+                        }
+                    }
+                }
+
+                const adresId = `kaart-adres-${index}`;
+                const popupContent = `
+                    <div style="font-family:'Segoe UI',sans-serif; text-align:center; min-width:140px;">
+                        ${thumbnailHtml}
+                        <b style="color:#d97706; font-size:14px;">${escapeHtml(v.titel)}</b><br>
+                        <span style="font-size:12px; color:#333;"><b>Cat:</b> ${escapeHtml(v.categorie)}</span><br>
+                        <span style="font-size:12px; color:#555;"><b>Datum:</b> ${escapeHtml(v.vondstDatum || 'Onbekend')}</span><br>
+                        <div id="${adresId}" style="font-size:11.5px; color:#1e293b; margin-top:4px; border-top:1px solid #ddd; padding-top:3px;">📍 Adres laden...</div>
+                    </div>
+                `;
+                const catKleur = getCategorieKleur(v.categorie);
+                const customIcon = L.divIcon({
+                    className: 'custom-map-pin',
+                    html: `<div style="background-color: ${catKleur}; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 6px rgba(0,0,0,0.8);"></div>`,
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10]
+                });
+                const marker = L.marker([lat, lon], { icon: customIcon }).bindPopup(popupContent);
+                marker.on('popupopen', () => {
+                    haalAdresOp(lat, lon, adresId);
+                });
+                markersLayer.addLayer(marker);
+            });
+
+            const teller = document.getElementById('kaart-filter-teller');
+            if (teller) {
+                teller.textContent = `${zichtbareCount} ${zichtbareCount === 1 ? 'vondst' : 'vondsten'}`;
+            }
+
+            if (shouldFitBounds && bounds.length > 0) {
+                map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+            }
         }
 
         window.toggleLiveGPS = function() {
@@ -1657,60 +1867,7 @@
             }
 
             renderVeldenOpKaart();
-            markersLayer.clearLayers();
-            let bounds = [];
-            alleVondsten.forEach((v, index) => {
-                if (v.locatieGps) {
-                    let coords = parseCoords(v.locatieGps);
-                    if (coords) {
-                        let lat = coords.lat;
-                        let lon = coords.lon;
-                        bounds.push([lat, lon]);
-                        let thumbnailHtml = '';
-                        for(let i=1; i<=4; i++) {
-                            if(v[`foto${i}`] && !v[`foto${i}Ref`]) {
-                                thumbnailHtml = `<img src="${v[`foto${i}`]}" style="width:60px; height:60px; object-fit:contain; border-radius:4px; margin-bottom:5px; display:block;">`;
-                                break;
-                            }
-                        }
-                        if(!thumbnailHtml) {
-                            for(let i=1; i<=4; i++) {
-                                if(v[`foto${i}`]) {
-                                    thumbnailHtml = `<img src="${v[`foto${i}`]}" style="width:60px; height:60px; object-fit:contain; border-radius:4px; margin-bottom:5px; display:block;">`;
-                                    break;
-                                }
-                            }
-                        }
-                        
-                        let adresId = `kaart-adres-${index}`;
-                        let popupContent = `
-                            <div style="font-family:'Segoe UI',sans-serif; text-align:center; min-width:140px;">
-                                ${thumbnailHtml}
-                                <b style="color:#d97706; font-size:14px;">${escapeHtml(v.titel)}</b><br>
-                                <span style="font-size:12px; color:#333;"><b>Cat:</b> ${escapeHtml(v.categorie)}</span><br>
-                                <span style="font-size:12px; color:#555;"><b>Datum:</b> ${escapeHtml(v.vondstDatum || 'Onbekend')}</span><br>
-                                <div id="${adresId}" style="font-size:11.5px; color:#1e293b; margin-top:4px; border-top:1px solid #ddd; padding-top:3px;">📍 Adres laden...</div>
-                            </div>
-                        `;
-                        let catKleur = getCategorieKleur(v.categorie);
-                        let customIcon = L.divIcon({
-                            className: 'custom-map-pin',
-                            html: `<div style="background-color: ${catKleur}; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 6px rgba(0,0,0,0.8);"></div>`,
-                            iconSize: [20, 20],
-                            iconAnchor: [10, 10]
-                        });
-                        let marker = L.marker([lat, lon], { icon: customIcon }).bindPopup(popupContent);
-                        
-                        marker.on('popupopen', () => {
-                            haalAdresOp(lat, lon, adresId);
-                        });
-                        markersLayer.addLayer(marker);
-                    }
-                }
-            });
-            if (bounds.length > 0) {
-                map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
-            }
+            renderMarkersOpKaart(true);
         }
         const zoekInputEl = document.getElementById('zoek-input');
         zoekInputEl.addEventListener('input', () => toonVondsten());
