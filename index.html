@@ -1315,28 +1315,49 @@
                 stelVolgendInventarisnummerVoor(true);
             }
         };
-        function berekenVolgendNummer(prefix) {
+        function berekenVolgendNummer(prefix, huidigeInvoer = '') {
             const schoonPrefix = (prefix || '').trim();
             if (!schoonPrefix) return '';
+            const genormaliseerdPrefix = schoonPrefix.replace(/[\s\-_]+$/g, '').toLowerCase();
             const escaped = schoonPrefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             const regex = new RegExp(`^${escaped}(\\d+)$`, 'i');
             let hoogste = 0;
             let breedte = 2;
 
-            alleVondsten.forEach(v => {
-                const nr = (v.inventarisnummer || '').trim();
+            function verwerkNummer(raw) {
+                const nr = (raw || '').trim();
+                if (!nr) return;
                 const match = nr.match(regex);
                 if (match) {
                     const cijfers = match[1];
                     const waarde = parseInt(cijfers, 10);
-                    if (!Number.isNaN(waarde)) {
-                        if (waarde > hoogste) {
-                            hoogste = waarde;
-                            breedte = Math.max(2, cijfers.length);
-                        }
+                    if (!Number.isNaN(waarde) && waarde > hoogste) {
+                        hoogste = waarde;
+                        breedte = Math.max(2, cijfers.length);
+                    }
+                    return;
+                }
+                if (/^\d+$/.test(nr)) {
+                    const waarde = parseInt(nr, 10);
+                    if (!Number.isNaN(waarde) && waarde > hoogste) {
+                        hoogste = waarde;
+                        breedte = Math.max(2, nr.length);
+                    }
+                    return;
+                }
+                const losMatch = nr.match(/^([a-z0-9]+)[\s\-_]*(\d+)$/i);
+                if (losMatch && losMatch[1].toLowerCase() === genormaliseerdPrefix) {
+                    const cijfers = losMatch[2];
+                    const waarde = parseInt(cijfers, 10);
+                    if (!Number.isNaN(waarde) && waarde > hoogste) {
+                        hoogste = waarde;
+                        breedte = Math.max(2, cijfers.length);
                     }
                 }
-            });
+            }
+
+            alleVondsten.forEach(v => verwerkNummer(v.inventarisnummer));
+            verwerkNummer(huidigeInvoer);
 
             const volgend = String(hoogste + 1).padStart(breedte, '0');
             return `${schoonPrefix}${volgend}`;
@@ -1345,7 +1366,7 @@
             const prefixInput = document.getElementById('inventaris-prefix');
             const invInput = document.getElementById('inventarisnummer');
             if (!prefixInput || !invInput) return;
-            const voorstel = berekenVolgendNummer(prefixInput.value);
+            const voorstel = berekenVolgendNummer(prefixInput.value, invInput.value);
             if (!voorstel) {
                 if (!stil) alert("Vul eerst een voorvoegsel in (bijv. M01- of 2026-).");
                 return;
